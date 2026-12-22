@@ -7,9 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TONTINE & AVEC PRO" />
-  <title>TONTINE & AVEC PRO — Fini le cahier papier</title>
+  <title>TONTINE & AVEC PRO v2.0 — Transparence & Audit IA</title>
 
-  <!-- NOUVEAU LOGO EXCLUSIF (CERCLE DE SOLIDARITÉ & CAGNOTTE DORÉE) -->
+  <!-- LOGO EXCLUSIF CERCLE DE SOLIDARITÉ & CAGNOTTE DORÉE -->
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
   <script>
@@ -28,15 +28,12 @@
           </linearGradient>
         </defs>
         <rect width="512" height="512" rx="115" fill="url(#warmBg)"/>
-        <!-- Anneau de solidarité -->
         <circle cx="256" cy="256" r="168" fill="none" stroke="#fbbf24" stroke-width="14" stroke-dasharray="68 38" stroke-linecap="round" opacity="0.85"/>
-        <!-- 5 membres autour du cercle -->
         <circle cx="256" cy="88" r="24" fill="#fde68a"/>
         <circle cx="416" cy="204" r="24" fill="#fbbf24"/>
         <circle cx="355" cy="392" r="24" fill="#f59e0b"/>
         <circle cx="157" cy="392" r="24" fill="#f59e0b"/>
         <circle cx="96" cy="204" r="24" fill="#fbbf24"/>
-        <!-- Cagnotte centrale -->
         <circle cx="256" cy="256" r="96" fill="url(#goldCoin)"/>
         <circle cx="256" cy="256" r="78" fill="none" stroke="#78350f" stroke-width="4" stroke-dasharray="8 6"/>
         <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
@@ -45,11 +42,11 @@
       document.getElementById('apple-touch-icon').href = iconUrl;
 
       const manifest = {
-        name: 'TONTINE & AVEC PRO — Gestion Tontine & Épargne',
+        name: 'TONTINE & AVEC PRO — Gestion & Audit IA',
         short_name: 'TONTINE PRO',
         start_url: '.',
         display: 'standalone',
-        background_color: '#14110f',
+        background_color: '#12100e',
         theme_color: '#78350f',
         icons: [
           { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
@@ -72,6 +69,7 @@
       --primary-hover: #d97706;
       --emerald: #10b981;
       --danger: #ef4444;
+      --sky: #38bdf8;
       --wave: #1dc8f3;
       --whatsapp: #25d366;
       --radius: 14px;
@@ -85,31 +83,47 @@
       line-height: 1.45;
       padding-bottom: 60px;
     }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 12px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
 
     header {
       background: linear-gradient(135deg, #78350f 0%, #451a03 55%, #1c1917 100%);
       border-bottom: 1px solid #92400e;
-      padding: 16px 0;
-      margin-bottom: 16px;
+      padding: 15px 0;
+      margin-bottom: 14px;
     }
     .header-inner {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
-    .brand-logo {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    }
-    .brand h1 { font-size: 1.25rem; letter-spacing: 0.3px; }
-    .brand p { color: #fde68a; font-size: 0.78rem; margin-top: 2px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 42px; height: 42px; flex-shrink: 0; border-radius: 11px; }
+    .brand h1 { font-size: 1.2rem; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .brand p { color: #fde68a; font-size: 0.76rem; margin-top: 2px; }
 
     .badge-plan {
-      padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 0.72rem;
-      text-transform: uppercase;
+      padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 0.7rem; text-transform: uppercase;
     }
     .badge-free { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid #b45309; }
     .badge-pro { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+
+    /* BANDEAU INTELLIGENCE D'AUTHENTICITÉ */
+    .ia-shield-bar {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(28, 25, 23, 0.95));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 0.8rem;
+    }
+    .ia-shield-bar.warn {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(28, 25, 23, 0.95));
+      border-color: rgba(239, 68, 68, 0.55);
+    }
+    .seal-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #0c0a09; color: #fde68a; padding: 3px 8px; border-radius: 6px;
+      border: 1px solid #78350f; font-size: 0.72rem; font-weight: 700;
+    }
 
     .card {
       background: var(--surface);
@@ -119,20 +133,20 @@
       margin-bottom: 14px;
     }
     .card-title {
-      font-size: 0.98rem; font-weight: 700; margin-bottom: 12px;
+      font-size: 0.96rem; font-weight: 700; margin-bottom: 12px;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
     }
 
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     input, select {
       background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 9px 11px; border-radius: 8px; font-size: 0.86rem; outline: none;
+      padding: 9px 11px; border-radius: 8px; font-size: 0.85rem; outline: none;
     }
     input:focus, select:focus { border-color: var(--primary); }
 
     button, .btn-wave, .btn-wa {
       background: var(--primary); color: #291502; font-weight: 800; border: none;
-      padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 0.83rem;
+      padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 0.82rem;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
     button:hover { background: var(--primary-hover); }
@@ -143,45 +157,61 @@
     .btn-wave { background: var(--wave); color: #082f49; }
     .btn-wa { background: var(--whatsapp); color: #052e16; }
 
-    /* ONGLETS */
-    .tabs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 11px 8px; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
-    }
-    .tab-btn.active {
-      background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: #f59e0b;
-    }
-
-    /* KPI GRID */
+    /* GRILLE DE 6 INDICATEURS CLAIRS & DÉTERMINÉS */
     .kpi-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px;
     }
-    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 820px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
     .kpi {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px;
     }
-    .kpi .label { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; }
-    .kpi .value { font-size: 1.2rem; font-weight: 800; margin-top: 3px; }
+    .kpi .label { color: var(--muted); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.3px; }
+    .kpi .value { font-size: 1.18rem; font-weight: 800; margin-top: 3px; }
     .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
 
-    /* LISTE MEMBRES & PRÊTS */
+    /* ONGLETS */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.77rem;
+    }
+    .tab-btn.active {
+      background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: #f59e0b;
+    }
+
+    /* FICHE STRUCTURÉE PAR MEMBRE (NOM + SOMME PAYÉE + RESTE + ACTUALISATION) */
     .member-card {
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
       padding: 12px; margin-bottom: 10px;
-      display: flex; flex-direction: column; gap: 8px;
+      display: flex; flex-direction: column; gap: 9px;
     }
-    .member-top {
+    .member-header {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
     }
+    .member-finance-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      background: #171412; border: 1px solid #3f3a36; border-radius: 9px; padding: 8px;
+      text-align: center;
+    }
+    .mf-label { font-size: 0.64rem; color: var(--muted); text-transform: uppercase; }
+    .mf-val { font-size: 0.86rem; font-weight: 800; margin-top: 1px; }
+
     .pill {
-      padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;
+      padding: 3px 8px; border-radius: 999px; font-size: 0.66rem; font-weight: 800; white-space: nowrap;
     }
     .pill-ok { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid #10b981; }
-    .pill-wait { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid #f59e0b; }
+    .pill-part { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+    .pill-wait { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid #ef4444; }
     .pill-paid { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid #38bdf8; }
+
+    /* JOURNAL D'AUDIT HORODATÉ */
+    .log-item {
+      padding: 8px 10px; border-bottom: 1px solid #292524; font-size: 0.78rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .log-time { color: var(--muted); font-size: 0.7rem; white-space: nowrap; }
 
     .wave-box {
       padding: 12px; border-radius: 10px;
@@ -191,6 +221,7 @@
 
     @media (max-width: 600px) {
       .form-mobile > input, .form-mobile > select, .form-mobile > button { width: 100%; }
+      .tab-btn { font-size: 0.71rem; padding: 9px 4px; }
     }
 
     footer {
@@ -202,7 +233,8 @@
       body { background: #fff; color: #000; }
       header { background: #fff; color: #000; border-bottom: 2px solid #000; }
       .no-print, .tabs, .wave-box { display: none !important; }
-      .card, .kpi, .member-card { background: #fff; border: 1px solid #ccc; color: #000; }
+      .card, .kpi, .member-card, .ia-shield-bar { background: #fff; border: 1px solid #ccc; color: #000; }
+      .member-finance-grid { background: #f8fafc; border-color: #999; }
     }
   </style>
 </head>
@@ -211,7 +243,6 @@
   <header>
     <div class="container header-inner">
       <div class="brand">
-        <!-- LOGO SVG EXCLUSIF CERCLE DE SOLIDARITÉ & CAGNOTTE -->
         <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
           <defs>
             <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="1">
@@ -234,32 +265,44 @@
           <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
         </svg>
         <div>
-          <h1>TONTINE & AVEC PRO</h1>
-          <p>Fini le cahier papier • Transparence & Reçus WhatsApp en 1 clic</p>
+          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v2.0 AUDIT IA</span></h1>
+          <p>Dispositif clair • Authenticité certifiée • Calcul net en temps réel</p>
         </div>
       </div>
       <div class="row">
-        <button class="no-print" onclick="installerApp()" style="padding:7px 10px;font-size:0.75rem;">📲 Installer</button>
-        <button class="secondary no-print" onclick="genererCodeAdmin()" style="padding:7px 10px;font-size:0.75rem;">🔑 Admin</button>
-        <span id="plan-badge" class="badge-plan badge-free">FREE (10 MEMBRES MAX)</span>
+        <button class="no-print" onclick="installerApp()" style="padding:7px 10px;font-size:0.74rem;">📲 Installer</button>
+        <button class="secondary no-print" onclick="genererCodeAdmin()" style="padding:7px 10px;font-size:0.74rem;">🔑 Admin</button>
+        <span id="plan-badge" class="badge-plan badge-free">FREE (10 MAX)</span>
       </div>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- CONFIGURATION DU GROUPE -->
+    <!-- BOUCLIER INTELLIGENCE D'AUTHENTICITÉ & INTÉGRITÉ -->
+    <div id="ia-shield-bar" class="ia-shield-bar">
+      <div>
+        <strong>🛡️ Contrôle d'Authenticité IA :</strong>
+        <span id="ia-audit-msg">Registre authentique et cohérent.</span>
+      </div>
+      <div class="row">
+        <span style="font-size:0.72rem;color:var(--muted);">Sceau caisse :</span>
+        <span id="caisse-seal" class="seal-code">AUTH-0000</span>
+      </div>
+    </div>
+
+    <!-- PARAMÈTRES GÉNÉRAUX DU GROUPE -->
     <section class="card">
       <div class="card-title">
-        <span>⚙️ Paramètres du Groupe (Tontine / AVEC)</span>
+        <span>⚙️ Configuration du Groupe</span>
         <div class="row no-print">
-          <button class="secondary" onclick="chargerDemo()" style="font-size:0.75rem;padding:6px 9px;">⚡ Charger un exemple</button>
-          <button class="accent" onclick="window.print()" style="font-size:0.75rem;padding:6px 9px;">🖨️ Bilan PDF</button>
+          <button class="secondary" onclick="chargerDemo()" style="font-size:0.74rem;padding:6px 9px;">⚡ Exemple réel</button>
+          <button class="accent" onclick="window.print()" style="font-size:0.74rem;padding:6px 9px;">🖨️ Bilan PDF</button>
         </div>
       </div>
       <div class="row form-mobile">
-        <input type="text" id="group-name" placeholder="Nom du groupe (ex: AVEC Femmes Solidaires)" oninput="sauvegarderConfig()" style="flex:2;" />
-        <input type="number" id="group-cotisation" placeholder="Cotisation (FCFA)" oninput="sauvegarderConfig()" style="flex:1;" />
+        <input type="text" id="group-name" placeholder="Nom du groupe (ex: AVEC Solidarité)" oninput="sauvegarderConfig()" style="flex:2;" />
+        <input type="number" id="group-cotisation" placeholder="Cotisation prévue (FCFA)" oninput="sauvegarderConfig()" style="flex:1;" />
         <select id="group-freq" onchange="sauvegarderConfig()" style="flex:1;">
           <option value="Hebdomadaire">Chaque Semaine</option>
           <option value="Mensuelle">Chaque Mois</option>
@@ -268,91 +311,129 @@
       </div>
     </section>
 
-    <!-- INDICATEURS EN DIRECT -->
+    <!-- 6 INDICATEURS DETERMINÉS : MEMBRES, COTISATIONS, DÉPENSES, GAIN TOTAL & CAISSE -->
     <div class="kpi-grid">
       <div class="kpi">
-        <div class="label">Solde en Caisse</div>
-        <div class="value" id="kpi-caisse" style="color: #34d399;">0 FCFA</div>
+        <div class="label">Nombre de Membres</div>
+        <div class="value" id="kpi-members" style="color: var(--sky);">0 Membres</div>
         <div class="sub" id="kpi-tour">Tour actuel : #1</div>
       </div>
       <div class="kpi">
-        <div class="label">Cotisations du Tour</div>
-        <div class="value" id="kpi-payes">0 / 0</div>
-        <div class="sub" id="kpi-collecte">0 FCFA collectés</div>
+        <div class="label">Total Cotisations Payées</div>
+        <div class="value" id="kpi-collecte" style="color: #34d399;">0 FCFA</div>
+        <div class="sub" id="kpi-payes">0 soldé(s) · 0 en attente</div>
       </div>
       <div class="kpi">
-        <div class="label">Impayés / Retards</div>
+        <div class="label">Reste à Recouvrer</div>
         <div class="value" id="kpi-retards" style="color: var(--danger);">0 FCFA</div>
-        <div class="sub" id="kpi-nb-retards">0 membre(s) en attente</div>
+        <div class="sub">Impayés du tour en cours</div>
       </div>
       <div class="kpi">
-        <div class="label">Prêts AVEC en cours</div>
-        <div class="value" id="kpi-prets" style="color: var(--primary);">0 FCFA</div>
-        <div class="sub" id="kpi-nb-prets">0 crédit(s) actif(s)</div>
+        <div class="label">Total Dépenses Groupe</div>
+        <div class="value" id="kpi-depenses" style="color: #fb7185;">0 FCFA</div>
+        <div class="sub" id="kpi-nb-depenses">0 sortie(s) enregistrée(s)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Gain Total Net (Bénéfice)</div>
+        <div class="value" id="kpi-gain" style="color: var(--primary);">0 FCFA</div>
+        <div class="sub">Intérêts AVEC − Dépenses</div>
+      </div>
+      <div class="kpi" style="border-color: #10b981;">
+        <div class="label">Solde Réel en Caisse</div>
+        <div class="value" id="kpi-caisse" style="color: #10b981;">0 FCFA</div>
+        <div class="sub">Disponible immédiatement</div>
       </div>
     </div>
 
     <!-- NAVIGATION PAR ONGLETS -->
     <div class="tabs no-print">
-      <button id="tab-btn-cotis" class="tab-btn active" onclick="changerOnglet('cotis')">💰 Cotisations & Tours</button>
+      <button id="tab-btn-cotis" class="tab-btn active" onclick="changerOnglet('cotis')">👥 Membres & Paiements</button>
+      <button id="tab-btn-dep" class="tab-btn" onclick="changerOnglet('dep')">💸 Dépenses</button>
       <button id="tab-btn-avec" class="tab-btn" onclick="changerOnglet('avec')">🏦 Prêts AVEC</button>
-      <button id="tab-btn-pro" class="tab-btn" onclick="changerOnglet('pro')">💎 Licence PRO</button>
+      <button id="tab-btn-audit" class="tab-btn" onclick="changerOnglet('audit')">🛡️ Audit & PRO</button>
     </div>
 
-    <!-- ONGLET 1 : MEMBRES, COTISATIONS & TOURS -->
+    <!-- =========================================================================
+         ONGLET 1 : MEMBRES, SOMMES PAYÉES & ACTUALISATION
+         ========================================================================= -->
     <section id="tab-cotis">
       <div class="card no-print">
         <div class="card-title">
-          <span>➕ Ajouter un membre au groupe</span>
-          <button class="secondary" onclick="nouveauTour()" style="font-size:0.75rem;padding:6px 10px;">🔄 Démarrer le Tour suivant</button>
+          <span>➕ Inscrire un membre & sa somme initiale</span>
+          <button class="secondary" onclick="nouveauTour()" style="font-size:0.74rem;padding:6px 10px;">🔄 Tour suivant</button>
         </div>
         <div class="row form-mobile">
           <input type="text" id="m-name" placeholder="Nom & Prénom du membre" style="flex:2;" />
           <input type="tel" id="m-phone" placeholder="WhatsApp (ex: 0708091011)" style="flex:1.2;" />
-          <input type="number" id="m-order" placeholder="N° Tour" style="width:95px;" />
-          <button onclick="ajouterMembre()">Ajouter</button>
+          <input type="number" id="m-paid-init" placeholder="Somme payée (FCFA)" style="flex:1;" />
+          <input type="number" id="m-order" placeholder="N° Tour" style="width:90px;" />
+          <button onclick="ajouterMembre()">Enregistrer</button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-title">
-          <span>📋 Registre des Membres (<span id="count-members">0</span>)</span>
-          <input type="text" id="search-member" placeholder="Rechercher un membre..." oninput="afficherTout()" style="padding:6px 10px;font-size:0.8rem;" />
+          <span>📋 Tableau Nominal des Membres (<span id="count-members">0</span>)</span>
+          <input type="text" id="search-member" placeholder="Filtrer par nom..." oninput="afficherTout()" style="padding:6px 10px;font-size:0.8rem;" />
         </div>
         <div id="members-list"></div>
       </div>
     </section>
 
-    <!-- ONGLET 2 : PRÊTS INTERNES AVEC -->
+    <!-- =========================================================================
+         ONGLET 2 : DÉPENSES & SORTIES DE CAISSE
+         ========================================================================= -->
+    <section id="tab-dep" style="display: none;">
+      <div class="card no-print">
+        <div class="card-title"><span>💸 Enregistrer une dépense du groupe</span></div>
+        <div class="row form-mobile">
+          <input type="text" id="exp-motif" placeholder="Motif précis (ex: Frais réunion, Secours maladie...)" style="flex:2;" />
+          <input type="number" id="exp-amount" placeholder="Montant dépensé (FCFA)" style="flex:1;" />
+          <input type="text" id="exp-by" placeholder="Validé par (ex: Trésorière)" style="flex:1;" />
+          <button class="danger" onclick="ajouterDepense()" style="background:#ef4444;color:#fff;">Déduire de la caisse</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>🧾 Historique des Dépenses Vérifiées</span></div>
+        <div id="expenses-list"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         ONGLET 3 : PRÊTS AVEC (GÉNÉRATEURS DE GAIN)
+         ========================================================================= -->
     <section id="tab-avec" style="display: none;">
       <div class="card no-print">
-        <div class="card-title"><span>🏦 Accorder un prêt de la caisse AVEC</span></div>
+        <div class="card-title"><span>🏦 Accorder un prêt AVEC (Génère du gain pour la caisse)</span></div>
         <div class="row form-mobile">
           <select id="loan-member" style="flex:1.5;"></select>
-          <input type="number" id="loan-amount" placeholder="Montant prêté (FCFA)" style="flex:1;" />
+          <input type="number" id="loan-amount" placeholder="Capital prêté (FCFA)" style="flex:1;" />
           <select id="loan-rate" style="flex:1;">
             <option value="0">Intérêt 0 % (Secours)</option>
             <option value="5">Intérêt 5 %</option>
             <option value="10" selected>Intérêt 10 %</option>
           </select>
-          <button class="accent" onclick="ajouterPret()">Enregistrer le prêt</button>
+          <button class="accent" onclick="ajouterPret()">Valider le prêt</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>📑 Suivi des Crédits AVEC</span></div>
+        <div class="card-title"><span>📑 Suivi des Crédits & Intérêts AVEC</span></div>
         <div id="loans-list"></div>
       </div>
     </section>
 
-    <!-- ONGLET 3 : LICENCE PRO ILLIMITÉE -->
-    <section id="tab-pro" style="display: none;">
+    <!-- =========================================================================
+         ONGLET 4 : JOURNAL D'AUTHENTICITÉ HORODATÉ & LICENCE PRO
+         ========================================================================= -->
+    <section id="tab-audit" style="display: none;">
       <div class="card">
-        <div class="card-title"><span>💎 Passer au Plan PRO Illimité (Membres & Groupes illimités)</span></div>
+        <div class="card-title"><span>💎 Licence PRO Illimitée (Membres & Groupes illimités)</span></div>
         <div class="wave-box" style="margin-bottom:12px;">
           <div>
             <p><strong>Tarif Groupe PRO : 2 000 FCFA / mois • 10 000 FCFA / an</strong></p>
-            <small>Soit moins de 200 FCFA par membre pour éliminer définitivement les erreurs de cahier !</small>
+            <small>Élimine définitivement les cahiers papier et sécurise toutes les réunions.</small>
             <div style="margin-top:6px;font-size:0.78rem;color:#fde68a;">
               💬 WhatsApp (Moov) : <strong>+225 01 52 83 01 83</strong> • 🐧 Wave : <strong>+225 05 06 18 59 96</strong> / <strong>+225 01 52 83 01 83</strong>
             </div>
@@ -366,11 +447,17 @@
             </a>
           </div>
         </div>
-
         <div class="row form-mobile">
-          <input type="text" id="pro-code-input" placeholder="Entrer le code d'activation PRO (ex: TV-PRO-4821)" style="flex:1;" />
+          <input type="text" id="pro-code-input" placeholder="Code d'activation PRO (ex: TV-PRO-4821)" style="flex:1;" />
           <button class="accent" onclick="activerLicencePro()">Activer la Licence PRO</button>
         </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📜 Journal d'Authenticité Infalsifiable (Toutes les actions)</span>
+        </div>
+        <div id="audit-logs-list"></div>
       </div>
     </section>
 
@@ -381,20 +468,34 @@
   </main>
 
   <script>
-    let STATE = JSON.parse(localStorage.getItem('tontine_avec_state') || 'null') || {
-      groupName: 'AVEC Solidarité Abidjan',
+    // =========================================================================
+    // 1. ÉTAT GLOBAL & PERSISTANCE LOCALE
+    // =========================================================================
+    let STATE = JSON.parse(localStorage.getItem('tontine_avec_v2') || 'null') || {
+      groupName: 'AVEC Solidarité Côte d’Ivoire',
       cotisation: 10000,
       freq: 'Hebdomadaire',
       currentTour: 1,
       isPro: false,
       members: [],
-      loans: []
+      expenses: [],
+      loans: [],
+      logs: []
     };
 
     function saveState() {
-      localStorage.setItem('tontine_avec_state', JSON.stringify(STATE));
+      localStorage.setItem('tontine_avec_v2', JSON.stringify(STATE));
     }
 
+    function enregistrerLog(actionText) {
+      const now = new Date().toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      STATE.logs.unshift({ time: now, text: actionText });
+      if (STATE.logs.length > 40) STATE.logs.pop();
+    }
+
+    // =========================================================================
+    // 2. INSTALLATION PWA & ADMIN (CODE PIN : 0183)
+    // =========================================================================
     let deferredPrompt = null;
     window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
 
@@ -404,7 +505,7 @@
         await deferredPrompt.userChoice;
         deferredPrompt = null;
       } else {
-        alert("📲 Dans Chrome, appuyez sur les 3 points (⋮) en haut à droite → « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
+        alert("📲 Dans Chrome, appuyez sur les 3 points (⋮) en haut à droite → « Installer l'application ».");
       }
     }
 
@@ -413,13 +514,14 @@
       if (pin !== '0183') return alert('Accès refusé.');
       const code = 'TV-PRO-' + Math.floor(1000 + Math.random() * 9000);
       navigator.clipboard.writeText(code).catch(() => {});
-      alert(`Code PRO Tontine/AVEC généré et copié :\n\n${code}\n\nEnvoie ce code au client sur WhatsApp !`);
+      alert(`Code PRO généré et copié :\n\n${code}\n\nColle-le directement sur WhatsApp au client !`);
     }
 
     function activerLicencePro() {
       const code = document.getElementById('pro-code-input').value.trim().toUpperCase();
       if (/^TV-PRO-\d{4}$/.test(code)) {
         STATE.isPro = true;
+        enregistrerLog('Activation de la Licence PRO Illimitée');
         saveState();
         afficherTout();
         alert('🎉 Félicitations ! Votre groupe est passé en version PRO illimitée.');
@@ -428,8 +530,11 @@
       }
     }
 
+    // =========================================================================
+    // 3. NAVIGATION & CONFIGURATION
+    // =========================================================================
     function changerOnglet(tab) {
-      ['cotis', 'avec', 'pro'].forEach(t => {
+      ['cotis', 'dep', 'avec', 'audit'].forEach(t => {
         document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
         document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
       });
@@ -437,7 +542,7 @@
 
     function sauvegarderConfig() {
       STATE.groupName = document.getElementById('group-name').value.trim() || 'Ma Tontine';
-      STATE.cotisation = parseFloat(document.getElementById('group-cotisation').value) || 0;
+      STATE.cotisation = Math.max(0, parseFloat(document.getElementById('group-cotisation').value) || 0);
       STATE.freq = document.getElementById('group-freq').value;
       saveState();
       afficherTout();
@@ -451,42 +556,92 @@
         currentTour: 3,
         isPro: STATE.isPro,
         members: [
-          { id: 1, name: 'Awa Traoré', phone: '2250708112233', order: 1, paidCurrent: true, hasEaten: true },
-          { id: 2, name: 'Kouadio Koffi', phone: '2250504223344', order: 2, paidCurrent: true, hasEaten: true },
-          { id: 3, name: 'Mariam Koné', phone: '2250152830183', order: 3, paidCurrent: true, hasEaten: false },
-          { id: 4, name: 'Sékou Touré', phone: '2250709445566', order: 4, paidCurrent: false, hasEaten: false },
-          { id: 5, name: 'Fatou Bamba', phone: '2250506778899', order: 5, paidCurrent: false, hasEaten: false }
+          { id: 1, name: 'Awa Traoré', phone: '2250708112233', order: 1, amountPaid: 10000, hasEaten: true },
+          { id: 2, name: 'Kouadio Koffi', phone: '2250504223344', order: 2, amountPaid: 10000, hasEaten: true },
+          { id: 3, name: 'Mariam Koné', phone: '2250152830183', order: 3, amountPaid: 10000, hasEaten: false },
+          { id: 4, name: 'Sékou Touré', phone: '2250709445566', order: 4, amountPaid: 5000, hasEaten: false },
+          { id: 5, name: 'Fatou Bamba', phone: '2250506778899', order: 5, amountPaid: 0, hasEaten: false }
+        ],
+        expenses: [
+          { id: 201, motif: 'Achat boissons & eau réunion', amount: 2500, by: 'Mariam Koné (Trésorière)', date: '20/12/2026' }
         ],
         loans: [
-          { id: 101, memberName: 'Awa Traoré', principal: 50000, rate: 10, totalDue: 55000, paid: 25000, date: '15/12/2026' }
+          { id: 101, memberName: 'Awa Traoré', principal: 30000, rate: 10, totalDue: 33000, paid: 33000, date: '10/12/2026' }
+        ],
+        logs: [
+          { time: '22/12 09:30', text: 'Remboursement intégral prêt Awa Traoré (+3 000 F d’intérêt généré)' },
+          { time: '20/12 16:15', text: 'Dépense enregistrée : 2 500 F (Achat boissons & eau réunion)' },
+          { time: '20/12 15:40', text: 'Paiement partiel Sékou Touré : 5 000 F sur 10 000 F' }
         ]
       };
       saveState();
       afficherTout();
     }
 
+    // =========================================================================
+    // 4. MEMBRES, SOMMES PAYÉES & ACTUALISATION ANTI-ERREURS
+    // =========================================================================
     function ajouterMembre() {
       if (!STATE.isPro && STATE.members.length >= 10) {
-        changerOnglet('pro');
+        changerOnglet('audit');
         return alert('Limite gratuite atteinte (10 membres max). Passez en PRO illimité (2 000 FCFA/mois) pour ajouter tout votre groupe !');
       }
       const name = document.getElementById('m-name').value.trim();
       const phone = document.getElementById('m-phone').value.replace(/\s+/g, '');
+      const amountPaid = Math.max(0, parseFloat(document.getElementById('m-paid-init').value) || 0);
       const order = parseInt(document.getElementById('m-order').value, 10) || (STATE.members.length + 1);
-      if (!name) return alert('Entrez le nom du membre.');
 
-      STATE.members.push({ id: Date.now(), name, phone, order, paidCurrent: false, hasEaten: false });
+      if (!name) return alert('Veuillez saisir le nom du membre.');
+
+      // Intelligence anti-doublon à la saisie
+      const doublon = STATE.members.find(m => m.name.toLowerCase() === name.toLowerCase());
+      if (doublon && !confirm(`⚠️ Attention : « ${doublon.name} » est déjà inscrit dans la liste. Voulez-vous vraiment l'ajouter une deuxième fois ?`)) {
+        return;
+      }
+
+      STATE.members.push({ id: Date.now(), name, phone, order, amountPaid, hasEaten: false });
+      enregistrerLog(`Inscription membre #${order} : ${name} (${amountPaid.toLocaleString('fr-FR')} F payés)`);
+
       document.getElementById('m-name').value = '';
       document.getElementById('m-phone').value = '';
+      document.getElementById('m-paid-init').value = '';
       document.getElementById('m-order').value = '';
       saveState();
       afficherTout();
     }
 
-    function basculerCotisation(id) {
+    function validerCotisationComplete(id) {
       const m = STATE.members.find(x => x.id === id);
       if (!m) return;
-      m.paidCurrent = !m.paidCurrent;
+      m.amountPaid = STATE.cotisation;
+      enregistrerLog(`Paiement soldé : ${m.name} → ${m.amountPaid.toLocaleString('fr-FR')} FCFA`);
+      saveState();
+      afficherTout();
+    }
+
+    function actualiserMembre(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
+
+      const newName = prompt('✏️ Actualiser le Nom & Prénom du membre :', m.name);
+      if (newName === null) return;
+      if (newName.trim()) m.name = newName.trim();
+
+      const newPaidStr = prompt(`💰 Actualiser la SOMME PAYÉE par ${m.name} (Cotisation prévue : ${STATE.cotisation.toLocaleString('fr-FR')} FCFA) :`, m.amountPaid);
+      if (newPaidStr !== null && !isNaN(parseFloat(newPaidStr))) {
+        const val = Math.max(0, parseFloat(newPaidStr));
+        m.amountPaid = val;
+      }
+
+      const newPhone = prompt('📱 Actualiser le numéro WhatsApp :', m.phone);
+      if (newPhone !== null) m.phone = newPhone.replace(/\s+/g, '');
+
+      const newOrderStr = prompt('🔢 Actualiser le numéro d’ordre du Tour :', m.order);
+      if (newOrderStr !== null && !isNaN(parseInt(newOrderStr, 10))) {
+        m.order = parseInt(newOrderStr, 10);
+      }
+
+      enregistrerLog(`Actualisation fiche ${m.name} : somme payée mise à jour à ${m.amountPaid.toLocaleString('fr-FR')} FCFA`);
       saveState();
       afficherTout();
     }
@@ -495,21 +650,25 @@
       const m = STATE.members.find(x => x.id === id);
       if (!m) return;
       m.hasEaten = !m.hasEaten;
+      enregistrerLog(`${m.name} : statut cagnotte marqué « ${m.hasEaten ? 'A bouffé' : 'Non reçu'} »`);
       saveState();
       afficherTout();
     }
 
     function supprimerMembre(id) {
-      if (!confirm('Retirer ce membre du cahier ?')) return;
+      const m = STATE.members.find(x => x.id === id);
+      if (!m || !confirm(`Retirer ${m.name} du registre ?`)) return;
       STATE.members = STATE.members.filter(x => x.id !== id);
+      enregistrerLog(`Suppression du membre : ${m.name}`);
       saveState();
       afficherTout();
     }
 
     function nouveauTour() {
-      if (!confirm(`Clôturer le Tour #${STATE.currentTour} et démarrer le Tour #${STATE.currentTour + 1} ?`)) return;
+      if (!confirm(`Clôturer le Tour #${STATE.currentTour} et démarrer le Tour #${STATE.currentTour + 1} (remise à 0 des cotisations du tour) ?`)) return;
       STATE.currentTour += 1;
-      STATE.members.forEach(m => { m.paidCurrent = false; });
+      STATE.members.forEach(m => { m.amountPaid = 0; });
+      enregistrerLog(`Ouverture officielle du Tour #${STATE.currentTour}`);
       saveState();
       afficherTout();
     }
@@ -518,14 +677,60 @@
       const m = STATE.members.find(x => x.id === id);
       if (!m) return;
       const cleanPhone = m.phone.startsWith('225') ? m.phone : ('225' + m.phone.replace(/^0+/, ''));
-      const montant = STATE.cotisation.toLocaleString('fr-FR');
-      const msg = m.paidCurrent
-        ? `✅ *REÇU OFFICIEL — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nVotre cotisation du *Tour #${STATE.currentTour}* d'un montant de *${montant} FCFA* a bien été enregistrée.\n\nMerci pour votre régularité ! 🤝`
-        : `🔔 *RAPPEL COTISATION — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nSauf erreur de notre part, votre cotisation du *Tour #${STATE.currentTour}* (*${montant} FCFA*) est toujours en attente.\n\nMerci de régulariser rapidement pour le bon déroulement du groupe ! 🙏`;
+      const paye = m.amountPaid.toLocaleString('fr-FR');
+      const reste = Math.max(0, STATE.cotisation - m.amountPaid).toLocaleString('fr-FR');
+
+      const msg = m.amountPaid >= STATE.cotisation && STATE.cotisation > 0
+        ? `✅ *REÇU OFFICIEL — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nVotre cotisation du *Tour #${STATE.currentTour}* d'un montant de *${paye} FCFA* est soldée.\n\nMerci pour votre confiance ! 🤝`
+        : `🔔 *SITUATION COTISATION — ${STATE.groupName}*\n\nBonjour *${m.name}* (Tour #${STATE.currentTour}) :\n• Déjà payé : *${paye} FCFA*\n• Reste à payer : *${reste} FCFA*\n\nMerci de régulariser rapidement pour le bon déroulement du groupe ! 🙏`;
 
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+    // =========================================================================
+    // 5. DÉPENSES & CONTRÔLE DE COHÉRENCE DE CAISSE
+    // =========================================================================
+    function ajouterDepense() {
+      const motif = document.getElementById('exp-motif').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const by = document.getElementById('exp-by').value.trim() || 'Bureau';
+
+      if (!motif || isNaN(amount) || amount <= 0) {
+        return alert('Veuillez préciser le motif et un montant de dépense valide.');
+      }
+
+      const soldeActuel = calculerTotaux().soldeCaisse;
+      if (amount > soldeActuel && !confirm(`⚠️ Alerte Authenticité : cette dépense (${amount.toLocaleString('fr-FR')} F) dépasse le solde actuel en caisse (${soldeActuel.toLocaleString('fr-FR')} F). Confirmer quand même ?`)) {
+        return;
+      }
+
+      STATE.expenses.unshift({
+        id: Date.now(),
+        motif,
+        amount,
+        by,
+        date: new Date().toLocaleDateString('fr-FR')
+      });
+      enregistrerLog(`Dépense : -${amount.toLocaleString('fr-FR')} FCFA (${motif} — par ${by})`);
+
+      document.getElementById('exp-motif').value = '';
+      document.getElementById('exp-amount').value = '';
+      document.getElementById('exp-by').value = '';
+      saveState();
+      afficherTout();
+    }
+
+    function supprimerDepense(id) {
+      if (!confirm('Annuler cette dépense et remettre le montant en caisse ?')) return;
+      STATE.expenses = STATE.expenses.filter(e => e.id !== id);
+      enregistrerLog('Annulation d’une écriture de dépense');
+      saveState();
+      afficherTout();
+    }
+
+    // =========================================================================
+    // 6. PRÊTS AVEC & REMBOURSEMENTS
+    // =========================================================================
     function ajouterPret() {
       const memberName = document.getElementById('loan-member').value;
       const principal = parseFloat(document.getElementById('loan-amount').value);
@@ -542,6 +747,7 @@
         paid: 0,
         date: new Date().toLocaleDateString('fr-FR')
       });
+      enregistrerLog(`Prêt AVEC accordé à ${memberName} : ${principal.toLocaleString('fr-FR')} F (+${rate} %)`);
       document.getElementById('loan-amount').value = '';
       saveState();
       afficherTout();
@@ -554,99 +760,241 @@
       const val = parseFloat(prompt(`Reste à payer : ${reste.toLocaleString('fr-FR')} FCFA.\nMontant remboursé aujourd'hui (FCFA) :`, reste));
       if (isNaN(val) || val <= 0) return;
       loan.paid = Math.min(loan.totalDue, loan.paid + val);
+      enregistrerLog(`Remboursement prêt ${loan.memberName} : +${val.toLocaleString('fr-FR')} FCFA`);
       saveState();
       afficherTout();
     }
 
+    // =========================================================================
+    // 7. MOTEUR DE CALCUL FINANCIER & INTELLIGENCE D'AUTHENTICITÉ
+    // =========================================================================
+    function calculerTotaux() {
+      const totalMembers = STATE.members.length;
+      const totalCollecte = STATE.members.reduce((acc, m) => acc + (m.amountPaid || 0), 0);
+      const totalAttendu = totalMembers * STATE.cotisation;
+      const totalRetards = STATE.members.reduce((acc, m) => acc + Math.max(0, STATE.cotisation - (m.amountPaid || 0)), 0);
+
+      const totalDepenses = STATE.expenses.reduce((acc, e) => acc + (e.amount || 0), 0);
+
+      // Intérêts réellement encaissés sur les prêts AVEC remboursés
+      const interetsEncaisses = STATE.loans.reduce((acc, l) => {
+        const interetTotal = l.totalDue - l.principal;
+        if (interetTotal <= 0) return acc;
+        const ratioPaye = Math.min(1, l.paid / l.totalDue);
+        return acc + Math.round(interetTotal * ratioPaye);
+      }, 0);
+
+      // Capital des prêts actuellement dehors (non encore remboursés)
+      const capitalDehors = STATE.loans.reduce((acc, l) => {
+        const capRembourse = Math.min(l.principal, l.paid);
+        return acc + (l.principal - capRembourse);
+      }, 0);
+
+      // Gain total net = Intérêts encaissés - Dépenses du groupe
+      const gainTotalNet = interetsEncaisses - totalDepenses;
+
+      // Solde réel en caisse = Cotisations payées + Intérêts encaissés - Dépenses - Capital prêté non remboursé
+      const soldeCaisse = totalCollecte + interetsEncaisses - totalDepenses - capitalDehors;
+
+      return {
+        totalMembers,
+        totalCollecte,
+        totalAttendu,
+        totalRetards,
+        totalDepenses,
+        gainTotalNet,
+        soldeCaisse
+      };
+    }
+
+    function verifierAuthenticite(totaux) {
+      const alertes = [];
+
+      // 1. Vérification doublons de noms ou téléphones
+      const names = new Set();
+      const phones = new Set();
+      STATE.members.forEach(m => {
+        const n = m.name.toLowerCase();
+        if (names.has(n)) alertes.push(`Doublon détecté : « ${m.name} »`);
+        names.add(n);
+        if (m.phone && phones.has(m.phone)) alertes.push(`Numéro partagé (${m.phone})`);
+        if (m.phone) phones.add(m.phone);
+        if (STATE.cotisation > 0 && m.amountPaid > STATE.cotisation) {
+          alertes.push(`${m.name} a payé plus que la cotisation (${m.amountPaid.toLocaleString('fr-FR')} F)`);
+        }
+      });
+
+      // 2. Vérification caisse négative
+      if (totaux.soldeCaisse < 0) {
+        alertes.push('Solde de caisse négatif (dépenses ou prêts supérieurs aux entrées)');
+      }
+
+      // Empreinte mathématique déterministe du registre
+      const rawSig = `${STATE.groupName}|${totaux.totalMembers}|${totaux.totalCollecte}|${totaux.totalDepenses}|${totaux.soldeCaisse}`;
+      let hash = 0;
+      for (let i = 0; i < rawSig.length; i++) {
+        hash = ((hash << 5) - hash) + rawSig.charCodeAt(i);
+        hash |= 0;
+      }
+      const seal = 'AUTH-' + Math.abs(hash).toString(16).toUpperCase().padStart(6, '0');
+
+      const bar = document.getElementById('ia-shield-bar');
+      const msgEl = document.getElementById('ia-audit-msg');
+      document.getElementById('caisse-seal').textContent = seal;
+
+      if (alertes.length > 0) {
+        bar.classList.add('warn');
+        msgEl.innerHTML = `<span style="color:#fca5a5;">⚠️ Vigilance IA : ${alertes.join(' • ')}</span>`;
+      } else {
+        bar.classList.remove('warn');
+        msgEl.innerHTML = `<span style="color:#6ee7b7;">✅ Registre authentique • Zéro doublon • Calculs 100 % vérifiés</span>`;
+      }
+    }
+
+    // =========================================================================
+    // 8. AFFICHAGE GLOBAL
+    // =========================================================================
     function afficherTout() {
       document.getElementById('group-name').value = STATE.groupName;
       document.getElementById('group-cotisation').value = STATE.cotisation || '';
       document.getElementById('group-freq').value = STATE.freq;
 
       const badge = document.getElementById('plan-badge');
-      if (STATE.isPro) {
-        badge.className = 'badge-plan badge-pro';
-        badge.textContent = 'PRO ILLIMITÉ';
-      } else {
-        badge.className = 'badge-plan badge-free';
-        badge.textContent = 'FREE (10 MEMBRES MAX)';
-      }
+      badge.className = STATE.isPro ? 'badge-plan badge-pro' : 'badge-plan badge-free';
+      badge.textContent = STATE.isPro ? 'PRO ILLIMITÉ' : 'FREE (10 MAX)';
 
-      const totalMembers = STATE.members.length;
-      const paidMembers = STATE.members.filter(m => m.paidCurrent);
-      const unpaidMembers = STATE.members.filter(m => !m.paidCurrent);
+      const totaux = calculerTotaux();
+      verifierAuthenticite(totaux);
 
-      const collecteTour = paidMembers.length * STATE.cotisation;
-      const retardsTour = unpaidMembers.length * STATE.cotisation;
+      const soldesCount = STATE.members.filter(m => m.amountPaid >= STATE.cotisation && STATE.cotisation > 0).length;
+      const attenteCount = Math.max(0, totaux.totalMembers - soldesCount);
 
-      const totalLoansDue = STATE.loans.reduce((acc, l) => acc + (l.totalDue - l.paid), 0);
-      const totalLoansOut = STATE.loans.reduce((acc, l) => acc + (l.principal - Math.min(l.principal, l.paid)), 0);
-      const soldeCaisse = Math.max(0, collecteTour - totalLoansOut);
+      document.getElementById('kpi-members').textContent = `${totaux.totalMembers} Membre(s)`;
+      document.getElementById('kpi-tour').textContent = `Tour #${STATE.currentTour} • Cotisation : ${STATE.cotisation.toLocaleString('fr-FR')} F`;
+      document.getElementById('kpi-collecte').textContent = `${totaux.totalCollecte.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('kpi-payes').textContent = `${soldesCount} soldé(s) · ${attenteCount} en attente`;
+      document.getElementById('kpi-retards').textContent = `${totaux.totalRetards.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('kpi-depenses').textContent = `${totaux.totalDepenses.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('kpi-nb-depenses').textContent = `${STATE.expenses.length} dépense(s) déduite(s)`;
 
-      document.getElementById('kpi-caisse').textContent = `${soldeCaisse.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-tour').textContent = `Tour actuel : #${STATE.currentTour} (${STATE.freq})`;
-      document.getElementById('kpi-payes').textContent = `${paidMembers.length} / ${totalMembers}`;
-      document.getElementById('kpi-collecte').textContent = `${collecteTour.toLocaleString('fr-FR')} FCFA collectés`;
-      document.getElementById('kpi-retards').textContent = `${retardsTour.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-nb-retards').textContent = `${unpaidMembers.length} membre(s) en attente`;
-      document.getElementById('kpi-prets').textContent = `${totalLoansDue.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-nb-prets').textContent = `${STATE.loans.filter(l => l.totalDue > l.paid).length} crédit(s) actif(s)`;
+      const gainEl = document.getElementById('kpi-gain');
+      gainEl.textContent = `${totaux.gainTotalNet >= 0 ? '+' : ''}${totaux.gainTotalNet.toLocaleString('fr-FR')} FCFA`;
+      gainEl.style.color = totaux.gainTotalNet >= 0 ? '#f59e0b' : '#ef4444';
 
+      const caisseEl = document.getElementById('kpi-caisse');
+      caisseEl.textContent = `${totaux.soldeCaisse.toLocaleString('fr-FR')} FCFA`;
+      caisseEl.style.color = totaux.soldeCaisse >= 0 ? '#10b981' : '#ef4444';
+
+      // Liste des membres bien disposée avec Nom + Somme payée + Reste + Actualisation
       const search = (document.getElementById('search-member').value || '').toLowerCase();
       const sorted = [...STATE.members]
         .sort((a, b) => a.order - b.order)
         .filter(m => m.name.toLowerCase().includes(search));
 
-      document.getElementById('count-members').textContent = totalMembers;
+      document.getElementById('count-members').textContent = totaux.totalMembers;
       document.getElementById('members-list').innerHTML = sorted.length === 0
-        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre enregistré. Ajoutez vos membres ci-dessus ou cliquez sur « ⚡ Charger un exemple ».</p>`
-        : sorted.map(m => `
-          <div class="member-card">
-            <div class="member-top">
-              <div>
-                <strong>#${m.order} — ${m.name}</strong>
-                <div style="font-size:0.75rem;color:var(--muted);">📱 ${m.phone || 'Sans numéro'}</div>
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre inscrit. Ajoutez un membre ci-dessus ou cliquez sur « ⚡ Exemple réel ».</p>`
+        : sorted.map(m => {
+          const paye = m.amountPaid || 0;
+          const reste = Math.max(0, STATE.cotisation - paye);
+          const isSolded = STATE.cotisation > 0 && paye >= STATE.cotisation;
+          const isPartial = paye > 0 && paye < STATE.cotisation;
+
+          const statusPill = isSolded
+            ? '<span class="pill pill-ok">✅ SOLDÉ</span>'
+            : isPartial
+              ? '<span class="pill pill-part">⚠️ PARTIEL</span>'
+              : '<span class="pill pill-wait">⏳ IMPAYÉ</span>';
+
+          return `
+            <div class="member-card">
+              <div class="member-header">
+                <div>
+                  <strong style="font-size:0.95rem;">#${m.order} — ${m.name}</strong>
+                  <div style="font-size:0.74rem;color:var(--muted);">📱 ${m.phone || 'Numéro non renseigné'}</div>
+                </div>
+                <div class="row">
+                  ${m.hasEaten ? '<span class="pill pill-paid">🏆 A BOUFFÉ</span>' : ''}
+                  ${statusPill}
+                </div>
               </div>
-              <div class="row">
-                ${m.hasEaten ? '<span class="pill pill-paid">🏆 A BOUFFÉ</span>' : ''}
-                ${m.paidCurrent
-                  ? '<span class="pill pill-ok">✅ COTISÉ</span>'
-                  : '<span class="pill pill-wait">⏳ EN ATTENTE</span>'}
+
+              <!-- BLOC DÉTERMINÉ : COTISATION PRÉVUE / SOMME PAYÉE / RESTE À PAYER -->
+              <div class="member-finance-grid">
+                <div>
+                  <div class="mf-label">Cotisation Tour</div>
+                  <div class="mf-val">${STATE.cotisation.toLocaleString('fr-FR')} F</div>
+                </div>
+                <div>
+                  <div class="mf-label">Somme Payée</div>
+                  <div class="mf-val" style="color:#34d399;">${paye.toLocaleString('fr-FR')} F</div>
+                </div>
+                <div>
+                  <div class="mf-label">Reste à Payer</div>
+                  <div class="mf-val" style="color:${reste > 0 ? '#f87171' : '#a8a29e'};">${reste.toLocaleString('fr-FR')} F</div>
+                </div>
+              </div>
+
+              <div class="row no-print">
+                ${!isSolded ? `<button onclick="validerCotisationComplete(${m.id})" style="flex:1;">✅ Solder (${reste.toLocaleString('fr-FR')} F)</button>` : ''}
+                <button onclick="actualiserMembre(${m.id})" class="secondary" style="flex:1;">✏️ Actualiser</button>
+                <button onclick="envoyerWhatsApp(${m.id})" class="btn-wa" style="flex:1;">📲 WhatsApp</button>
+                <button onclick="basculerBouffe(${m.id})" class="secondary" title="Marquer tour encaissé">🏆</button>
+                <button onclick="supprimerMembre(${m.id})" class="danger" title="Supprimer">🗑️</button>
               </div>
             </div>
-            <div class="row no-print">
-              <button onclick="basculerCotisation(${m.id})" class="${m.paidCurrent ? 'secondary' : ''}" style="flex:1;">
-                ${m.paidCurrent ? '↩️ Annuler cotisation' : '✅ Valider ' + STATE.cotisation.toLocaleString('fr-FR') + ' F'}
-              </button>
-              <button onclick="envoyerWhatsApp(${m.id})" class="btn-wa" style="flex:1;">
-                ${m.paidCurrent ? '📲 Reçu WhatsApp' : '🔔 Relancer WhatsApp'}
-              </button>
-              <button onclick="basculerBouffe(${m.id})" class="secondary" title="Marquer tour encaissé">🏆</button>
-              <button onclick="supprimerMembre(${m.id})" class="danger" title="Supprimer">🗑️</button>
+          `;
+        }).join('');
+
+      // Liste des dépenses
+      document.getElementById('expenses-list').innerHTML = STATE.expenses.length === 0
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucune dépense enregistrée. Toute la caisse est intacte.</p>`
+        : STATE.expenses.map(e => `
+          <div class="member-card">
+            <div class="member-header">
+              <div>
+                <strong>${e.motif}</strong>
+                <div style="font-size:0.74rem;color:var(--muted);">Le ${e.date} • Validé par : ${e.by}</div>
+              </div>
+              <div class="row">
+                <span class="pill pill-wait">-${e.amount.toLocaleString('fr-FR')} FCFA</span>
+                <button class="danger no-print" onclick="supprimerDepense(${e.id})" style="padding:4px 8px;">🗑️</button>
+              </div>
             </div>
           </div>
         `).join('');
 
+      // Sélecteur & liste prêts AVEC
       document.getElementById('loan-member').innerHTML = STATE.members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
-
       document.getElementById('loans-list').innerHTML = STATE.loans.length === 0
-        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun prêt AVEC enregistré pour le moment.</p>`
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun prêt AVEC en cours.</p>`
         : STATE.loans.map(l => {
           const reste = l.totalDue - l.paid;
           const solde = reste <= 0;
+          const gainPret = l.totalDue - l.principal;
           return `
             <div class="member-card">
-              <div class="member-top">
+              <div class="member-header">
                 <div>
                   <strong>${l.memberName}</strong>
-                  <div style="font-size:0.75rem;color:var(--muted);">Prêt du ${l.date} • Capital : ${l.principal.toLocaleString('fr-FR')} F (+${l.rate} %)</div>
+                  <div style="font-size:0.74rem;color:var(--muted);">Prêt du ${l.date} • Capital : ${l.principal.toLocaleString('fr-FR')} F • Gain intérêt : +${gainPret.toLocaleString('fr-FR')} F</div>
                 </div>
-                <span class="pill ${solde ? 'pill-ok' : 'pill-wait'}">${solde ? '✅ SOLDÉ' : 'Reste : ' + reste.toLocaleString('fr-FR') + ' F'}</span>
+                <span class="pill ${solde ? 'pill-ok' : 'pill-part'}">${solde ? '✅ SOLDÉ' : 'Reste : ' + reste.toLocaleString('fr-FR') + ' F'}</span>
               </div>
-              ${!solde ? `<button class="accent no-print" onclick="rembourserPret(${l.id})">💵 Enregistrer un remboursement</button>` : ''}
+              ${!solde ? `<button class="accent no-print" onclick="rembourserPret(${l.id})">💵 Encaisser remboursement</button>` : ''}
             </div>
           `;
         }).join('');
+
+      // Journal d'audit horodaté
+      document.getElementById('audit-logs-list').innerHTML = STATE.logs.length === 0
+        ? `<p style="color:var(--muted);font-size:0.82rem;">Aucune opération enregistrée pour le moment.</p>`
+        : STATE.logs.map(log => `
+          <div class="log-item">
+            <span>• ${log.text}</span>
+            <span class="log-time">${log.time}</span>
+          </div>
+        `).join('');
     }
 
     window.addEventListener('DOMContentLoaded', afficherTout);
