@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TONTINE & AVEC PRO" />
-  <title>TONTINE & AVEC PRO v2.5 — Transparence & Audit IA</title>
+  <title>TONTINE & AVEC PRO v2.6 — Transparence & Audit IA</title>
 
   <!-- LOGO EXCLUSIF CERCLE DE SOLIDARITÉ & CAGNOTTE DORÉE -->
   <link id="apple-touch-icon" rel="apple-touch-icon" />
@@ -155,6 +155,17 @@
     }
     input:focus, select:focus { border-color: var(--primary); }
 
+    /* CONFIGURATION MOBILE ERGONOMIQUE (CORRECTION #2) */
+    .config-grid {
+      display: grid; grid-template-columns: 1fr; gap: 8px;
+    }
+    .config-subgrid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    @media (min-width: 768px) {
+      .config-grid { grid-template-columns: 2fr 2fr; }
+    }
+
     button, .btn-wave, .btn-wa {
       background: var(--primary); color: #291502; font-weight: 800; border: none;
       padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 0.82rem;
@@ -275,7 +286,7 @@
           <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
         </svg>
         <div>
-          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v2.5 CERTIFIÉE</span></h1>
+          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v2.6 CERTIFIÉE</span></h1>
           <p>Dispositif clair • Authenticité certifiée • Calcul cumulé exact</p>
         </div>
       </div>
@@ -312,7 +323,7 @@
       </div>
     </div>
 
-    <!-- PARAMÈTRES GÉNÉRAUX DU GROUPE -->
+    <!-- PARAMÈTRES GÉNÉRAUX DU GROUPE (ERGONOMIE MOBILE AMÉLIORÉE) -->
     <section class="card">
       <div class="card-title">
         <span>⚙️ Configuration du Groupe</span>
@@ -321,14 +332,16 @@
           <button class="accent" onclick="window.print()" style="font-size:0.74rem;padding:6px 9px;">🖨️ Bilan PDF</button>
         </div>
       </div>
-      <div class="row form-mobile">
-        <input type="text" id="group-name" placeholder="Nom du groupe (ex: AVEC Solidarité)" oninput="sauvegarderConfig()" style="flex:2;" />
-        <input type="number" id="group-cotisation" placeholder="Cotisation prévue (FCFA)" oninput="sauvegarderConfig()" style="flex:1;" />
-        <select id="group-freq" onchange="sauvegarderConfig()" style="flex:1;">
-          <option value="Hebdomadaire">Chaque Semaine</option>
-          <option value="Mensuelle">Chaque Mois</option>
-          <option value="Quinzaine">Chaque 15 jours</option>
-        </select>
+      <div class="config-grid">
+        <input type="text" id="group-name" placeholder="Nom du groupe (ex: AVEC Solidarité)" oninput="sauvegarderConfig()" style="width:100%;" />
+        <div class="config-subgrid">
+          <input type="number" id="group-cotisation" placeholder="Cotisation (FCFA)" oninput="sauvegarderConfig()" style="width:100%;" />
+          <select id="group-freq" onchange="sauvegarderConfig()" style="width:100%;">
+            <option value="Hebdomadaire">Chaque Semaine</option>
+            <option value="Mensuelle">Chaque Mois</option>
+            <option value="Quinzaine">Chaque 15 jours</option>
+          </select>
+        </div>
       </div>
     </section>
 
@@ -496,9 +509,12 @@
 
   <script>
     // =========================================================================
-    // 1. ÉTAT GLOBAL & PERSISTANCE CUMULÉE SANS PERTE
+    // 1. ÉTAT GLOBAL & MIGRATION AUTOMATIQUE DEPUIS v2.5
     // =========================================================================
-    let STATE = JSON.parse(localStorage.getItem('tontine_avec_v25') || 'null') || {
+    const savedV26 = JSON.parse(localStorage.getItem('tontine_avec_v26') || 'null');
+    const savedV25 = JSON.parse(localStorage.getItem('tontine_avec_v25') || 'null');
+
+    let STATE = savedV26 || savedV25 || {
       groupName: 'AVEC Solidarité Côte d’Ivoire',
       cotisation: 10000,
       freq: 'Hebdomadaire',
@@ -513,7 +529,7 @@
     };
 
     function saveState() {
-      localStorage.setItem('tontine_avec_v25', JSON.stringify(STATE));
+      localStorage.setItem('tontine_avec_v26', JSON.stringify(STATE));
     }
 
     function enregistrerLog(actionText) {
@@ -660,426 +676,3 @@
         return alert('Limite gratuite atteinte (10 membres max). Passez en PRO illimité (2 000 FCFA/mois) pour ajouter tout votre groupe !');
       }
       const name = document.getElementById('m-name').value.trim();
-      const phone = document.getElementById('m-phone').value.replace(/\s+/g, '');
-      const amountPaid = Math.max(0, parseFloat(document.getElementById('m-paid-init').value) || 0);
-      const order = parseInt(document.getElementById('m-order').value, 10) || (STATE.members.length + 1);
-
-      if (!name) return alert('Veuillez saisir le nom du membre.');
-
-      const doublon = STATE.members.find(m => m.name.toLowerCase() === name.toLowerCase());
-      if (doublon && !confirm(`⚠️ Attention : « ${doublon.name} » est déjà inscrit. Confirmer l'ajout ?`)) return;
-
-      STATE.members.push({ id: Date.now(), name, phone, order, amountPaid, hasEaten: false, amountReceived: 0 });
-      enregistrerLog(`Inscription membre #${order} : ${name} (${amountPaid.toLocaleString('fr-FR')} F payés)`);
-
-      document.getElementById('m-name').value = '';
-      document.getElementById('m-phone').value = '';
-      document.getElementById('m-paid-init').value = '';
-      document.getElementById('m-order').value = '';
-      saveState();
-      afficherTout();
-    }
-
-    function validerCotisationComplete(id) {
-      const m = STATE.members.find(x => x.id === id);
-      if (!m) return;
-      m.amountPaid = STATE.cotisation;
-      enregistrerLog(`Paiement soldé : ${m.name} → ${m.amountPaid.toLocaleString('fr-FR')} FCFA`);
-      saveState();
-      afficherTout();
-    }
-
-    function actualiserMembre(id) {
-      const m = STATE.members.find(x => x.id === id);
-      if (!m) return;
-
-      const newName = prompt('✏️ Actualiser le Nom & Prénom du membre :', m.name);
-      if (newName === null) return;
-      if (newName.trim()) m.name = newName.trim();
-
-      const newPaidStr = prompt(`💰 Actualiser la SOMME PAYÉE par ${m.name} (Cotisation prévue : ${STATE.cotisation.toLocaleString('fr-FR')} FCFA) :`, m.amountPaid);
-      if (newPaidStr !== null && !isNaN(parseFloat(newPaidStr))) {
-        m.amountPaid = Math.max(0, parseFloat(newPaidStr));
-      }
-
-      const newPhone = prompt('📱 Actualiser le numéro WhatsApp :', m.phone);
-      if (newPhone !== null) m.phone = newPhone.replace(/\s+/g, '');
-
-      const newOrderStr = prompt('🔢 Actualiser le numéro d’ordre du Tour :', m.order);
-      if (newOrderStr !== null && !isNaN(parseInt(newOrderStr, 10))) {
-        m.order = parseInt(newOrderStr, 10);
-      }
-
-      enregistrerLog(`Actualisation fiche ${m.name} : somme payée = ${m.amountPaid.toLocaleString('fr-FR')} FCFA`);
-      saveState();
-      afficherTout();
-    }
-
-    function remettreCagnotte(id) {
-      const m = STATE.members.find(x => x.id === id);
-      if (!m) return;
-
-      if (m.hasEaten) {
-        if (!confirm(`Annuler la remise de cagnotte de ${m.name} (${(m.amountReceived || 0).toLocaleString('fr-FR')} FCFA) et remettre la somme en caisse ?`)) return;
-        STATE.totalDistributed = Math.max(0, (STATE.totalDistributed || 0) - (m.amountReceived || 0));
-        m.hasEaten = false;
-        m.amountReceived = 0;
-        enregistrerLog(`Annulation remise cagnotte pour ${m.name}`);
-      } else {
-        const totaux = calculerTotaux();
-        const suggestion = Math.min(totaux.soldeCaisse, totaux.collecteTourActuel || totaux.soldeCaisse);
-        const val = parseFloat(prompt(`🏆 Montant de la cagnotte remise à ${m.name} (Disponible en caisse : ${totaux.soldeCaisse.toLocaleString('fr-FR')} FCFA) :`, suggestion));
-        if (isNaN(val) || val <= 0) return;
-        if (val > totaux.soldeCaisse && !confirm(`⚠️ Ce montant (${val.toLocaleString('fr-FR')} F) dépasse le solde en caisse (${totaux.soldeCaisse.toLocaleString('fr-FR')} F). Confirmer ?`)) return;
-
-        m.hasEaten = true;
-        m.amountReceived = val;
-        STATE.totalDistributed = (STATE.totalDistributed || 0) + val;
-        enregistrerLog(`🏆 Cagnotte remise à ${m.name} : -${val.toLocaleString('fr-FR')} FCFA`);
-      }
-      saveState();
-      afficherTout();
-    }
-
-    function supprimerMembre(id) {
-      const m = STATE.members.find(x => x.id === id);
-      if (!m || !confirm(`Retirer ${m.name} du registre ?`)) return;
-      STATE.members = STATE.members.filter(x => x.id !== id);
-      enregistrerLog(`Suppression du membre : ${m.name}`);
-      saveState();
-      afficherTout();
-    }
-
-    function nouveauTour() {
-      const collecteTour = STATE.members.reduce((acc, m) => acc + (m.amountPaid || 0), 0);
-      if (!confirm(`Clôturer le Tour #${STATE.currentTour} (${collecteTour.toLocaleString('fr-FR')} FCFA collectés sont archivés dans la caisse cumulée) et ouvrir le Tour #${STATE.currentTour + 1} ?`)) return;
-
-      STATE.pastToursCollected = (STATE.pastToursCollected || 0) + collecteTour;
-      STATE.currentTour += 1;
-      STATE.members.forEach(m => { m.amountPaid = 0; });
-      enregistrerLog(`Clôture Tour #${STATE.currentTour - 1} (+${collecteTour.toLocaleString('fr-FR')} F archivés) → Ouverture Tour #${STATE.currentTour}`);
-      saveState();
-      afficherTout();
-    }
-
-    function envoyerWhatsApp(id) {
-      const m = STATE.members.find(x => x.id === id);
-      if (!m) return;
-      const cleanPhone = m.phone.startsWith('225') ? m.phone : ('225' + m.phone.replace(/^0+/, ''));
-      const paye = m.amountPaid.toLocaleString('fr-FR');
-      const reste = Math.max(0, STATE.cotisation - m.amountPaid).toLocaleString('fr-FR');
-
-      const msg = m.amountPaid >= STATE.cotisation && STATE.cotisation > 0
-        ? `✅ *REÇU OFFICIEL — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nVotre cotisation du *Tour #${STATE.currentTour}* d'un montant de *${paye} FCFA* est soldée.\n\nMerci pour votre régularité ! 🤝`
-        : `🔔 *SITUATION COTISATION — ${STATE.groupName}*\n\nBonjour *${m.name}* (Tour #${STATE.currentTour}) :\n• Déjà payé : *${paye} FCFA*\n• Reste à payer : *${reste} FCFA*\n\nMerci de régulariser rapidement pour le bon déroulement du groupe ! 🙏`;
-
-      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    function partagerBilanGroupeWhatsApp() {
-      const totaux = calculerTotaux();
-      const seal = document.getElementById('caisse-seal').textContent;
-      const benef = document.getElementById('banner-beneficiary').textContent;
-
-      const msg = `📊 *BILAN OFFICIEL — ${STATE.groupName}*\n`
-        + `📅 Tour actuel : *#${STATE.currentTour}* (${STATE.freq})\n`
-        + `👥 Membres inscrits : *${totaux.totalMembers}*\n`
-        + `🎯 Bénéficiaire du tour : *${benef}*\n\n`
-        + `💰 *SITUATION FINANCIÈRE :*\n`
-        + `• Encaissé ce tour : *${totaux.collecteTourActuel.toLocaleString('fr-FR')} FCFA*\n`
-        + `• Cumul total cotisations : *${totaux.totalCollecteCumule.toLocaleString('fr-FR')} FCFA*\n`
-        + `• Cagnottes distribuées : *${totaux.totalDistributed.toLocaleString('fr-FR')} FCFA*\n`
-        + `• Dépenses du groupe : *${totaux.totalDepenses.toLocaleString('fr-FR')} FCFA*\n`
-        + `• Gain net (Intérêts − Dépenses) : *${totaux.gainTotalNet >= 0 ? '+' : ''}${totaux.gainTotalNet.toLocaleString('fr-FR')} FCFA*\n`
-        + `• ✅ *SOLDE RÉEL EN CAISSE : ${totaux.soldeCaisse.toLocaleString('fr-FR')} FCFA*\n\n`
-        + `🛡️ Sceau d'authenticité : \`${seal}\``;
-
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    // =========================================================================
-    // 6. DÉPENSES & PRÊTS AVEC
-    // =========================================================================
-    function ajouterDepense() {
-      const motif = document.getElementById('exp-motif').value.trim();
-      const amount = parseFloat(document.getElementById('exp-amount').value);
-      const by = document.getElementById('exp-by').value.trim() || 'Bureau';
-
-      if (!motif || isNaN(amount) || amount <= 0) return alert('Veuillez préciser le motif et un montant valide.');
-
-      const soldeActuel = calculerTotaux().soldeCaisse;
-      if (amount > soldeActuel && !confirm(`⚠️ Alerte Authenticité : cette dépense (${amount.toLocaleString('fr-FR')} F) dépasse le solde en caisse (${soldeActuel.toLocaleString('fr-FR')} F). Confirmer ?`)) return;
-
-      STATE.expenses.unshift({ id: Date.now(), motif, amount, by, date: new Date().toLocaleDateString('fr-FR') });
-      enregistrerLog(`Dépense : -${amount.toLocaleString('fr-FR')} FCFA (${motif} — par ${by})`);
-
-      document.getElementById('exp-motif').value = '';
-      document.getElementById('exp-amount').value = '';
-      document.getElementById('exp-by').value = '';
-      saveState();
-      afficherTout();
-    }
-
-    function supprimerDepense(id) {
-      if (!confirm('Annuler cette dépense et remettre le montant en caisse ?')) return;
-      STATE.expenses = STATE.expenses.filter(e => e.id !== id);
-      enregistrerLog('Annulation d’une écriture de dépense');
-      saveState();
-      afficherTout();
-    }
-
-    function ajouterPret() {
-      const memberName = document.getElementById('loan-member').value;
-      const principal = parseFloat(document.getElementById('loan-amount').value);
-      const rate = parseFloat(document.getElementById('loan-rate').value) || 0;
-      if (!memberName || isNaN(principal) || principal <= 0) return alert('Choisissez un membre et un montant valide.');
-
-      const totalDue = Math.round(principal * (1 + rate / 100));
-      STATE.loans.unshift({ id: Date.now(), memberName, principal, rate, totalDue, paid: 0, date: new Date().toLocaleDateString('fr-FR') });
-      enregistrerLog(`Prêt AVEC accordé à ${memberName} : ${principal.toLocaleString('fr-FR')} F (+${rate} %)`);
-      document.getElementById('loan-amount').value = '';
-      saveState();
-      afficherTout();
-    }
-
-    function rembourserPret(id) {
-      const loan = STATE.loans.find(l => l.id === id);
-      if (!loan) return;
-      const reste = loan.totalDue - loan.paid;
-      const val = parseFloat(prompt(`Reste à payer : ${reste.toLocaleString('fr-FR')} FCFA.\nMontant remboursé aujourd'hui (FCFA) :`, reste));
-      if (isNaN(val) || val <= 0) return;
-      loan.paid = Math.min(loan.totalDue, loan.paid + val);
-      enregistrerLog(`Remboursement prêt ${loan.memberName} : +${val.toLocaleString('fr-FR')} FCFA`);
-      saveState();
-      afficherTout();
-    }
-
-    // =========================================================================
-    // 7. MOTEUR FINANCIER CUMULÉ & INTELLIGENCE D'AUTHENTICITÉ
-    // =========================================================================
-    function calculerTotaux() {
-      const totalMembers = STATE.members.length;
-      const collecteTourActuel = STATE.members.reduce((acc, m) => acc + (m.amountPaid || 0), 0);
-      const totalCollecteCumule = (STATE.pastToursCollected || 0) + collecteTourActuel;
-      const totalRetards = STATE.members.reduce((acc, m) => acc + Math.max(0, STATE.cotisation - (m.amountPaid || 0)), 0);
-      const totalDistributed = STATE.totalDistributed || 0;
-      const totalDepenses = STATE.expenses.reduce((acc, e) => acc + (e.amount || 0), 0);
-
-      const interetsEncaisses = STATE.loans.reduce((acc, l) => {
-        const interetTotal = l.totalDue - l.principal;
-        if (interetTotal <= 0) return acc;
-        const ratioPaye = Math.min(1, l.paid / l.totalDue);
-        return acc + Math.round(interetTotal * ratioPaye);
-      }, 0);
-
-      const capitalDehors = STATE.loans.reduce((acc, l) => {
-        const capRembourse = Math.min(l.principal, l.paid);
-        return acc + (l.principal - capRembourse);
-      }, 0);
-
-      const gainTotalNet = interetsEncaisses - totalDepenses;
-      const soldeCaisse = totalCollecteCumule + interetsEncaisses - totalDistributed - totalDepenses - capitalDehors;
-
-      return {
-        totalMembers,
-        collecteTourActuel,
-        totalCollecteCumule,
-        totalRetards,
-        totalDistributed,
-        totalDepenses,
-        gainTotalNet,
-        soldeCaisse
-      };
-    }
-
-    function verifierAuthenticite(totaux) {
-      const alertes = [];
-      const names = new Set();
-      const phones = new Set();
-
-      STATE.members.forEach(m => {
-        const n = m.name.toLowerCase();
-        if (names.has(n)) alertes.push(`Doublon détecté : « ${m.name} »`);
-        names.add(n);
-        if (m.phone && phones.has(m.phone)) alertes.push(`Numéro partagé (${m.phone})`);
-        if (m.phone) phones.add(m.phone);
-        if (STATE.cotisation > 0 && m.amountPaid > STATE.cotisation) {
-          alertes.push(`${m.name} dépasse la cotisation (${m.amountPaid.toLocaleString('fr-FR')} F)`);
-        }
-      });
-
-      if (totaux.soldeCaisse < 0) {
-        alertes.push('Solde de caisse négatif (sorties supérieures aux entrées)');
-      }
-
-      const rawSig = `${STATE.groupName}|${totaux.totalMembers}|${totaux.totalCollecteCumule}|${totaux.totalDistributed}|${totaux.totalDepenses}|${totaux.soldeCaisse}`;
-      let hash = 0;
-      for (let i = 0; i < rawSig.length; i++) {
-        hash = ((hash << 5) - hash) + rawSig.charCodeAt(i);
-        hash |= 0;
-      }
-      const seal = 'AUTH-' + Math.abs(hash).toString(16).toUpperCase().padStart(6, '0');
-
-      const bar = document.getElementById('ia-shield-bar');
-      const msgEl = document.getElementById('ia-audit-msg');
-      document.getElementById('caisse-seal').textContent = seal;
-
-      if (alertes.length > 0) {
-        bar.classList.add('warn');
-        msgEl.innerHTML = `<span style="color:#fca5a5;">⚠️ Vigilance IA : ${alertes.join(' • ')}</span>`;
-      } else {
-        bar.classList.remove('warn');
-        msgEl.innerHTML = `<span style="color:#6ee7b7;">✅ Registre authentique • Zéro doublon • Soldes cumulés vérifiés</span>`;
-      }
-    }
-
-    // =========================================================================
-    // 8. AFFICHAGE GLOBAL
-    // =========================================================================
-    function afficherTout() {
-      document.getElementById('group-name').value = STATE.groupName;
-      document.getElementById('group-cotisation').value = STATE.cotisation || '';
-      document.getElementById('group-freq').value = STATE.freq;
-
-      const badge = document.getElementById('plan-badge');
-      badge.className = STATE.isPro ? 'badge-plan badge-pro' : 'badge-plan badge-free';
-      badge.textContent = STATE.isPro ? 'PRO ILLIMITÉ' : 'FREE (10 MAX)';
-
-      const totaux = calculerTotaux();
-      verifierAuthenticite(totaux);
-
-      // Identification du bénéficiaire du tour actuel
-      document.getElementById('banner-tour-num').textContent = STATE.currentTour;
-      const benefMember = STATE.members.find(m => m.order === STATE.currentTour) || STATE.members.find(m => !m.hasEaten);
-      document.getElementById('banner-beneficiary').textContent = benefMember
-        ? `#${benefMember.order} — ${benefMember.name} (${benefMember.hasEaten ? '✅ Cagnotte déjà remise' : '⏳ En attente de remise'})`
-        : 'Tous les membres ont reçu leur tour';
-
-      document.getElementById('kpi-members').textContent = `${totaux.totalMembers} Membre(s)`;
-      document.getElementById('kpi-tour').textContent = `Tour #${STATE.currentTour} • ${STATE.cotisation.toLocaleString('fr-FR')} F`;
-      document.getElementById('kpi-collecte').textContent = `${totaux.totalCollecteCumule.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-payes').textContent = `Tour : ${totaux.collecteTourActuel.toLocaleString('fr-FR')} F • Passés : ${(STATE.pastToursCollected || 0).toLocaleString('fr-FR')} F`;
-      document.getElementById('kpi-distribue').textContent = `${totaux.totalDistributed.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-retards').textContent = `Reste tour : ${totaux.totalRetards.toLocaleString('fr-FR')} F`;
-      document.getElementById('kpi-depenses').textContent = `${totaux.totalDepenses.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-nb-depenses').textContent = `${STATE.expenses.length} dépense(s) déduite(s)`;
-
-      const gainEl = document.getElementById('kpi-gain');
-      gainEl.textContent = `${totaux.gainTotalNet >= 0 ? '+' : ''}${totaux.gainTotalNet.toLocaleString('fr-FR')} FCFA`;
-      gainEl.style.color = totaux.gainTotalNet >= 0 ? '#f59e0b' : '#ef4444';
-
-      const caisseEl = document.getElementById('kpi-caisse');
-      caisseEl.textContent = `${totaux.soldeCaisse.toLocaleString('fr-FR')} FCFA`;
-      caisseEl.style.color = totaux.soldeCaisse >= 0 ? '#10b981' : '#ef4444';
-
-      const search = (document.getElementById('search-member').value || '').toLowerCase();
-      const sorted = [...STATE.members]
-        .sort((a, b) => a.order - b.order)
-        .filter(m => m.name.toLowerCase().includes(search));
-
-      document.getElementById('count-members').textContent = totaux.totalMembers;
-      document.getElementById('members-list').innerHTML = sorted.length === 0
-        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre inscrit. Ajoutez un membre ci-dessus ou cliquez sur « ⚡ Exemple réel ».</p>`
-        : sorted.map(m => {
-          const paye = m.amountPaid || 0;
-          const reste = Math.max(0, STATE.cotisation - paye);
-          const isSolded = STATE.cotisation > 0 && paye >= STATE.cotisation;
-          const isPartial = paye > 0 && paye < STATE.cotisation;
-
-          const statusPill = isSolded
-            ? '<span class="pill pill-ok">✅ SOLDÉ</span>'
-            : isPartial
-              ? '<span class="pill pill-part">⚠️ PARTIEL</span>'
-              : '<span class="pill pill-wait">⏳ IMPAYÉ</span>';
-
-          return `
-            <div class="member-card">
-              <div class="member-header">
-                <div>
-                  <strong style="font-size:0.95rem;">#${m.order} — ${m.name}</strong>
-                  <div style="font-size:0.74rem;color:var(--muted);">📱 ${m.phone || 'Numéro non renseigné'}</div>
-                </div>
-                <div class="row">
-                  ${m.hasEaten ? `<span class="pill pill-paid">🏆 A BOUFFÉ (${(m.amountReceived || 0).toLocaleString('fr-FR')} F)</span>` : ''}
-                  ${statusPill}
-                </div>
-              </div>
-
-              <div class="member-finance-grid">
-                <div>
-                  <div class="mf-label">Cotisation Tour</div>
-                  <div class="mf-val">${STATE.cotisation.toLocaleString('fr-FR')} F</div>
-                </div>
-                <div>
-                  <div class="mf-label">Somme Payée</div>
-                  <div class="mf-val" style="color:#34d399;">${paye.toLocaleString('fr-FR')} F</div>
-                </div>
-                <div>
-                  <div class="mf-label">Reste à Payer</div>
-                  <div class="mf-val" style="color:${reste > 0 ? '#f87171' : '#a8a29e'};">${reste.toLocaleString('fr-FR')} F</div>
-                </div>
-              </div>
-
-              <div class="row no-print">
-                ${!isSolded ? `<button onclick="validerCotisationComplete(${m.id})" style="flex:1;">✅ Solder (${reste.toLocaleString('fr-FR')} F)</button>` : ''}
-                <button onclick="actualiserMembre(${m.id})" class="secondary" style="flex:1;">✏️ Actualiser</button>
-                <button onclick="remettreCagnotte(${m.id})" class="secondary" style="flex:1;">${m.hasEaten ? '↩️ Annuler cagnotte' : '🏆 Remettre cagnotte'}</button>
-                <button onclick="envoyerWhatsApp(${m.id})" class="btn-wa">📲</button>
-                <button onclick="supprimerMembre(${m.id})" class="danger">🗑️</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-      document.getElementById('expenses-list').innerHTML = STATE.expenses.length === 0
-        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucune dépense enregistrée.</p>`
-        : STATE.expenses.map(e => `
-          <div class="member-card">
-            <div class="member-header">
-              <div>
-                <strong>${e.motif}</strong>
-                <div style="font-size:0.74rem;color:var(--muted);">Le ${e.date} • Validé par : ${e.by}</div>
-              </div>
-              <div class="row">
-                <span class="pill pill-wait">-${e.amount.toLocaleString('fr-FR')} FCFA</span>
-                <button class="danger no-print" onclick="supprimerDepense(${e.id})" style="padding:4px 8px;">🗑️</button>
-              </div>
-            </div>
-          </div>
-        `).join('');
-
-      document.getElementById('loan-member').innerHTML = STATE.members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
-      document.getElementById('loans-list').innerHTML = STATE.loans.length === 0
-        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun prêt AVEC en cours.</p>`
-        : STATE.loans.map(l => {
-          const reste = l.totalDue - l.paid;
-          const solde = reste <= 0;
-          const gainPret = l.totalDue - l.principal;
-          return `
-            <div class="member-card">
-              <div class="member-header">
-                <div>
-                  <strong>${l.memberName}</strong>
-                  <div style="font-size:0.74rem;color:var(--muted);">Prêt du ${l.date} • Capital : ${l.principal.toLocaleString('fr-FR')} F • Gain intérêt : +${gainPret.toLocaleString('fr-FR')} F</div>
-                </div>
-                <span class="pill ${solde ? 'pill-ok' : 'pill-part'}">${solde ? '✅ SOLDÉ' : 'Reste : ' + reste.toLocaleString('fr-FR') + ' F'}</span>
-              </div>
-              ${!solde ? `<button class="accent no-print" onclick="rembourserPret(${l.id})">💵 Encaisser remboursement</button>` : ''}
-            </div>
-          `;
-        }).join('');
-
-      document.getElementById('audit-logs-list').innerHTML = STATE.logs.length === 0
-        ? `<p style="color:var(--muted);font-size:0.82rem;">Aucune opération enregistrée pour le moment.</p>`
-        : STATE.logs.map(log => `
-          <div class="log-item">
-            <span>• ${log.text}</span>
-            <span class="log-time">${log.time}</span>
-          </div>
-        `).join('');
-    }
-
-    window.addEventListener('DOMContentLoaded', afficherTout);
-  </script>
-</body>
-</html>
