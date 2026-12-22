@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TONTINE & AVEC PRO" />
-  <title>TONTINE & AVEC PRO v2.6 — Transparence & Audit IA</title>
+  <title>TONTINE & AVEC PRO v3.0 — Édition Blindée & Multi-Groupes</title>
 
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
@@ -41,7 +41,7 @@
       document.getElementById('apple-touch-icon').href = iconUrl;
 
       const manifest = {
-        name: 'TONTINE & AVEC PRO — Gestion & Audit IA',
+        name: 'TONTINE & AVEC PRO v3.0 — Gestion & Audit IA',
         short_name: 'TONTINE PRO',
         start_url: location.href.split('#')[0],
         display: 'standalone',
@@ -82,7 +82,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 60px;
+      padding-bottom: 70px;
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
 
@@ -97,14 +97,30 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
     .brand-logo { width: 42px; height: 42px; flex-shrink: 0; border-radius: 11px; }
-    .brand h1 { font-size: 1.18rem; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .brand p { color: #fde68a; font-size: 0.76rem; margin-top: 2px; }
+    .brand h1 { font-size: 1.15rem; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .brand p { color: #fde68a; font-size: 0.75rem; margin-top: 2px; }
 
     .badge-plan {
       padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 0.7rem; text-transform: uppercase;
     }
     .badge-free { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid #b45309; }
     .badge-pro { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+
+    /* Bandeau Mode Essai / Retour en lieu sûr */
+    .demo-safe-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.26), rgba(120, 53, 15, 0.5));
+      border: 2px solid #ef4444;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .demo-safe-banner strong { color: #fca5a5; font-size: 0.88rem; }
+    .demo-safe-banner p { color: #fde68a; font-size: 0.76rem; margin-top: 2px; }
 
     .ia-shield-bar {
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(28, 25, 23, 0.95));
@@ -161,6 +177,7 @@
     }
     button:hover { background: var(--primary-hover); }
     button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
     button.accent { background: var(--emerald); color: #052e16; }
     button.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
@@ -225,14 +242,21 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
 
-    /* Fenêtre Admin tactile */
     .admin-modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85);
       z-index: 9999; align-items: center; justify-content: center; padding: 14px;
     }
     .admin-modal {
       background: var(--surface); border: 1px solid var(--primary); border-radius: 14px;
-      max-width: 420px; width: 100%; padding: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      max-width: 420px; width: 100%; padding: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .toast-notif {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #0c0a09; color: #fde68a; border: 1px solid var(--primary);
+      padding: 10px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.75); z-index: 9998; display: none;
+      max-width: 92vw; text-align: center;
     }
 
     @media (max-width: 600px) {
@@ -248,7 +272,7 @@
     @media print {
       body { background: #fff; color: #000; }
       header { background: #fff; color: #000; border-bottom: 2px solid #000; }
-      .no-print, .tabs, .wave-box, .admin-modal-overlay { display: none !important; }
+      .no-print, .tabs, .wave-box, .admin-modal-overlay, .demo-safe-banner, .toast-notif { display: none !important; }
       .card, .kpi, .member-card, .ia-shield-bar, .beneficiary-banner { background: #fff; border: 1px solid #ccc; color: #000; }
       .member-finance-grid { background: #f8fafc; border-color: #999; }
     }
@@ -281,11 +305,12 @@
           <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
         </svg>
         <div>
-          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v2.6 CERTIFIÉE</span></h1>
-          <p>Dispositif clair • Authenticité certifiée • Calcul cumulé exact</p>
+          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v3.0 BLINDÉE</span></h1>
+          <p>Multi-Groupes • Retour en lieu sûr • Calcul cumulé exact</p>
         </div>
       </div>
       <div class="row">
+        <button id="btn-undo" class="secondary no-print" onclick="annulerDerniereAction()" disabled style="padding:7px 10px;font-size:0.74rem;" title="Annuler la dernière modification">↩️ Annuler</button>
         <button class="no-print" onclick="installerApp()" style="padding:7px 10px;font-size:0.74rem;">📲 Installer</button>
         <button class="secondary no-print" onclick="ouvrirAdminModal()" style="padding:7px 10px;font-size:0.74rem;">🔑 Admin</button>
         <span id="plan-badge" class="badge-plan badge-free">FREE (10 MAX)</span>
@@ -294,6 +319,17 @@
   </header>
 
   <main class="container">
+
+    <!-- Bandeau de protection Mode Essai -->
+    <div id="demo-safe-banner" class="demo-safe-banner no-print">
+      <div>
+        <strong>🧪 MODE ESSAI / DÉMONSTRATION ACTIF</strong>
+        <p>Simulation isolée : aucune donnée réelle n'est écrasée. Revenez en lieu sûr à tout moment.</p>
+      </div>
+      <button class="accent" onclick="quitterEssaiLieuSur()" style="padding:9px 14px;font-size:0.82rem;box-shadow:0 2px 10px rgba(16,185,129,0.35);">
+        🛡️ Quitter l'essai & Revenir en lieu sûr
+      </button>
+    </div>
 
     <div id="ia-shield-bar" class="ia-shield-bar">
       <div>
@@ -309,7 +345,7 @@
     <div class="beneficiary-banner">
       <div>
         <strong>🎯 Bénéficiaire du Tour #<span id="banner-tour-num">1</span> :</strong>
-        <span id="banner-beneficiary" style="color:#fde68a;font-weight:700;">Non défini</span>
+        <span id="banner-beneficiary" style="color:#fde68a;font-weight:700;">Aucun membre inscrit</span>
       </div>
       <div class="row no-print">
         <button class="btn-wa" onclick="partagerBilanGroupeWhatsApp()" style="padding:6px 10px;font-size:0.75rem;">📢 Bilan Réunion WhatsApp</button>
@@ -318,15 +354,24 @@
 
     <section class="card">
       <div class="card-title">
-        <span>⚙️ Configuration du Groupe</span>
+        <span>⚙️ Configuration & Multi-Groupes</span>
         <div class="row no-print">
-          <button class="secondary" onclick="chargerDemo()" style="font-size:0.74rem;padding:6px 9px;">⚡ Exemple réel</button>
+          <button id="btn-demo-toggle" class="secondary" onclick="chargerDemo()" style="font-size:0.74rem;padding:6px 9px;">⚡ Exemple réel</button>
+          <button class="secondary" onclick="reinitialiserCahierVierge()" style="font-size:0.74rem;padding:6px 9px;">🧹 Remettre à 0</button>
           <button class="accent" onclick="window.print()" style="font-size:0.74rem;padding:6px 9px;">🖨️ Bilan PDF</button>
         </div>
       </div>
+
+      <!-- Sélecteur Multi-Groupes -->
+      <div class="row form-mobile no-print" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--border);">
+        <select id="group-switcher" onchange="changerDeGroupe(this.value)" style="flex:2;border-color:var(--primary);"></select>
+        <button class="secondary" onclick="creerNouveauGroupe()" style="font-size:0.76rem;">➕ Nouveau Groupe</button>
+        <button id="btn-del-group" class="danger" onclick="supprimerGroupeActuel()" style="font-size:0.76rem;display:none;">🗑️ Supprimer ce groupe</button>
+      </div>
+
       <div class="row form-mobile">
         <input type="text" id="group-name" placeholder="Nom du groupe (ex: AVEC Solidarité)" oninput="sauvegarderConfig()" style="flex:2;" />
-        <input type="number" id="group-cotisation" placeholder="Cotisation prévue (FCFA)" oninput="sauvegarderConfig()" style="flex:1;" />
+        <input type="number" id="group-cotisation" min="0" placeholder="Cotisation prévue (FCFA)" oninput="sauvegarderConfig()" style="flex:1;" />
         <select id="group-freq" onchange="sauvegarderConfig()" style="flex:1;">
           <option value="Hebdomadaire">Chaque Semaine</option>
           <option value="Mensuelle">Chaque Mois</option>
@@ -338,27 +383,27 @@
     <div class="kpi-grid">
       <div class="kpi">
         <div class="label">Nombre de Membres</div>
-        <div class="value" id="kpi-members" style="color: var(--sky);">0 Membres</div>
-        <div class="sub" id="kpi-tour">Tour #1 • 0 FCFA</div>
+        <div class="value" id="kpi-members" style="color: var(--sky);">0 Membre(s)</div>
+        <div class="sub" id="kpi-tour">Tour #1 • 0 F</div>
       </div>
       <div class="kpi">
         <div class="label">Cotisations Encaissées</div>
         <div class="value" id="kpi-collecte" style="color: #34d399;">0 FCFA</div>
-        <div class="sub" id="kpi-payes">Tour : 0 F · Cumul : 0 F</div>
+        <div class="sub" id="kpi-payes">Tour : 0 F • Passés : 0 F</div>
       </div>
       <div class="kpi">
         <div class="label">Cagnottes Distribuées</div>
         <div class="value" id="kpi-distribue" style="color: #7dd3fc;">0 FCFA</div>
-        <div class="sub" id="kpi-retards">Reste à recouvrer : 0 F</div>
+        <div class="sub" id="kpi-retards">Reste tour : 0 F</div>
       </div>
       <div class="kpi">
         <div class="label">Total Dépenses Groupe</div>
         <div class="value" id="kpi-depenses" style="color: #fb7185;">0 FCFA</div>
-        <div class="sub" id="kpi-nb-depenses">0 sortie(s) enregistrée(s)</div>
+        <div class="sub" id="kpi-nb-depenses">0 dépense(s) déduite(s)</div>
       </div>
       <div class="kpi">
         <div class="label">Gain Total Net (Bénéfice)</div>
-        <div class="value" id="kpi-gain" style="color: var(--primary);">0 FCFA</div>
+        <div class="value" id="kpi-gain" style="color: var(--primary);">+0 FCFA</div>
         <div class="sub">Intérêts AVEC − Dépenses</div>
       </div>
       <div class="kpi" style="border-color: #10b981;">
@@ -384,8 +429,8 @@
         <div class="row form-mobile">
           <input type="text" id="m-name" placeholder="Nom & Prénom du membre" style="flex:2;" />
           <input type="tel" id="m-phone" placeholder="WhatsApp (ex: 0708091011)" style="flex:1.2;" />
-          <input type="number" id="m-paid-init" placeholder="Somme payée (FCFA)" style="flex:1;" />
-          <input type="number" id="m-order" placeholder="N° Tour" style="width:90px;" />
+          <input type="number" id="m-paid-init" min="0" placeholder="Somme payée (FCFA)" style="flex:1;" />
+          <input type="number" id="m-order" min="1" placeholder="N° Tour" style="width:90px;" />
           <button onclick="ajouterMembre()">Enregistrer</button>
         </div>
       </div>
@@ -411,7 +456,7 @@
         <div class="card-title"><span>💸 Enregistrer une dépense du groupe</span></div>
         <div class="row form-mobile">
           <input type="text" id="exp-motif" placeholder="Motif précis (ex: Frais réunion, Secours maladie...)" style="flex:2;" />
-          <input type="number" id="exp-amount" placeholder="Montant dépensé (FCFA)" style="flex:1;" />
+          <input type="number" id="exp-amount" min="1" placeholder="Montant dépensé (FCFA)" style="flex:1;" />
           <input type="text" id="exp-by" placeholder="Validé par (ex: Trésorière)" style="flex:1;" />
           <button class="danger" onclick="ajouterDepense()" style="background:#ef4444;color:#fff;">Déduire de la caisse</button>
         </div>
@@ -428,11 +473,13 @@
         <div class="card-title"><span>🏦 Accorder un prêt AVEC (Génère du gain pour la caisse)</span></div>
         <div class="row form-mobile">
           <select id="loan-member" style="flex:1.5;"></select>
-          <input type="number" id="loan-amount" placeholder="Capital prêté (FCFA)" style="flex:1;" />
+          <input type="number" id="loan-amount" min="1" placeholder="Capital prêté (FCFA)" style="flex:1;" />
           <select id="loan-rate" style="flex:1;">
             <option value="0">Intérêt 0 % (Secours)</option>
             <option value="5">Intérêt 5 %</option>
             <option value="10" selected>Intérêt 10 %</option>
+            <option value="15">Intérêt 15 %</option>
+            <option value="20">Intérêt 20 %</option>
           </select>
           <button class="accent" onclick="ajouterPret()">Valider le prêt</button>
         </div>
@@ -473,11 +520,12 @@
 
       <div class="card">
         <div class="card-title">
-          <span>💾 Sauvegarde & Restauration de Sécurité du Cahier</span>
+          <span>💾 Sauvegarde, Export Excel & Sécurité du Cahier</span>
           <div class="row">
-            <button class="secondary" onclick="exporterSauvegarde()" style="font-size:0.75rem;">💾 Télécharger sauvegarde (.json)</button>
+            <button class="secondary" onclick="exporterCSV()" style="font-size:0.75rem;">📊 Exporter Excel (.csv)</button>
+            <button class="secondary" onclick="exporterSauvegarde()" style="font-size:0.75rem;">💾 Sauvegarde (.json)</button>
             <label class="secondary" style="padding:8px 11px;border-radius:8px;cursor:pointer;font-size:0.75rem;border:1px solid var(--border);background:var(--surface-2);">
-              📂 Restaurer fichier
+              📂 Restaurer
               <input type="file" accept=".json" onchange="importerSauvegarde(event)" style="display:none;" />
             </label>
           </div>
@@ -494,10 +542,12 @@
     </section>
 
     <footer>
-      TONTINE & AVEC PRO — Conçu par <strong>Lanciné Doumbia</strong> • Côte d'Ivoire • WhatsApp (Moov) : +225 01 52 83 01 83 • Wave : +225 05 06 18 59 96 / +225 01 52 83 01 83
+      TONTINE & AVEC PRO v3.0 — Conçu par <strong>Lanciné Doumbia</strong> • Côte d'Ivoire • WhatsApp (Moov) : +225 01 52 83 01 83 • Wave : +225 05 06 18 59 96 / +225 01 52 83 01 83
     </footer>
 
   </main>
+
+  <div id="toast-notif" class="toast-notif"></div>
 
   <!-- Fenêtre Admin simple et tactile -->
   <div id="admin-modal-overlay" class="admin-modal-overlay no-print">
@@ -530,8 +580,46 @@
         .replace(/'/g, '&#39;');
     }
 
+    function notifier(msg) {
+      const el = document.getElementById('toast-notif');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = 'none'; }, 2800);
+    }
+
     const DEVICE_SALT = (navigator.userAgent || 'TV') + '|' + (screen.width || 360) + 'x' + (screen.height || 800);
     const MASTER_RECOVERY_KEY = 'TONTINE2026';
+    const STORAGE_KEY_V3 = 'tontine_avec_v30';
+    const LEGACY_KEY_V25 = 'tontine_avec_v25';
+    const BACKUP_REEL_KEY = 'tontine_avec_backup_reel_v3';
+
+    function creerGroupeVierge(id = 'grp_' + Date.now(), nom = '') {
+      return {
+        id,
+        groupName: nom,
+        cotisation: 0,
+        freq: 'Hebdomadaire',
+        currentTour: 1,
+        pastToursCollected: 0,
+        totalDistributed: 0,
+        members: [],
+        expenses: [],
+        loans: [],
+        logs: []
+      };
+    }
+
+    function creerStoreVierge(isPro = false, licCode = '') {
+      const premierGroupe = creerGroupeVierge('grp_default', '');
+      return {
+        isPro,
+        licCode,
+        isDemo: false,
+        activeGroupId: premierGroupe.id,
+        groups: [premierGroupe]
+      };
+    }
 
     function signerEtatLocal(val) {
       let h = 2166136261;
@@ -543,42 +631,103 @@
       return (h >>> 0).toString(16).toUpperCase();
     }
 
-    let STATE = JSON.parse(localStorage.getItem('tontine_avec_v25') || 'null') || {
-      groupName: 'AVEC Solidarité Côte d’Ivoire',
-      cotisation: 10000,
-      freq: 'Hebdomadaire',
-      currentTour: 1,
-      pastToursCollected: 0,
-      totalDistributed: 0,
-      isPro: false,
-      licCode: '',
-      members: [],
-      expenses: [],
-      loans: [],
-      logs: []
-    };
+    // Chargement & migration propre depuis v2.5/v2.6 sans jamais conserver d'exemple parasite
+    function initialiserStore() {
+      const rawV3 = localStorage.getItem(STORAGE_KEY_V3);
+      if (rawV3) {
+        try {
+          const parsed = JSON.parse(rawV3);
+          if (parsed && Array.isArray(parsed.groups) && parsed.groups.length > 0) {
+            return parsed;
+          }
+        } catch (e) {}
+      }
+
+      const rawLegacy = localStorage.getItem(LEGACY_KEY_V25);
+      if (rawLegacy) {
+        try {
+          const old = JSON.parse(rawLegacy);
+          const estAncienExemple = old.isDemo === true || old.groupName === 'AVEC Union & Progrès (Marché)' || old.groupName === 'AVEC Union & Progrès (Exemple)';
+          if (estAncienExemple) {
+            return creerStoreVierge(Boolean(old.isPro), old.licCode || '');
+          }
+          const grp = {
+            id: 'grp_default',
+            groupName: old.groupName || '',
+            cotisation: Number(old.cotisation) || 0,
+            freq: old.freq || 'Hebdomadaire',
+            currentTour: Number(old.currentTour) || 1,
+            pastToursCollected: Number(old.pastToursCollected) || 0,
+            totalDistributed: Number(old.totalDistributed) || 0,
+            members: Array.isArray(old.members) ? old.members : [],
+            expenses: Array.isArray(old.expenses) ? old.expenses : [],
+            loans: Array.isArray(old.loans) ? old.loans : [],
+            logs: Array.isArray(old.logs) ? old.logs : []
+          };
+          return {
+            isPro: Boolean(old.isPro),
+            licCode: old.licCode || '',
+            isDemo: false,
+            activeGroupId: grp.id,
+            groups: [grp]
+          };
+        } catch (e) {}
+      }
+
+      return creerStoreVierge();
+    }
+
+    let STORE = initialiserStore();
+    let UNDO_STACK = [];
+
+    function getActiveGroup() {
+      let g = STORE.groups.find(x => x.id === STORE.activeGroupId);
+      if (!g) {
+        g = STORE.groups[0] || creerGroupeVierge();
+        if (!STORE.groups.length) STORE.groups.push(g);
+        STORE.activeGroupId = g.id;
+      }
+      return g;
+    }
+
+    function pushUndoSnapshot() {
+      if (STORE.isDemo) return;
+      UNDO_STACK.push(JSON.stringify(STORE));
+      if (UNDO_STACK.length > 10) UNDO_STACK.shift();
+    }
+
+    function annulerDerniereAction() {
+      if (UNDO_STACK.length === 0) return;
+      const prev = JSON.parse(UNDO_STACK.pop());
+      STORE = prev;
+      saveStore();
+      afficherTout();
+      notifier('↩️ Dernière action annulée.');
+    }
+
+    function saveStore() {
+      if (STORE.isDemo) return; // Protège le stockage réel tant que le mode essai est actif
+      localStorage.setItem(STORAGE_KEY_V3, JSON.stringify(STORE));
+    }
 
     function verifierLicenceValide() {
-      if (!STATE.isPro) return false;
-      if (!STATE.licCode) return true; // Compatibilité ascendante avec les anciens états activés
-      const m = /^TV-PRO-(\d{4})-(\d{2})$/.exec(STATE.licCode);
+      if (!STORE.isPro) return false;
+      if (!STORE.licCode) return true;
+      const m = /^TV-PRO-(\d{4})-(\d{2})$/.exec(STORE.licCode);
       if (!m || calculerSignatureCode(m[1]) !== m[2]) return false;
       const savedSig = localStorage.getItem('tv_lic_sig');
       if (!savedSig) {
-        localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${STATE.licCode}`));
+        localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${STORE.licCode}`));
         return true;
       }
-      return savedSig === signerEtatLocal(`PRO:${STATE.licCode}`);
-    }
-
-    function saveState() {
-      localStorage.setItem('tontine_avec_v25', JSON.stringify(STATE));
+      return savedSig === signerEtatLocal(`PRO:${STORE.licCode}`);
     }
 
     function enregistrerLog(actionText) {
+      const grp = getActiveGroup();
       const now = new Date().toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-      STATE.logs.unshift({ time: now, text: actionText });
-      if (STATE.logs.length > 50) STATE.logs.pop();
+      grp.logs.unshift({ time: now, text: actionText });
+      if (grp.logs.length > 60) grp.logs.pop();
     }
 
     let deferredPrompt = null;
@@ -598,6 +747,49 @@
       const n = parseInt(num4, 10);
       const check = ((n * 17 + 183) % 89) + 10;
       return String(check);
+    }
+
+    /* --- MULTI-GROUPES --- */
+    function changerDeGroupe(groupId) {
+      if (STORE.isDemo) {
+        alert('Quittez d’abord le Mode Essai pour changer de groupe.');
+        afficherTout();
+        return;
+      }
+      STORE.activeGroupId = groupId;
+      UNDO_STACK = [];
+      saveStore();
+      afficherTout();
+    }
+
+    function creerNouveauGroupe() {
+      if (STORE.isDemo) return alert('Quittez d’abord le Mode Essai.');
+      if (!verifierLicenceValide() && STORE.groups.length >= 1) {
+        changerOnglet('audit');
+        return alert('La gestion de plusieurs groupes est réservée à la Licence PRO Illimitée (2 000 FCFA/mois).');
+      }
+      const nom = prompt('Nom du nouveau groupe (ex: AVEC Quartier Nord) :');
+      if (!nom || !nom.trim()) return;
+      pushUndoSnapshot();
+      const newGrp = creerGroupeVierge('grp_' + Date.now(), nom.trim());
+      STORE.groups.push(newGrp);
+      STORE.activeGroupId = newGrp.id;
+      enregistrerLog(`Création du groupe : ${newGrp.groupName}`);
+      saveStore();
+      afficherTout();
+      notifier(`✅ Groupe « ${newGrp.groupName} » créé.`);
+    }
+
+    function supprimerGroupeActuel() {
+      if (STORE.isDemo || STORE.groups.length <= 1) return;
+      const grp = getActiveGroup();
+      if (!confirm(`Supprimer définitivement le groupe « ${grp.groupName || 'Sans nom'} » et toutes ses écritures ?`)) return;
+      pushUndoSnapshot();
+      STORE.groups = STORE.groups.filter(g => g.id !== grp.id);
+      STORE.activeGroupId = STORE.groups[0].id;
+      saveStore();
+      afficherTout();
+      notifier('🗑️ Groupe supprimé.');
     }
 
     /* --- GESTION ADMIN SIMPLE & TACTILE --- */
@@ -665,20 +857,20 @@
       const raw = document.getElementById('pro-code-input').value.trim().toUpperCase();
       const match = /^TV-PRO-(\d{4})-(\d{2})$/.exec(raw);
       if (match && calculerSignatureCode(match[1]) === match[2]) {
-        STATE.isPro = true;
-        STATE.licCode = raw;
+        STORE.isPro = true;
+        STORE.licCode = raw;
         localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${raw}`));
         enregistrerLog('Activation certifiée de la Licence PRO Illimitée');
-        saveState();
+        if (!STORE.isDemo) saveStore();
         afficherTout();
-        alert('🎉 Félicitations ! Votre groupe est passé en version PRO illimitée.\n\nConservez bien votre code : ' + raw);
+        alert('🎉 Félicitations ! Votre application est passée en version PRO illimitée.\n\nConservez bien votre code : ' + raw);
       } else {
         alert('Code invalide ou non certifié. Réglez via Wave et demandez votre code officiel sur WhatsApp (+225 01 52 83 01 83).');
       }
     }
 
     function copierMaLicence() {
-      const code = STATE.licCode || '';
+      const code = STORE.licCode || '';
       if (!code) return;
       if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
       alert(`Votre code de licence PRO est : ${code}\n\nIl a été copié. Conservez-le précieusement.`);
@@ -699,8 +891,34 @@
     }
 
     function exporterSauvegarde() {
-      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
-      declencherTelechargement(blob, `Cahier_${STATE.groupName.replace(/\s+/g, '_')}_Tour${STATE.currentTour}.json`);
+      const grp = getActiveGroup();
+      const nomFichier = (grp.groupName || 'Groupe').replace(/\s+/g, '_');
+      const blob = new Blob([JSON.stringify(STORE, null, 2)], { type: 'application/json' });
+      declencherTelechargement(blob, `Sauvegarde_${nomFichier}_Tour${grp.currentTour}.json`);
+    }
+
+    function exporterCSV() {
+      const grp = getActiveGroup();
+      const lignes = [
+        ['Ordre', 'Nom & Prenom', 'Telephone', 'Cotisation Prevue (FCFA)', 'Somme Payee (FCFA)', 'Reste a Payer (FCFA)', 'Cagnotte Recue (FCFA)']
+      ];
+      [...grp.members].sort((a, b) => a.order - b.order).forEach(m => {
+        const paye = m.amountPaid || 0;
+        const reste = Math.max(0, grp.cotisation - paye);
+        lignes.push([
+          m.order,
+          `"${String(m.name).replace(/"/g, '""')}"`,
+          `"${m.phone || ''}"`,
+          grp.cotisation,
+          paye,
+          reste,
+          m.amountReceived || 0
+        ]);
+      });
+      const csvContent = '\uFEFF' + lignes.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const nomFichier = (grp.groupName || 'Tontine').replace(/\s+/g, '_');
+      declencherTelechargement(blob, `Registre_${nomFichier}_Tour${grp.currentTour}.csv`);
     }
 
     function importerSauvegarde(event) {
@@ -710,13 +928,34 @@
       reader.onload = (e) => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (!imported.members || typeof imported.currentTour !== 'number') throw new Error('Format invalide');
-          STATE = imported;
-          if (STATE.isPro && STATE.licCode) {
-            localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${STATE.licCode}`));
+          if (imported.groups && Array.isArray(imported.groups)) {
+            STORE = imported;
+            STORE.isDemo = false;
+          } else if (imported.members && typeof imported.currentTour === 'number') {
+            // Compatibilité avec les sauvegardes v2.5 / v2.6
+            STORE = creerStoreVierge(Boolean(imported.isPro), imported.licCode || '');
+            STORE.groups[0] = {
+              id: 'grp_default',
+              groupName: imported.groupName || '',
+              cotisation: Number(imported.cotisation) || 0,
+              freq: imported.freq || 'Hebdomadaire',
+              currentTour: Number(imported.currentTour) || 1,
+              pastToursCollected: Number(imported.pastToursCollected) || 0,
+              totalDistributed: Number(imported.totalDistributed) || 0,
+              members: imported.members,
+              expenses: imported.expenses || [],
+              loans: imported.loans || [],
+              logs: imported.logs || []
+            };
+          } else {
+            throw new Error('Format invalide');
+          }
+          localStorage.removeItem(BACKUP_REEL_KEY);
+          if (STORE.isPro && STORE.licCode) {
+            localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${STORE.licCode}`));
           }
           enregistrerLog('Restauration du cahier depuis fichier de sauvegarde');
-          saveState();
+          saveStore();
           afficherTout();
           alert('✅ Cahier restauré avec succès !');
         } catch (err) {
@@ -735,23 +974,32 @@
     }
 
     function sauvegarderConfig() {
-      STATE.groupName = document.getElementById('group-name').value.trim() || 'Ma Tontine';
-      STATE.cotisation = Math.max(0, parseFloat(document.getElementById('group-cotisation').value) || 0);
-      STATE.freq = document.getElementById('group-freq').value;
-      saveState();
+      const grp = getActiveGroup();
+      grp.groupName = document.getElementById('group-name').value.trim();
+      grp.cotisation = Math.max(0, parseFloat(document.getElementById('group-cotisation').value) || 0);
+      grp.freq = document.getElementById('group-freq').value;
+      saveStore();
       afficherTout();
     }
 
+    /* --- MODE ESSAI ISOLÉ & RETOUR EN LIEU SÛR --- */
     function chargerDemo() {
-      STATE = {
-        groupName: 'AVEC Union & Progrès (Marché)',
+      if (STORE.isDemo) {
+        quitterEssaiLieuSur();
+        return;
+      }
+
+      // Sauvegarde de sécurité du vrai registre avant de lancer l'essai
+      localStorage.setItem(BACKUP_REEL_KEY, JSON.stringify(STORE));
+
+      const demoGroup = {
+        id: 'grp_demo',
+        groupName: 'AVEC Union & Progrès (Exemple)',
         cotisation: 10000,
         freq: 'Hebdomadaire',
         currentTour: 3,
         pastToursCollected: 100000,
         totalDistributed: 100000,
-        isPro: STATE.isPro,
-        licCode: STATE.licCode || '',
         members: [
           { id: 1, name: 'Awa Traoré', phone: '2250708112233', order: 1, amountPaid: 10000, hasEaten: true, amountReceived: 50000 },
           { id: 2, name: 'Kouadio Koffi', phone: '2250504223344', order: 2, amountPaid: 10000, hasEaten: true, amountReceived: 50000 },
@@ -771,104 +1019,163 @@
           { time: '20/12 15:40', text: 'Paiement partiel Sékou Touré : 5 000 F sur 10 000 F' }
         ]
       };
-      saveState();
+
+      STORE = {
+        isPro: STORE.isPro,
+        licCode: STORE.licCode || '',
+        isDemo: true,
+        activeGroupId: 'grp_demo',
+        groups: [demoGroup]
+      };
       afficherTout();
+      notifier('🧪 Mode Essai activé. Vos vraies données sont protégées.');
+    }
+
+    function quitterEssaiLieuSur() {
+      const backupRaw = localStorage.getItem(BACKUP_REEL_KEY);
+      const keepPro = STORE.isPro;
+      const keepLic = STORE.licCode || '';
+
+      if (backupRaw) {
+        try {
+          const restored = JSON.parse(backupRaw);
+          restored.isDemo = false;
+          if (keepPro) {
+            restored.isPro = true;
+            restored.licCode = keepLic;
+          }
+          STORE = restored;
+          localStorage.removeItem(BACKUP_REEL_KEY);
+        } catch (e) {
+          STORE = creerStoreVierge(keepPro, keepLic);
+        }
+      } else {
+        STORE = creerStoreVierge(keepPro, keepLic);
+      }
+      saveStore();
+      afficherTout();
+      notifier('🛡️ Retour en lieu sûr effectué.');
+    }
+
+    function reinitialiserCahierVierge() {
+      if (!confirm('Voulez-vous vraiment vider toutes les lignes de ce groupe et remettre la caisse à 0 FCFA ?')) return;
+      pushUndoSnapshot();
+      const grp = getActiveGroup();
+      const clean = creerGroupeVierge(grp.id, grp.groupName);
+      Object.assign(grp, clean);
+      saveStore();
+      afficherTout();
+      notifier('🧹 Cahier remis à 0 FCFA.');
     }
 
     function ajouterMembre() {
+      const grp = getActiveGroup();
       const isProActive = verifierLicenceValide();
-      if (!isProActive && STATE.members.length >= 10) {
+      if (!isProActive && grp.members.length >= 10) {
         changerOnglet('audit');
         return alert('Limite gratuite atteinte (10 membres max). Passez en PRO illimité (2 000 FCFA/mois) pour ajouter tout votre groupe !');
       }
       const name = document.getElementById('m-name').value.trim();
       const phone = document.getElementById('m-phone').value.replace(/\s+/g, '');
       const amountPaid = Math.max(0, parseFloat(document.getElementById('m-paid-init').value) || 0);
-      const order = parseInt(document.getElementById('m-order').value, 10) || (STATE.members.length + 1);
+      const order = Math.max(1, parseInt(document.getElementById('m-order').value, 10) || (grp.members.length + 1));
 
       if (!name) return alert('Veuillez saisir le nom du membre.');
 
-      const doublon = STATE.members.find(m => m.name.toLowerCase() === name.toLowerCase());
+      const doublon = grp.members.find(m => m.name.toLowerCase() === name.toLowerCase());
       if (doublon && !confirm(`⚠️ Attention : « ${doublon.name} » est déjà inscrit. Confirmer l'ajout ?`)) return;
 
-      STATE.members.push({ id: Date.now(), name, phone, order, amountPaid, hasEaten: false, amountReceived: 0 });
+      pushUndoSnapshot();
+      grp.members.push({ id: Date.now(), name, phone, order, amountPaid, hasEaten: false, amountReceived: 0 });
       enregistrerLog(`Inscription membre #${order} : ${name} (${amountPaid.toLocaleString('fr-FR')} F payés)`);
 
       document.getElementById('m-name').value = '';
       document.getElementById('m-phone').value = '';
       document.getElementById('m-paid-init').value = '';
       document.getElementById('m-order').value = '';
-      saveState();
+      saveStore();
       afficherTout();
+      notifier(`✅ ${name} inscrit (#${order})`);
     }
 
     function validerCotisationComplete(id) {
-      const m = STATE.members.find(x => x.id === id);
+      const grp = getActiveGroup();
+      const m = grp.members.find(x => x.id === id);
       if (!m) return;
-      m.amountPaid = STATE.cotisation;
+      if (grp.cotisation <= 0) return alert('Définissez d’abord le montant de la cotisation prévue en haut.');
+      pushUndoSnapshot();
+      m.amountPaid = grp.cotisation;
       enregistrerLog(`Paiement soldé : ${m.name} → ${m.amountPaid.toLocaleString('fr-FR')} FCFA`);
-      saveState();
+      saveStore();
       afficherTout();
+      notifier(`✅ Cotisation soldée pour ${m.name}`);
     }
 
     function ajouterVersementPartiel(id) {
-      const m = STATE.members.find(x => x.id === id);
+      const grp = getActiveGroup();
+      const m = grp.members.find(x => x.id === id);
       if (!m) return;
-      const reste = Math.max(0, STATE.cotisation - (m.amountPaid || 0));
+      const reste = Math.max(0, grp.cotisation - (m.amountPaid || 0));
       const ajoutStr = prompt(`💵 Nouveau versement pour ${m.name}\n(Déjà payé : ${(m.amountPaid || 0).toLocaleString('fr-FR')} F • Reste : ${reste.toLocaleString('fr-FR')} F)\n\nSomme versée aujourd'hui (FCFA) :`, reste > 0 ? reste : '');
       if (ajoutStr === null) return;
       const ajout = parseFloat(ajoutStr);
       if (isNaN(ajout) || ajout <= 0) return alert('Veuillez saisir un montant valide.');
 
+      pushUndoSnapshot();
       m.amountPaid = (m.amountPaid || 0) + ajout;
       enregistrerLog(`Versement +${ajout.toLocaleString('fr-FR')} FCFA pour ${m.name} (Total payé : ${m.amountPaid.toLocaleString('fr-FR')} F)`);
-      saveState();
+      saveStore();
       afficherTout();
+      notifier(`💵 +${ajout.toLocaleString('fr-FR')} F enregistrés pour ${m.name}`);
     }
 
     function actualiserMembre(id) {
-      const m = STATE.members.find(x => x.id === id);
+      const grp = getActiveGroup();
+      const m = grp.members.find(x => x.id === id);
       if (!m) return;
       const oldName = m.name;
 
       const newName = prompt('✏️ Actualiser le Nom & Prénom du membre :', m.name);
       if (newName === null) return;
+
+      const newPaidStr = prompt(`💰 Actualiser la SOMME PAYÉE par ${newName.trim() || m.name} (Cotisation prévue : ${grp.cotisation.toLocaleString('fr-FR')} FCFA) :`, m.amountPaid);
+      if (newPaidStr === null) return;
+
+      const newPhone = prompt('📱 Actualiser le numéro WhatsApp :', m.phone);
+      if (newPhone === null) return;
+
+      const newOrderStr = prompt('🔢 Actualiser le numéro d’ordre du Tour :', m.order);
+      if (newOrderStr === null) return;
+
+      pushUndoSnapshot();
       if (newName.trim()) {
         m.name = newName.trim();
-        // Met à jour le nom sur ses éventuels prêts AVEC en cours
-        STATE.loans.forEach(l => {
+        grp.loans.forEach(l => {
           if (l.memberId === m.id || l.memberName === oldName) {
             l.memberId = m.id;
             l.memberName = m.name;
           }
         });
       }
-
-      const newPaidStr = prompt(`💰 Actualiser la SOMME PAYÉE par ${m.name} (Cotisation prévue : ${STATE.cotisation.toLocaleString('fr-FR')} FCFA) :`, m.amountPaid);
-      if (newPaidStr !== null && !isNaN(parseFloat(newPaidStr))) {
-        m.amountPaid = Math.max(0, parseFloat(newPaidStr));
-      }
-
-      const newPhone = prompt('📱 Actualiser le numéro WhatsApp :', m.phone);
-      if (newPhone !== null) m.phone = newPhone.replace(/\s+/g, '');
-
-      const newOrderStr = prompt('🔢 Actualiser le numéro d’ordre du Tour :', m.order);
-      if (newOrderStr !== null && !isNaN(parseInt(newOrderStr, 10))) {
-        m.order = parseInt(newOrderStr, 10);
-      }
+      if (!isNaN(parseFloat(newPaidStr))) m.amountPaid = Math.max(0, parseFloat(newPaidStr));
+      m.phone = newPhone.replace(/\s+/g, '');
+      if (!isNaN(parseInt(newOrderStr, 10))) m.order = Math.max(1, parseInt(newOrderStr, 10));
 
       enregistrerLog(`Actualisation fiche ${m.name} : somme payée = ${m.amountPaid.toLocaleString('fr-FR')} FCFA`);
-      saveState();
+      saveStore();
       afficherTout();
+      notifier(`✏️ Fiche de ${m.name} mise à jour`);
     }
 
     function remettreCagnotte(id) {
-      const m = STATE.members.find(x => x.id === id);
+      const grp = getActiveGroup();
+      const m = grp.members.find(x => x.id === id);
       if (!m) return;
 
       if (m.hasEaten) {
         if (!confirm(`Annuler la remise de cagnotte de ${m.name} (${(m.amountReceived || 0).toLocaleString('fr-FR')} FCFA) et remettre la somme en caisse ?`)) return;
-        STATE.totalDistributed = Math.max(0, (STATE.totalDistributed || 0) - (m.amountReceived || 0));
+        pushUndoSnapshot();
+        grp.totalDistributed = Math.max(0, (grp.totalDistributed || 0) - (m.amountReceived || 0));
         m.hasEaten = false;
         m.amountReceived = 0;
         enregistrerLog(`Annulation remise cagnotte pour ${m.name}`);
@@ -879,71 +1186,84 @@
         if (isNaN(val) || val <= 0) return;
         if (val > totaux.soldeCaisse && !confirm(`⚠️ Ce montant (${val.toLocaleString('fr-FR')} F) dépasse le solde en caisse (${totaux.soldeCaisse.toLocaleString('fr-FR')} F). Confirmer ?`)) return;
 
+        pushUndoSnapshot();
         m.hasEaten = true;
         m.amountReceived = val;
-        STATE.totalDistributed = (STATE.totalDistributed || 0) + val;
+        grp.totalDistributed = (grp.totalDistributed || 0) + val;
         enregistrerLog(`🏆 Cagnotte remise à ${m.name} : -${val.toLocaleString('fr-FR')} FCFA`);
       }
-      saveState();
+      saveStore();
       afficherTout();
     }
 
     function supprimerMembre(id) {
-      const m = STATE.members.find(x => x.id === id);
+      const grp = getActiveGroup();
+      const m = grp.members.find(x => x.id === id);
       if (!m || !confirm(`Retirer ${m.name} du registre ?`)) return;
-      STATE.members = STATE.members.filter(x => x.id !== id);
+      pushUndoSnapshot();
+      grp.members = grp.members.filter(x => x.id !== id);
       enregistrerLog(`Suppression du membre : ${m.name}`);
-      saveState();
+      saveStore();
       afficherTout();
+      notifier(`🗑️ ${m.name} retiré`);
     }
 
     function nouveauTour() {
-      const collecteTour = STATE.members.reduce((acc, m) => acc + (m.amountPaid || 0), 0);
-      if (!confirm(`Clôturer le Tour #${STATE.currentTour} (${collecteTour.toLocaleString('fr-FR')} FCFA collectés sont archivés dans la caisse cumulée) et ouvrir le Tour #${STATE.currentTour + 1} ?`)) return;
+      const grp = getActiveGroup();
+      const collecteTour = grp.members.reduce((acc, m) => acc + (m.amountPaid || 0), 0);
+      if (!confirm(`Clôturer le Tour #${grp.currentTour} (${collecteTour.toLocaleString('fr-FR')} FCFA collectés sont archivés dans la caisse cumulée) et ouvrir le Tour #${grp.currentTour + 1} ?`)) return;
 
-      STATE.pastToursCollected = (STATE.pastToursCollected || 0) + collecteTour;
-      STATE.currentTour += 1;
-      STATE.members.forEach(m => { m.amountPaid = 0; });
-      enregistrerLog(`Clôture Tour #${STATE.currentTour - 1} (+${collecteTour.toLocaleString('fr-FR')} F archivés) → Ouverture Tour #${STATE.currentTour}`);
-      saveState();
+      pushUndoSnapshot();
+      grp.pastToursCollected = (grp.pastToursCollected || 0) + collecteTour;
+      grp.currentTour += 1;
+      grp.members.forEach(m => { m.amountPaid = 0; });
+      enregistrerLog(`Clôture Tour #${grp.currentTour - 1} (+${collecteTour.toLocaleString('fr-FR')} F archivés) → Ouverture Tour #${grp.currentTour}`);
+      saveStore();
       afficherTout();
+      notifier(`🔄 Tour #${grp.currentTour} ouvert !`);
     }
 
     function envoyerWhatsApp(id) {
-      const m = STATE.members.find(x => x.id === id);
+      const grp = getActiveGroup();
+      const m = grp.members.find(x => x.id === id);
       if (!m) return;
       if (!m.phone) return alert('Ajoutez d’abord le numéro WhatsApp de ce membre via ✏️ Actualiser.');
       const cleanPhone = m.phone.startsWith('225') ? m.phone : ('225' + m.phone.replace(/^0+/, ''));
       const paye = m.amountPaid.toLocaleString('fr-FR');
-      const reste = Math.max(0, STATE.cotisation - m.amountPaid).toLocaleString('fr-FR');
+      const reste = Math.max(0, grp.cotisation - m.amountPaid).toLocaleString('fr-FR');
+      const nomGroupe = grp.groupName || 'Notre Groupe Tontine';
 
-      const msg = m.amountPaid >= STATE.cotisation && STATE.cotisation > 0
-        ? `✅ *REÇU OFFICIEL — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nVotre cotisation du *Tour #${STATE.currentTour}* d'un montant de *${paye} FCFA* est soldée.\n\nMerci pour votre régularité ! 🤝`
-        : `🔔 *SITUATION COTISATION — ${STATE.groupName}*\n\nBonjour *${m.name}* (Tour #${STATE.currentTour}) :\n• Déjà payé : *${paye} FCFA*\n• Reste à payer : *${reste} FCFA*\n\nMerci de régulariser rapidement pour le bon déroulement du groupe ! 🙏`;
+      const msg = m.amountPaid >= grp.cotisation && grp.cotisation > 0
+        ? `✅ *REÇU OFFICIEL — ${nomGroupe}*\n\nBonjour *${m.name}*,\nVotre cotisation du *Tour #${grp.currentTour}* d'un montant de *${paye} FCFA* est soldée.\n\nMerci pour votre régularité ! 🤝`
+        : `🔔 *SITUATION COTISATION — ${nomGroupe}*\n\nBonjour *${m.name}* (Tour #${grp.currentTour}) :\n• Déjà payé : *${paye} FCFA*\n• Reste à payer : *${reste} FCFA*\n\nMerci de régulariser rapidement pour le bon déroulement du groupe ! 🙏`;
 
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function envoyerRappelPretWhatsApp(loanId) {
-      const loan = STATE.loans.find(l => l.id === loanId);
+      const grp = getActiveGroup();
+      const loan = grp.loans.find(l => l.id === loanId);
       if (!loan) return;
-      const member = STATE.members.find(m => m.id === loan.memberId || m.name === loan.memberName);
+      const member = grp.members.find(m => m.id === loan.memberId || m.name === loan.memberName);
       if (!member || !member.phone) return alert('Aucun numéro WhatsApp renseigné pour ce membre.');
 
       const cleanPhone = member.phone.startsWith('225') ? member.phone : ('225' + member.phone.replace(/^0+/, ''));
       const reste = Math.max(0, loan.totalDue - loan.paid).toLocaleString('fr-FR');
-      const msg = `🏦 *SUIVI PRÊT AVEC — ${STATE.groupName}*\n\nBonjour *${loan.memberName}*,\nRappel concernant votre prêt du ${loan.date} :\n• Montant total dû : *${loan.totalDue.toLocaleString('fr-FR')} FCFA*\n• Déjà remboursé : *${loan.paid.toLocaleString('fr-FR')} FCFA*\n• Reste à solder : *${reste} FCFA*\n\nMerci pour votre bonne collaboration ! 🤝`;
+      const nomGroupe = grp.groupName || 'Notre Groupe AVEC';
+      const msg = `🏦 *SUIVI PRÊT AVEC — ${nomGroupe}*\n\nBonjour *${loan.memberName}*,\nRappel concernant votre prêt du ${loan.date} :\n• Montant total dû : *${loan.totalDue.toLocaleString('fr-FR')} FCFA*\n• Déjà remboursé : *${loan.paid.toLocaleString('fr-FR')} FCFA*\n• Reste à solder : *${reste} FCFA*\n\nMerci pour votre bonne collaboration ! 🤝`;
 
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function partagerBilanGroupeWhatsApp() {
+      const grp = getActiveGroup();
       const totaux = calculerTotaux();
       const seal = document.getElementById('caisse-seal').textContent;
       const benef = document.getElementById('banner-beneficiary').textContent;
+      const nomGroupe = grp.groupName || 'Notre Groupe Tontine';
 
-      const msg = `📊 *BILAN OFFICIEL — ${STATE.groupName}*\n`
-        + `📅 Tour actuel : *#${STATE.currentTour}* (${STATE.freq})\n`
+      const msg = `📊 *BILAN OFFICIEL — ${nomGroupe}*\n`
+        + `📅 Tour actuel : *#${grp.currentTour}* (${grp.freq})\n`
         + `👥 Membres inscrits : *${totaux.totalMembers}*\n`
         + `🎯 Bénéficiaire du tour : *${benef}*\n\n`
         + `💰 *SITUATION FINANCIÈRE :*\n`
@@ -959,6 +1279,7 @@
     }
 
     function ajouterDepense() {
+      const grp = getActiveGroup();
       const motif = document.getElementById('exp-motif').value.trim();
       const amount = parseFloat(document.getElementById('exp-amount').value);
       const by = document.getElementById('exp-by').value.trim() || 'Bureau';
@@ -968,27 +1289,32 @@
       const soldeActuel = calculerTotaux().soldeCaisse;
       if (amount > soldeActuel && !confirm(`⚠️ Alerte Authenticité : cette dépense (${amount.toLocaleString('fr-FR')} F) dépasse le solde en caisse (${soldeActuel.toLocaleString('fr-FR')} F). Confirmer ?`)) return;
 
-      STATE.expenses.unshift({ id: Date.now(), motif, amount, by, date: new Date().toLocaleDateString('fr-FR') });
+      pushUndoSnapshot();
+      grp.expenses.unshift({ id: Date.now(), motif, amount, by, date: new Date().toLocaleDateString('fr-FR') });
       enregistrerLog(`Dépense : -${amount.toLocaleString('fr-FR')} FCFA (${motif} — par ${by})`);
 
       document.getElementById('exp-motif').value = '';
       document.getElementById('exp-amount').value = '';
       document.getElementById('exp-by').value = '';
-      saveState();
+      saveStore();
       afficherTout();
+      notifier(`💸 Dépense de ${amount.toLocaleString('fr-FR')} F enregistrée`);
     }
 
     function supprimerDepense(id) {
+      const grp = getActiveGroup();
       if (!confirm('Annuler cette dépense et remettre le montant en caisse ?')) return;
-      STATE.expenses = STATE.expenses.filter(e => e.id !== id);
+      pushUndoSnapshot();
+      grp.expenses = grp.expenses.filter(e => e.id !== id);
       enregistrerLog('Annulation d’une écriture de dépense');
-      saveState();
+      saveStore();
       afficherTout();
     }
 
     function ajouterPret() {
+      const grp = getActiveGroup();
       const memberId = parseInt(document.getElementById('loan-member').value, 10);
-      const member = STATE.members.find(m => m.id === memberId);
+      const member = grp.members.find(m => m.id === memberId);
       const principal = parseFloat(document.getElementById('loan-amount').value);
       const rate = parseFloat(document.getElementById('loan-rate').value) || 0;
       if (!member || isNaN(principal) || principal <= 0) return alert('Choisissez un membre et un montant valide.');
@@ -996,8 +1322,9 @@
       const soldeActuel = calculerTotaux().soldeCaisse;
       if (principal > soldeActuel && !confirm(`⚠️ Attention : ce prêt (${principal.toLocaleString('fr-FR')} F) dépasse le solde en caisse (${soldeActuel.toLocaleString('fr-FR')} F). Confirmer ?`)) return;
 
+      pushUndoSnapshot();
       const totalDue = Math.round(principal * (1 + rate / 100));
-      STATE.loans.unshift({
+      grp.loans.unshift({
         id: Date.now(),
         memberId: member.id,
         memberName: member.name,
@@ -1009,38 +1336,53 @@
       });
       enregistrerLog(`Prêt AVEC accordé à ${member.name} : ${principal.toLocaleString('fr-FR')} F (+${rate} %)`);
       document.getElementById('loan-amount').value = '';
-      saveState();
+      saveStore();
       afficherTout();
+      notifier(`🏦 Prêt accordé à ${member.name}`);
     }
 
     function rembourserPret(id) {
-      const loan = STATE.loans.find(l => l.id === id);
+      const grp = getActiveGroup();
+      const loan = grp.loans.find(l => l.id === id);
       if (!loan) return;
       const reste = loan.totalDue - loan.paid;
       const val = parseFloat(prompt(`Reste à payer : ${reste.toLocaleString('fr-FR')} FCFA.\nMontant remboursé aujourd'hui (FCFA) :`, reste));
       if (isNaN(val) || val <= 0) return;
+      pushUndoSnapshot();
       loan.paid = Math.min(loan.totalDue, loan.paid + val);
       enregistrerLog(`Remboursement prêt ${loan.memberName} : +${val.toLocaleString('fr-FR')} FCFA`);
-      saveState();
+      saveStore();
+      afficherTout();
+      notifier(`💵 +${val.toLocaleString('fr-FR')} F remboursés`);
+    }
+
+    function supprimerPret(id) {
+      const grp = getActiveGroup();
+      if (!confirm('Annuler et supprimer ce prêt du registre ?')) return;
+      pushUndoSnapshot();
+      grp.loans = grp.loans.filter(l => l.id !== id);
+      enregistrerLog('Annulation d’un prêt AVEC');
+      saveStore();
       afficherTout();
     }
 
     function calculerTotaux() {
-      const totalMembers = STATE.members.length;
-      const collecteTourActuel = STATE.members.reduce((acc, m) => acc + (m.amountPaid || 0), 0);
-      const totalCollecteCumule = (STATE.pastToursCollected || 0) + collecteTourActuel;
-      const totalRetards = STATE.members.reduce((acc, m) => acc + Math.max(0, STATE.cotisation - (m.amountPaid || 0)), 0);
-      const totalDistributed = STATE.totalDistributed || 0;
-      const totalDepenses = STATE.expenses.reduce((acc, e) => acc + (e.amount || 0), 0);
+      const grp = getActiveGroup();
+      const totalMembers = grp.members.length;
+      const collecteTourActuel = grp.members.reduce((acc, m) => acc + (m.amountPaid || 0), 0);
+      const totalCollecteCumule = (grp.pastToursCollected || 0) + collecteTourActuel;
+      const totalRetards = grp.members.reduce((acc, m) => acc + Math.max(0, grp.cotisation - (m.amountPaid || 0)), 0);
+      const totalDistributed = grp.totalDistributed || 0;
+      const totalDepenses = grp.expenses.reduce((acc, e) => acc + (e.amount || 0), 0);
 
-      const interetsEncaisses = STATE.loans.reduce((acc, l) => {
+      const interetsEncaisses = grp.loans.reduce((acc, l) => {
         const interetTotal = l.totalDue - l.principal;
         if (interetTotal <= 0) return acc;
         const ratioPaye = Math.min(1, l.paid / l.totalDue);
         return acc + Math.round(interetTotal * ratioPaye);
       }, 0);
 
-      const capitalDehors = STATE.loans.reduce((acc, l) => {
+      const capitalDehors = grp.loans.reduce((acc, l) => {
         const capRembourse = Math.min(l.principal, l.paid);
         return acc + (l.principal - capRembourse);
       }, 0);
@@ -1061,17 +1403,21 @@
     }
 
     function verifierAuthenticite(totaux) {
+      const grp = getActiveGroup();
       const alertes = [];
       const names = new Set();
       const phones = new Set();
+      const orders = new Set();
 
-      STATE.members.forEach(m => {
+      grp.members.forEach(m => {
         const n = m.name.toLowerCase();
         if (names.has(n)) alertes.push(`Doublon détecté : « ${escapeHTML(m.name)} »`);
         names.add(n);
+        if (orders.has(m.order)) alertes.push(`N° Tour #${m.order} en double`);
+        orders.add(m.order);
         if (m.phone && phones.has(m.phone)) alertes.push(`Numéro partagé (${escapeHTML(m.phone)})`);
         if (m.phone) phones.add(m.phone);
-        if (STATE.cotisation > 0 && m.amountPaid > STATE.cotisation) {
+        if (grp.cotisation > 0 && m.amountPaid > grp.cotisation) {
           alertes.push(`${escapeHTML(m.name)} dépasse la cotisation (${m.amountPaid.toLocaleString('fr-FR')} F)`);
         }
       });
@@ -1080,7 +1426,7 @@
         alertes.push('Solde de caisse négatif (sorties supérieures aux entrées)');
       }
 
-      const rawSig = `${STATE.groupName}|${totaux.totalMembers}|${totaux.totalCollecteCumule}|${totaux.totalDistributed}|${totaux.totalDepenses}|${totaux.soldeCaisse}`;
+      const rawSig = `${grp.groupName}|${totaux.totalMembers}|${totaux.totalCollecteCumule}|${totaux.totalDistributed}|${totaux.totalDepenses}|${totaux.soldeCaisse}`;
       let hash = 0;
       for (let i = 0; i < rawSig.length; i++) {
         hash = ((hash << 5) - hash) + rawSig.charCodeAt(i);
@@ -1102,34 +1448,62 @@
     }
 
     function afficherTout() {
-      document.getElementById('group-name').value = STATE.groupName;
-      document.getElementById('group-cotisation').value = STATE.cotisation || '';
-      document.getElementById('group-freq').value = STATE.freq;
+      const grp = getActiveGroup();
+
+      // Bouton Undo
+      const undoBtn = document.getElementById('btn-undo');
+      if (undoBtn) undoBtn.disabled = UNDO_STACK.length === 0 || STORE.isDemo;
+
+      // Affichage du bandeau Mode Essai / Retour en lieu sûr
+      const demoBanner = document.getElementById('demo-safe-banner');
+      const demoBtn = document.getElementById('btn-demo-toggle');
+      if (STORE.isDemo) {
+        demoBanner.style.display = 'flex';
+        demoBtn.textContent = '🛡️ Quitter l’essai';
+        demoBtn.className = 'danger';
+      } else {
+        demoBanner.style.display = 'none';
+        demoBtn.textContent = '⚡ Exemple réel';
+        demoBtn.className = 'secondary';
+      }
+
+      // Sélecteur Multi-Groupes
+      const switcher = document.getElementById('group-switcher');
+      switcher.innerHTML = STORE.groups.map((g, idx) =>
+        `<option value="${escapeHTML(g.id)}" ${g.id === grp.id ? 'selected' : ''}>📁 Groupe ${idx + 1} : ${escapeHTML(g.groupName || 'Groupe sans nom')}</option>`
+      ).join('');
+      document.getElementById('btn-del-group').style.display = (!STORE.isDemo && STORE.groups.length > 1) ? 'inline-flex' : 'none';
+
+      document.getElementById('group-name').value = grp.groupName;
+      document.getElementById('group-cotisation').value = grp.cotisation || '';
+      document.getElementById('group-freq').value = grp.freq;
 
       const isProActive = verifierLicenceValide();
       const badge = document.getElementById('plan-badge');
       const copyBtn = document.getElementById('btn-copy-lic');
       badge.className = isProActive ? 'badge-plan badge-pro' : 'badge-plan badge-free';
       badge.textContent = isProActive ? 'PRO ILLIMITÉ ✓' : 'FREE (10 MAX)';
-      if (copyBtn) copyBtn.style.display = (isProActive && STATE.licCode) ? 'inline-flex' : 'none';
+      if (copyBtn) copyBtn.style.display = (isProActive && STORE.licCode) ? 'inline-flex' : 'none';
 
       const totaux = calculerTotaux();
       verifierAuthenticite(totaux);
 
-      document.getElementById('banner-tour-num').textContent = STATE.currentTour;
-      const benefMember = STATE.members.find(m => m.order === STATE.currentTour) || STATE.members.find(m => !m.hasEaten);
-      document.getElementById('banner-beneficiary').textContent = benefMember
-        ? `#${benefMember.order} — ${benefMember.name} (${benefMember.hasEaten ? '✅ Cagnotte déjà remise' : '⏳ En attente de remise'})`
-        : 'Tous les membres ont reçu leur tour';
+      document.getElementById('banner-tour-num').textContent = grp.currentTour;
+      const benefMember = grp.members.find(m => m.order === grp.currentTour) || grp.members.find(m => !m.hasEaten);
+      document.getElementById('banner-beneficiary').textContent = grp.members.length === 0
+        ? 'Aucun membre inscrit'
+        : benefMember
+          ? `#${benefMember.order} — ${benefMember.name} (${benefMember.hasEaten ? '✅ Cagnotte déjà remise' : '⏳ En attente de remise'})`
+          : 'Tous les membres ont reçu leur tour';
 
       document.getElementById('kpi-members').textContent = `${totaux.totalMembers} Membre(s)`;
-      document.getElementById('kpi-tour').textContent = `Tour #${STATE.currentTour} • ${STATE.cotisation.toLocaleString('fr-FR')} F`;
+      document.getElementById('kpi-tour').textContent = `Tour #${grp.currentTour} • ${grp.cotisation.toLocaleString('fr-FR')} F`;
       document.getElementById('kpi-collecte').textContent = `${totaux.totalCollecteCumule.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-payes').textContent = `Tour : ${totaux.collecteTourActuel.toLocaleString('fr-FR')} F • Passés : ${(STATE.pastToursCollected || 0).toLocaleString('fr-FR')} F`;
+      document.getElementById('kpi-payes').textContent = `Tour : ${totaux.collecteTourActuel.toLocaleString('fr-FR')} F • Passés : ${(grp.pastToursCollected || 0).toLocaleString('fr-FR')} F`;
       document.getElementById('kpi-distribue').textContent = `${totaux.totalDistributed.toLocaleString('fr-FR')} FCFA`;
       document.getElementById('kpi-retards').textContent = `Reste tour : ${totaux.totalRetards.toLocaleString('fr-FR')} F`;
       document.getElementById('kpi-depenses').textContent = `${totaux.totalDepenses.toLocaleString('fr-FR')} FCFA`;
-      document.getElementById('kpi-nb-depenses').textContent = `${STATE.expenses.length} dépense(s) déduite(s)`;
+      document.getElementById('kpi-nb-depenses').textContent = `${grp.expenses.length} dépense(s) déduite(s)`;
 
       const gainEl = document.getElementById('kpi-gain');
       gainEl.textContent = `${totaux.gainTotalNet >= 0 ? '+' : ''}${totaux.gainTotalNet.toLocaleString('fr-FR')} FCFA`;
@@ -1142,11 +1516,11 @@
       const search = (document.getElementById('search-member').value || '').toLowerCase();
       const statusFilter = document.getElementById('filter-member-status').value;
 
-      const sorted = [...STATE.members]
+      const sorted = [...grp.members]
         .sort((a, b) => a.order - b.order)
         .filter(m => {
           const matchName = m.name.toLowerCase().includes(search);
-          const isSolded = STATE.cotisation > 0 && (m.amountPaid || 0) >= STATE.cotisation;
+          const isSolded = grp.cotisation > 0 && (m.amountPaid || 0) >= grp.cotisation;
           if (statusFilter === 'PAID') return matchName && isSolded;
           if (statusFilter === 'UNPAID') return matchName && !isSolded;
           return matchName;
@@ -1154,12 +1528,12 @@
 
       document.getElementById('count-members').textContent = totaux.totalMembers;
       document.getElementById('members-list').innerHTML = sorted.length === 0
-        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre ne correspond à ce filtre.</p>`
+        ? `<p style="color:var(--muted);font-size:0.84rem;">${grp.members.length === 0 ? 'Aucun membre inscrit pour le moment. Utilisez le formulaire ci-dessus pour démarrer votre groupe.' : 'Aucun membre ne correspond à ce filtre.'}</p>`
         : sorted.map(m => {
           const paye = m.amountPaid || 0;
-          const reste = Math.max(0, STATE.cotisation - paye);
-          const isSolded = STATE.cotisation > 0 && paye >= STATE.cotisation;
-          const isPartial = paye > 0 && paye < STATE.cotisation;
+          const reste = Math.max(0, grp.cotisation - paye);
+          const isSolded = grp.cotisation > 0 && paye >= grp.cotisation;
+          const isPartial = paye > 0 && paye < grp.cotisation;
 
           const statusPill = isSolded
             ? '<span class="pill pill-ok">✅ SOLDÉ</span>'
@@ -1183,7 +1557,7 @@
               <div class="member-finance-grid">
                 <div>
                   <div class="mf-label">Cotisation Tour</div>
-                  <div class="mf-val">${STATE.cotisation.toLocaleString('fr-FR')} F</div>
+                  <div class="mf-val">${grp.cotisation.toLocaleString('fr-FR')} F</div>
                 </div>
                 <div>
                   <div class="mf-label">Somme Payée</div>
@@ -1196,7 +1570,7 @@
               </div>
 
               <div class="row no-print">
-                ${!isSolded ? `<button onclick="validerCotisationComplete(${m.id})" style="flex:1;">✅ Solder (${reste.toLocaleString('fr-FR')} F)</button>` : ''}
+                ${!isSolded && grp.cotisation > 0 ? `<button onclick="validerCotisationComplete(${m.id})" style="flex:1;">✅ Solder (${reste.toLocaleString('fr-FR')} F)</button>` : ''}
                 ${!isSolded ? `<button onclick="ajouterVersementPartiel(${m.id})" class="accent">+ Verser</button>` : ''}
                 <button onclick="actualiserMembre(${m.id})" class="secondary">✏️ Actualiser</button>
                 <button onclick="remettreCagnotte(${m.id})" class="secondary">${m.hasEaten ? '↩️ Annuler' : '🏆 Cagnotte'}</button>
@@ -1207,9 +1581,9 @@
           `;
         }).join('');
 
-      document.getElementById('expenses-list').innerHTML = STATE.expenses.length === 0
+      document.getElementById('expenses-list').innerHTML = grp.expenses.length === 0
         ? `<p style="color:var(--muted);font-size:0.84rem;">Aucune dépense enregistrée.</p>`
-        : STATE.expenses.map(e => `
+        : grp.expenses.map(e => `
           <div class="member-card">
             <div class="member-header">
               <div>
@@ -1224,10 +1598,13 @@
           </div>
         `).join('');
 
-      document.getElementById('loan-member').innerHTML = STATE.members.map(m => `<option value="${m.id}">${escapeHTML(m.name)}</option>`).join('');
-      document.getElementById('loans-list').innerHTML = STATE.loans.length === 0
+      document.getElementById('loan-member').innerHTML = grp.members.length === 0
+        ? `<option value="">-- Inscrivez d'abord un membre --</option>`
+        : grp.members.map(m => `<option value="${m.id}">${escapeHTML(m.name)}</option>`).join('');
+
+      document.getElementById('loans-list').innerHTML = grp.loans.length === 0
         ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun prêt AVEC en cours.</p>`
-        : STATE.loans.map(l => {
+        : grp.loans.map(l => {
           const reste = l.totalDue - l.paid;
           const solde = reste <= 0;
           const gainPret = l.totalDue - l.principal;
@@ -1238,16 +1615,19 @@
                   <strong>${escapeHTML(l.memberName)}</strong>
                   <div style="font-size:0.74rem;color:var(--muted);">Prêt du ${escapeHTML(l.date)} • Capital : ${l.principal.toLocaleString('fr-FR')} F • Gain intérêt : +${gainPret.toLocaleString('fr-FR')} F</div>
                 </div>
-                <span class="pill ${solde ? 'pill-ok' : 'pill-part'}">${solde ? '✅ SOLDÉ' : 'Reste : ' + reste.toLocaleString('fr-FR') + ' F'}</span>
+                <div class="row">
+                  <span class="pill ${solde ? 'pill-ok' : 'pill-part'}">${solde ? '✅ SOLDÉ' : 'Reste : ' + reste.toLocaleString('fr-FR') + ' F'}</span>
+                  <button class="danger no-print" onclick="supprimerPret(${l.id})" style="padding:4px 8px;">🗑️</button>
+                </div>
               </div>
               ${!solde ? `<div class="row no-print"><button class="accent" onclick="rembourserPret(${l.id})" style="flex:1;">💵 Encaisser remboursement</button><button class="btn-wa" onclick="envoyerRappelPretWhatsApp(${l.id})">📲 Rappel</button></div>` : ''}
             </div>
           `;
         }).join('');
 
-      document.getElementById('audit-logs-list').innerHTML = STATE.logs.length === 0
+      document.getElementById('audit-logs-list').innerHTML = grp.logs.length === 0
         ? `<p style="color:var(--muted);font-size:0.82rem;">Aucune opération enregistrée pour le moment.</p>`
-        : STATE.logs.map(log => `
+        : grp.logs.map(log => `
           <div class="log-item">
             <span>• ${escapeHTML(log.text)}</span>
             <span class="log-time">${escapeHTML(log.time)}</span>
