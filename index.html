@@ -1,678 +1,426 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#78350f" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="TONTINE & AVEC PRO" />
-  <title>TONTINE & AVEC PRO v2.6 — Transparence & Audit IA</title>
+      if (!name) return alert('Veuillez saisir le nom et le prénom du membre.');
 
-  <!-- LOGO EXCLUSIF CERCLE DE SOLIDARITÉ & CAGNOTTE DORÉE -->
-  <link id="apple-touch-icon" rel="apple-touch-icon" />
-  <link id="pwa-manifest" rel="manifest" />
-  <script>
-    (function initPWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-        <defs>
-          <linearGradient id="warmBg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#92400e"/>
-            <stop offset="55%" stop-color="#451a03"/>
-            <stop offset="100%" stop-color="#1c1917"/>
-          </linearGradient>
-          <linearGradient id="goldCoin" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#fde68a"/>
-            <stop offset="50%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#b45309"/>
-          </linearGradient>
-        </defs>
-        <rect width="512" height="512" rx="115" fill="url(#warmBg)"/>
-        <circle cx="256" cy="256" r="168" fill="none" stroke="#fbbf24" stroke-width="14" stroke-dasharray="68 38" stroke-linecap="round" opacity="0.85"/>
-        <circle cx="256" cy="88" r="24" fill="#fde68a"/>
-        <circle cx="416" cy="204" r="24" fill="#fbbf24"/>
-        <circle cx="355" cy="392" r="24" fill="#f59e0b"/>
-        <circle cx="157" cy="392" r="24" fill="#f59e0b"/>
-        <circle cx="96" cy="204" r="24" fill="#fbbf24"/>
-        <circle cx="256" cy="256" r="96" fill="url(#goldCoin)"/>
-        <circle cx="256" cy="256" r="78" fill="none" stroke="#78350f" stroke-width="4" stroke-dasharray="8 6"/>
-        <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
-      </svg>`;
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-      document.getElementById('apple-touch-icon').href = iconUrl;
+      const phoneRaw = document.getElementById('m-phone').value.trim().replace(/\s+/g, '');
+      const paidInit = Math.max(0, parseFloat(document.getElementById('m-paid-init').value) || 0);
+      const orderInput = parseInt(document.getElementById('m-order').value, 10);
+      const order = (!isNaN(orderInput) && orderInput > 0) ? orderInput : STATE.members.length + 1;
 
-      const manifest = {
-        name: 'TONTINE & AVEC PRO — Gestion & Audit IA',
-        short_name: 'TONTINE PRO',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#12100e',
-        theme_color: '#78350f',
-        icons: [
-          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-      document.getElementById('pwa-manifest').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
-    })();
-  </script>
-
-  <style>
-    :root {
-      --bg: #12100e;
-      --surface: #1c1917;
-      --surface-2: #292524;
-      --border: #44403c;
-      --text: #fafaf9;
-      --muted: #a8a29e;
-      --primary: #f59e0b;
-      --primary-hover: #d97706;
-      --emerald: #10b981;
-      --danger: #ef4444;
-      --sky: #38bdf8;
-      --wave: #1dc8f3;
-      --whatsapp: #25d366;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      padding-bottom: 60px;
-    }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
-
-    header {
-      background: linear-gradient(135deg, #78350f 0%, #451a03 55%, #1c1917 100%);
-      border-bottom: 1px solid #92400e;
-      padding: 15px 0;
-      margin-bottom: 14px;
-    }
-    .header-inner {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-logo { width: 42px; height: 42px; flex-shrink: 0; border-radius: 11px; }
-    .brand h1 { font-size: 1.18rem; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .brand p { color: #fde68a; font-size: 0.76rem; margin-top: 2px; }
-
-    .badge-plan {
-      padding: 5px 10px; border-radius: 999px; font-weight: 700; font-size: 0.7rem; text-transform: uppercase;
-    }
-    .badge-free { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid #b45309; }
-    .badge-pro { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
-
-    /* BANDEAU INTELLIGENCE D'AUTHENTICITÉ */
-    .ia-shield-bar {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.14), rgba(28, 25, 23, 0.95));
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 12px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-      font-size: 0.8rem;
-    }
-    .ia-shield-bar.warn {
-      background: linear-gradient(90deg, rgba(239, 68, 68, 0.16), rgba(28, 25, 23, 0.95));
-      border-color: rgba(239, 68, 68, 0.55);
-    }
-    .seal-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: #0c0a09; color: #fde68a; padding: 3px 8px; border-radius: 6px;
-      border: 1px solid #78350f; font-size: 0.72rem; font-weight: 700;
-    }
-
-    /* BANNIÈRE BÉNÉFICIAIRE DU TOUR */
-    .beneficiary-banner {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(28, 25, 23, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      font-size: 0.83rem;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-    .card-title {
-      font-size: 0.96rem; font-weight: 700; margin-bottom: 12px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    }
-
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    input, select {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-      padding: 9px 11px; border-radius: 8px; font-size: 0.85rem; outline: none;
-    }
-    input:focus, select:focus { border-color: var(--primary); }
-
-    /* CONFIGURATION MOBILE ERGONOMIQUE (CORRECTION #2) */
-    .config-grid {
-      display: grid; grid-template-columns: 1fr; gap: 8px;
-    }
-    .config-subgrid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    }
-    @media (min-width: 768px) {
-      .config-grid { grid-template-columns: 2fr 2fr; }
-    }
-
-    button, .btn-wave, .btn-wa {
-      background: var(--primary); color: #291502; font-weight: 800; border: none;
-      padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 0.82rem;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    }
-    button:hover { background: var(--primary-hover); }
-    button:active { transform: scale(0.98); }
-    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
-    button.accent { background: var(--emerald); color: #052e16; }
-    button.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
-    .btn-wave { background: var(--wave); color: #082f49; }
-    .btn-wa { background: var(--whatsapp); color: #052e16; }
-
-    /* GRILLE DE 6 INDICATEURS CLAIRS & DÉTERMINÉS */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 14px;
-    }
-    @media (min-width: 820px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px;
-    }
-    .kpi .label { color: var(--muted); font-size: 0.69rem; text-transform: uppercase; letter-spacing: 0.3px; }
-    .kpi .value { font-size: 1.16rem; font-weight: 800; margin-top: 3px; }
-    .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
-
-    /* ONGLETS */
-    .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.77rem;
-    }
-    .tab-btn.active {
-      background: rgba(245, 158, 11, 0.2); color: #fbbf24; border-color: #f59e0b;
-    }
-
-    /* FICHE STRUCTURÉE PAR MEMBRE */
-    .member-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px; margin-bottom: 10px;
-      display: flex; flex-direction: column; gap: 9px;
-    }
-    .member-header {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
-    }
-    .member-finance-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: #171412; border: 1px solid #3f3a36; border-radius: 9px; padding: 8px;
-      text-align: center;
-    }
-    .mf-label { font-size: 0.64rem; color: var(--muted); text-transform: uppercase; }
-    .mf-val { font-size: 0.86rem; font-weight: 800; margin-top: 1px; }
-
-    .pill {
-      padding: 3px 8px; border-radius: 999px; font-size: 0.66rem; font-weight: 800; white-space: nowrap;
-    }
-    .pill-ok { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid #10b981; }
-    .pill-part { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
-    .pill-wait { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid #ef4444; }
-    .pill-paid { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid #38bdf8; }
-
-    .log-item {
-      padding: 8px 10px; border-bottom: 1px solid #292524; font-size: 0.78rem;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .log-time { color: var(--muted); font-size: 0.7rem; white-space: nowrap; }
-
-    .wave-box {
-      padding: 12px; border-radius: 10px;
-      background: rgba(29, 200, 243, 0.08); border: 1px solid rgba(29, 200, 243, 0.35);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .form-mobile > input, .form-mobile > select, .form-mobile > button { width: 100%; }
-      .tab-btn { font-size: 0.71rem; padding: 9px 4px; }
-    }
-
-    footer {
-      text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 24px;
-      padding-top: 14px; border-top: 1px solid var(--border);
-    }
-
-    @media print {
-      body { background: #fff; color: #000; }
-      header { background: #fff; color: #000; border-bottom: 2px solid #000; }
-      .no-print, .tabs, .wave-box { display: none !important; }
-      .card, .kpi, .member-card, .ia-shield-bar, .beneficiary-banner { background: #fff; border: 1px solid #ccc; color: #000; }
-      .member-finance-grid { background: #f8fafc; border-color: #999; }
-    }
-  </style>
-</head>
-<body>
-
-  <header>
-    <div class="container header-inner">
-      <div class="brand">
-        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-          <defs>
-            <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#b45309"/>
-              <stop offset="100%" stop-color="#291502"/>
-            </linearGradient>
-            <linearGradient id="hdrGold" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fde68a"/>
-              <stop offset="100%" stop-color="#f59e0b"/>
-            </linearGradient>
-          </defs>
-          <rect width="512" height="512" rx="115" fill="url(#hdrBg)"/>
-          <circle cx="256" cy="256" r="168" fill="none" stroke="#fbbf24" stroke-width="16" stroke-dasharray="68 38" stroke-linecap="round"/>
-          <circle cx="256" cy="88" r="25" fill="#fde68a"/>
-          <circle cx="416" cy="204" r="25" fill="#fbbf24"/>
-          <circle cx="355" cy="392" r="25" fill="#f59e0b"/>
-          <circle cx="157" cy="392" r="25" fill="#f59e0b"/>
-          <circle cx="96" cy="204" r="25" fill="#fbbf24"/>
-          <circle cx="256" cy="256" r="96" fill="url(#hdrGold)"/>
-          <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
-        </svg>
-        <div>
-          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v2.6 CERTIFIÉE</span></h1>
-          <p>Dispositif clair • Authenticité certifiée • Calcul cumulé exact</p>
-        </div>
-      </div>
-      <div class="row">
-        <button class="no-print" onclick="installerApp()" style="padding:7px 10px;font-size:0.74rem;">📲 Installer</button>
-        <button class="secondary no-print" onclick="genererCodeAdmin()" style="padding:7px 10px;font-size:0.74rem;">🔑 Admin</button>
-        <span id="plan-badge" class="badge-plan badge-free">FREE (10 MAX)</span>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- BOUCLIER INTELLIGENCE D'AUTHENTICITÉ & INTÉGRITÉ -->
-    <div id="ia-shield-bar" class="ia-shield-bar">
-      <div>
-        <strong>🛡️ Contrôle d'Authenticité IA :</strong>
-        <span id="ia-audit-msg">Registre authentique et cohérent.</span>
-      </div>
-      <div class="row">
-        <span style="font-size:0.72rem;color:var(--muted);">Sceau caisse :</span>
-        <span id="caisse-seal" class="seal-code">AUTH-000000</span>
-      </div>
-    </div>
-
-    <!-- BANNIÈRE BÉNÉFICIAIRE DU TOUR EN COURS -->
-    <div class="beneficiary-banner">
-      <div>
-        <strong>🎯 Bénéficiaire du Tour #<span id="banner-tour-num">1</span> :</strong>
-        <span id="banner-beneficiary" style="color:#fde68a;font-weight:700;">Non défini</span>
-      </div>
-      <div class="row no-print">
-        <button class="btn-wa" onclick="partagerBilanGroupeWhatsApp()" style="padding:6px 10px;font-size:0.75rem;">📢 Bilan Réunion WhatsApp</button>
-      </div>
-    </div>
-
-    <!-- PARAMÈTRES GÉNÉRAUX DU GROUPE (ERGONOMIE MOBILE AMÉLIORÉE) -->
-    <section class="card">
-      <div class="card-title">
-        <span>⚙️ Configuration du Groupe</span>
-        <div class="row no-print">
-          <button class="secondary" onclick="chargerDemo()" style="font-size:0.74rem;padding:6px 9px;">⚡ Exemple réel</button>
-          <button class="accent" onclick="window.print()" style="font-size:0.74rem;padding:6px 9px;">🖨️ Bilan PDF</button>
-        </div>
-      </div>
-      <div class="config-grid">
-        <input type="text" id="group-name" placeholder="Nom du groupe (ex: AVEC Solidarité)" oninput="sauvegarderConfig()" style="width:100%;" />
-        <div class="config-subgrid">
-          <input type="number" id="group-cotisation" placeholder="Cotisation (FCFA)" oninput="sauvegarderConfig()" style="width:100%;" />
-          <select id="group-freq" onchange="sauvegarderConfig()" style="width:100%;">
-            <option value="Hebdomadaire">Chaque Semaine</option>
-            <option value="Mensuelle">Chaque Mois</option>
-            <option value="Quinzaine">Chaque 15 jours</option>
-          </select>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 INDICATEURS DÉTERMINÉS : MEMBRES, COTISATIONS, DÉPENSES, GAIN TOTAL & CAISSE -->
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="label">Nombre de Membres</div>
-        <div class="value" id="kpi-members" style="color: var(--sky);">0 Membres</div>
-        <div class="sub" id="kpi-tour">Tour #1 • 0 FCFA</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Cotisations Encaissées</div>
-        <div class="value" id="kpi-collecte" style="color: #34d399;">0 FCFA</div>
-        <div class="sub" id="kpi-payes">Tour : 0 F · Cumul : 0 F</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Cagnottes Distribuées</div>
-        <div class="value" id="kpi-distribue" style="color: #7dd3fc;">0 FCFA</div>
-        <div class="sub" id="kpi-retards">Reste à recouvrer : 0 F</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Total Dépenses Groupe</div>
-        <div class="value" id="kpi-depenses" style="color: #fb7185;">0 FCFA</div>
-        <div class="sub" id="kpi-nb-depenses">0 sortie(s) enregistrée(s)</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Gain Total Net (Bénéfice)</div>
-        <div class="value" id="kpi-gain" style="color: var(--primary);">0 FCFA</div>
-        <div class="sub">Intérêts AVEC − Dépenses</div>
-      </div>
-      <div class="kpi" style="border-color: #10b981;">
-        <div class="label">Solde Réel en Caisse</div>
-        <div class="value" id="kpi-caisse" style="color: #10b981;">0 FCFA</div>
-        <div class="sub">Disponible physiquement</div>
-      </div>
-    </div>
-
-    <!-- NAVIGATION PAR ONGLETS -->
-    <div class="tabs no-print">
-      <button id="tab-btn-cotis" class="tab-btn active" onclick="changerOnglet('cotis')">👥 Membres & Paiements</button>
-      <button id="tab-btn-dep" class="tab-btn" onclick="changerOnglet('dep')">💸 Dépenses</button>
-      <button id="tab-btn-avec" class="tab-btn" onclick="changerOnglet('avec')">🏦 Prêts AVEC</button>
-      <button id="tab-btn-audit" class="tab-btn" onclick="changerOnglet('audit')">🛡️ Audit & PRO</button>
-    </div>
-
-    <!-- ONGLET 1 : MEMBRES, SOMMES PAYÉES & ACTUALISATION -->
-    <section id="tab-cotis">
-      <div class="card no-print">
-        <div class="card-title">
-          <span>➕ Inscrire un membre & sa somme initiale</span>
-          <button class="secondary" onclick="nouveauTour()" style="font-size:0.74rem;padding:6px 10px;">🔄 Clôturer & Passer au Tour suivant</button>
-        </div>
-        <div class="row form-mobile">
-          <input type="text" id="m-name" placeholder="Nom & Prénom du membre" style="flex:2;" />
-          <input type="tel" id="m-phone" placeholder="WhatsApp (ex: 0708091011)" style="flex:1.2;" />
-          <input type="number" id="m-paid-init" placeholder="Somme payée (FCFA)" style="flex:1;" />
-          <input type="number" id="m-order" placeholder="N° Tour" style="width:90px;" />
-          <button onclick="ajouterMembre()">Enregistrer</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>📋 Tableau Nominal des Membres (<span id="count-members">0</span>)</span>
-          <input type="text" id="search-member" placeholder="Filtrer par nom..." oninput="afficherTout()" style="padding:6px 10px;font-size:0.8rem;" />
-        </div>
-        <div id="members-list"></div>
-      </div>
-    </section>
-
-    <!-- ONGLET 2 : DÉPENSES & SORTIES DE CAISSE -->
-    <section id="tab-dep" style="display: none;">
-      <div class="card no-print">
-        <div class="card-title"><span>💸 Enregistrer une dépense du groupe</span></div>
-        <div class="row form-mobile">
-          <input type="text" id="exp-motif" placeholder="Motif précis (ex: Frais réunion, Secours maladie...)" style="flex:2;" />
-          <input type="number" id="exp-amount" placeholder="Montant dépensé (FCFA)" style="flex:1;" />
-          <input type="text" id="exp-by" placeholder="Validé par (ex: Trésorière)" style="flex:1;" />
-          <button class="danger" onclick="ajouterDepense()" style="background:#ef4444;color:#fff;">Déduire de la caisse</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>🧾 Historique des Dépenses Vérifiées</span></div>
-        <div id="expenses-list"></div>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : PRÊTS AVEC -->
-    <section id="tab-avec" style="display: none;">
-      <div class="card no-print">
-        <div class="card-title"><span>🏦 Accorder un prêt AVEC (Génère du gain pour la caisse)</span></div>
-        <div class="row form-mobile">
-          <select id="loan-member" style="flex:1.5;"></select>
-          <input type="number" id="loan-amount" placeholder="Capital prêté (FCFA)" style="flex:1;" />
-          <select id="loan-rate" style="flex:1;">
-            <option value="0">Intérêt 0 % (Secours)</option>
-            <option value="5">Intérêt 5 %</option>
-            <option value="10" selected>Intérêt 10 %</option>
-          </select>
-          <button class="accent" onclick="ajouterPret()">Valider le prêt</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📑 Suivi des Crédits & Intérêts AVEC</span></div>
-        <div id="loans-list"></div>
-      </div>
-    </section>
-
-    <!-- ONGLET 4 : JOURNAL D'AUTHENTICITÉ, SAUVEGARDE & LICENCE PRO -->
-    <section id="tab-audit" style="display: none;">
-      <div class="card">
-        <div class="card-title"><span>💎 Licence PRO Illimitée (Membres & Groupes illimités)</span></div>
-        <div class="wave-box" style="margin-bottom:12px;">
-          <div>
-            <p><strong>Tarif Groupe PRO : 2 000 FCFA / mois • 10 000 FCFA / an</strong></p>
-            <small>Élimine définitivement les cahiers papier et sécurise toutes les réunions.</small>
-            <div style="margin-top:6px;font-size:0.78rem;color:#fde68a;">
-              💬 WhatsApp (Moov) : <strong>+225 01 52 83 01 83</strong> • 🐧 Wave : <strong>+225 05 06 18 59 96</strong> / <strong>+225 01 52 83 01 83</strong>
-            </div>
-          </div>
-          <div class="row form-mobile" style="width:100%;">
-            <a href="https://pay.wave.com/m/M_ci_Y7jFRzw9IYHv/c/ci/" target="_blank" rel="noopener noreferrer" class="btn-wave" style="flex:1;">
-              🐧 Payer via Wave (2 000 / 10 000)
-            </a>
-            <a href="https://wa.me/2250152830183?text=Bonjour%20TONTINE%20%26%20AVEC%20PRO%2C%20voici%20mon%20re%C3%A7u%20Wave%20pour%20activer%20mon%20groupe%20PRO%20%3A" target="_blank" rel="noopener noreferrer" class="btn-wa" style="flex:1;">
-              💬 Envoyer reçu WhatsApp
-            </a>
-          </div>
-        </div>
-        <div class="row form-mobile">
-          <input type="text" id="pro-code-input" placeholder="Code d'activation PRO (ex: TV-PRO-4821-73)" style="flex:1;" />
-          <button class="accent" onclick="activerLicencePro()">Activer la Licence PRO</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>💾 Sauvegarde & Restauration de Sécurité du Cahier</span>
-          <div class="row">
-            <button class="secondary" onclick="exporterSauvegarde()" style="font-size:0.75rem;">💾 Télécharger sauvegarde (.json)</button>
-            <label class="secondary" style="padding:8px 11px;border-radius:8px;cursor:pointer;font-size:0.75rem;border:1px solid var(--border);background:var(--surface-2);">
-              📂 Restaurer fichier
-              <input type="file" accept=".json" onchange="importerSauvegarde(event)" style="display:none;" />
-            </label>
-          </div>
-        </div>
-        <p style="font-size:0.78rem;color:var(--muted);">Conseil : téléchargez la sauvegarde après chaque réunion pour conserver une copie sur votre téléphone ou l'envoyer aux membres du bureau.</p>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>📜 Journal d'Authenticité Infalsifiable (Toutes les actions)</span>
-        </div>
-        <div id="audit-logs-list"></div>
-      </div>
-    </section>
-
-    <footer>
-      TONTINE & AVEC PRO — Conçu par <strong>Lanciné Doumbia</strong> • Côte d'Ivoire • WhatsApp (Moov) : +225 01 52 83 01 83 • Wave : +225 05 06 18 59 96 / +225 01 52 83 01 83
-    </footer>
-
-  </main>
-
-  <script>
-    // =========================================================================
-    // 1. ÉTAT GLOBAL & MIGRATION AUTOMATIQUE DEPUIS v2.5
-    // =========================================================================
-    const savedV26 = JSON.parse(localStorage.getItem('tontine_avec_v26') || 'null');
-    const savedV25 = JSON.parse(localStorage.getItem('tontine_avec_v25') || 'null');
-
-    let STATE = savedV26 || savedV25 || {
-      groupName: 'AVEC Solidarité Côte d’Ivoire',
-      cotisation: 10000,
-      freq: 'Hebdomadaire',
-      currentTour: 1,
-      pastToursCollected: 0,
-      totalDistributed: 0,
-      isPro: false,
-      members: [],
-      expenses: [],
-      loans: [],
-      logs: []
-    };
-
-    function saveState() {
-      localStorage.setItem('tontine_avec_v26', JSON.stringify(STATE));
-    }
-
-    function enregistrerLog(actionText) {
-      const now = new Date().toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-      STATE.logs.unshift({ time: now, text: actionText });
-      if (STATE.logs.length > 50) STATE.logs.pop();
-    }
-
-    // =========================================================================
-    // 2. INSTALLATION PWA & ADMIN CRYPTOGRAPHIQUE (PIN : 0183)
-    // =========================================================================
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-
-    async function installerApp() {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        await deferredPrompt.userChoice;
-        deferredPrompt = null;
-      } else {
-        alert("📲 Dans Chrome, appuyez sur les 3 points (⋮) en haut à droite → « Installer l'application ».");
-      }
-    }
-
-    function calculerSignatureCode(num4) {
-      const n = parseInt(num4, 10);
-      const check = ((n * 17 + 183) % 89) + 10;
-      return String(check);
-    }
-
-    function genererCodeAdmin() {
-      const pin = prompt('Code secret Admin :');
-      if (pin !== '0183') return alert('Accès refusé.');
-      const num4 = Math.floor(1000 + Math.random() * 9000);
-      const sig = calculerSignatureCode(num4);
-      const code = `TV-PRO-${num4}-${sig}`;
-      navigator.clipboard.writeText(code).catch(() => {});
-      alert(`Code PRO infalsifiable généré et copié :\n\n${code}\n\nColle-le directement sur WhatsApp au client !`);
-    }
-
-    function activerLicencePro() {
-      const raw = document.getElementById('pro-code-input').value.trim().toUpperCase();
-      const match = /^TV-PRO-(\d{4})-(\d{2})$/.exec(raw);
-      if (match && calculerSignatureCode(match[1]) === match[2]) {
-        STATE.isPro = true;
-        enregistrerLog('Activation certifiée de la Licence PRO Illimitée');
-        saveState();
-        afficherTout();
-        alert('🎉 Félicitations ! Votre groupe est passé en version PRO illimitée.');
-      } else {
-        alert('Code invalide ou non certifié. Réglez via Wave et demandez votre code officiel sur WhatsApp (+225 01 52 83 01 83).');
-      }
-    }
-
-    // =========================================================================
-    // 3. SAUVEGARDE & RESTAURATION JSON DU CAHIER
-    // =========================================================================
-    function exporterSauvegarde() {
-      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Cahier_${STATE.groupName.replace(/\s+/g, '_')}_Tour${STATE.currentTour}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importerSauvegarde(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (!imported.members || typeof imported.currentTour !== 'number') throw new Error('Format invalide');
-          STATE = imported;
-          enregistrerLog('Restauration du cahier depuis fichier de sauvegarde');
-          saveState();
-          afficherTout();
-          alert('✅ Cahier restauré avec succès !');
-        } catch (err) {
-          alert('❌ Fichier de sauvegarde non reconnu.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // =========================================================================
-    // 4. NAVIGATION & CONFIGURATION
-    // =========================================================================
-    function changerOnglet(tab) {
-      ['cotis', 'dep', 'avec', 'audit'].forEach(t => {
-        document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
-        document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
+      STATE.members.push({
+        id: Date.now(),
+        name,
+        phone: phoneRaw,
+        order,
+        amountPaid: paidInit,
+        hasEaten: false,
+        amountReceived: 0
       });
-    }
 
-    function sauvegarderConfig() {
-      STATE.groupName = document.getElementById('group-name').value.trim() || 'Ma Tontine';
-      STATE.cotisation = Math.max(0, parseFloat(document.getElementById('group-cotisation').value) || 0);
-      STATE.freq = document.getElementById('group-freq').value;
+      enregistrerLog(`Nouveau membre : ${name} (Tour #${order}${paidInit > 0 ? ', avance : ' + formatFCFA(paidInit) : ''})`);
+
+      document.getElementById('m-name').value = '';
+      document.getElementById('m-phone').value = '';
+      document.getElementById('m-paid-init').value = '';
+      document.getElementById('m-order').value = '';
+
       saveState();
       afficherTout();
     }
 
-    function chargerDemo() {
-      STATE = {
-        groupName: 'AVEC Union & Progrès (Marché)',
-        cotisation: 10000,
-        freq: 'Hebdomadaire',
-        currentTour: 3,
-        pastToursCollected: 100000,
-        totalDistributed: 100000,
-        isPro: STATE.isPro,
-        members: [
-          { id: 1, name: 'Awa Traoré', phone: '2250708112233', order: 1, amountPaid: 10000, hasEaten: true, amountReceived: 50000 },
-          { id: 2, name: 'Kouadio Koffi', phone: '2250504223344', order: 2, amountPaid: 10000, hasEaten: true, amountReceived: 50000 },
-          { id: 3, name: 'Mariam Koné', phone: '2250152830183', order: 3, amountPaid: 10000, hasEaten: false, amountReceived: 0 },
-          { id: 4, name: 'Sékou Touré', phone: '2250709445566', order: 4, amountPaid: 5000, hasEaten: false, amountReceived: 0 },
-          { id: 5, name: 'Fatou Bamba', phone: '2250506778899', order: 5, amountPaid: 0, hasEaten: false, amountReceived: 0 }
-        ],
-        expenses: [
-          { id: 201, motif: 'Achat boissons & eau réunion', amount: 2500, by: 'Mariam Koné (Trésorière)', date: '20/12/2026' }
-        ],
-        loans: [
-          { id: 101, memberName: 'Awa Traoré', principal: 30000, rate: 10, totalDue: 33000, paid: 33000, date: '10/12/2026' }
-        ],
-        logs: [
-          { time: '22/12 09:30', text: 'Remboursement intégral prêt Awa Traoré (+3 000 F d’intérêt généré)' },
-          { time: '20/12 16:15', text: 'Dépense enregistrée : 2 500 F (Achat boissons & eau réunion)' },
-          { time: '20/12 15:40', text: 'Paiement partiel Sékou Touré : 5 000 F sur 10 000 F' }
-        ]
-      };
-      saveState();
-      afficherTout();
-    }
+    function enregistrerPaiementMembre(id, mode) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
 
-    // =========================================================================
-    // 5. MEMBRES, COTISATIONS, CAGNOTTE & ACTUALISATION
-    // =========================================================================
-    function ajouterMembre() {
-      if (!STATE.isPro && STATE.members.length >= 10) {
-        changerOnglet('audit');
-        return alert('Limite gratuite atteinte (10 membres max). Passez en PRO illimité (2 000 FCFA/mois) pour ajouter tout votre groupe !');
+      if (mode === 'complet') {
+        if (STATE.cotisation <= 0) return alert('Définissez d’abord le montant de la cotisation dans la Configuration.');
+        const reste = Math.max(0, STATE.cotisation - m.amountPaid);
+        m.amountPaid = STATE.cotisation;
+        enregistrerLog(`Cotisation soldée par ${m.name} (+${formatFCFA(reste)})`);
+      } else if (mode === 'partiel') {
+        const val = parseFloat(prompt(`Montant versé par ${m.name} (FCFA) :`, String(Math.max(0, STATE.cotisation - m.amountPaid))));
+        if (isNaN(val) || val <= 0) return;
+        m.amountPaid += val;
+        enregistrerLog(`Versement partiel de ${m.name} : +${formatFCFA(val)} (Total tour : ${formatFCFA(m.amountPaid)})`);
+      } else if (mode === 'reset') {
+        if (!confirm(`Remettre le paiement de ${m.name} à 0 FCFA pour ce tour ?`)) return;
+        m.amountPaid = 0;
+        enregistrerLog(`Correction à 0 F du paiement de ${m.name}`);
       }
-      const name = document.getElementById('m-name').value.trim();
+
+      saveState();
+      afficherTout();
+    }
+
+    function attribuerCagnotte(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
+
+      const cagnotteTour = STATE.members.reduce((sum, x) => sum + (x.amountPaid || 0), 0);
+      const saisie = prompt(`Montant de la cagnotte remise à ${m.name} (FCFA) :`, String(cagnotteTour));
+      const montant = parseFloat(saisie);
+      if (isNaN(montant) || montant <= 0) return;
+
+      m.hasEaten = true;
+      m.amountReceived = (m.amountReceived || 0) + montant;
+      STATE.totalDistributed = (STATE.totalDistributed || 0) + montant;
+
+      enregistrerLog(`🎁 Cagnotte remise à ${m.name} : ${formatFCFA(montant)} (Tour #${STATE.currentTour})`);
+      saveState();
+      afficherTout();
+    }
+
+    function supprimerMembre(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m || !confirm(`Retirer définitivement ${m.name} du groupe ?`)) return;
+      STATE.members = STATE.members.filter(x => x.id !== id);
+      enregistrerLog(`Suppression du membre : ${m.name}`);
+      saveState();
+      afficherTout();
+    }
+
+    function nouveauTour() {
+      const collecteTour = STATE.members.reduce((s, m) => s + (m.amountPaid || 0), 0);
+      if (!confirm(`Clôturer le Tour #${STATE.currentTour} (${formatFCFA(collecteTour)} encaissés) et démarrer le Tour #${STATE.currentTour + 1} ?\n\nLes cotisations de ce tour seront archivées dans le cumul global et remises à 0 pour le nouveau tour.`)) {
+        return;
+      }
+
+      STATE.pastToursCollected = (STATE.pastToursCollected || 0) + collecteTour;
+      STATE.currentTour += 1;
+      STATE.members.forEach(m => { m.amountPaid = 0; });
+
+      enregistrerLog(`🔄 Clôture du Tour #${STATE.currentTour - 1} (${formatFCFA(collecteTour)}) → Ouverture Tour #${STATE.currentTour}`);
+      saveState();
+      afficherTout();
+    }
+
+    // =========================================================================
+    // 6. DÉPENSES & PRÊTS AVEC
+    // =========================================================================
+    function ajouterDepense() {
+      const motif = document.getElementById('exp-motif').value.trim();
+      const amount = parseFloat(document.getElementById('exp-amount').value);
+      const by = document.getElementById('exp-by').value.trim() || 'Bureau';
+
+      if (!motif || isNaN(amount) || amount <= 0) {
+        return alert('Veuillez indiquer un motif valide et un montant supérieur à 0 FCFA.');
+      }
+
+      const dateStr = new Date().toLocaleDateString('fr-FR');
+      STATE.expenses.unshift({
+        id: Date.now(),
+        motif,
+        amount,
+        by,
+        date: dateStr
+      });
+
+      enregistrerLog(`💸 Dépense : ${formatFCFA(amount)} — ${motif} (Par : ${by})`);
+      document.getElementById('exp-motif').value = '';
+      document.getElementById('exp-amount').value = '';
+      document.getElementById('exp-by').value = '';
+
+      saveState();
+      afficherTout();
+    }
+
+    function supprimerDepense(id) {
+      const exp = STATE.expenses.find(x => x.id === id);
+      if (!exp || !confirm(`Annuler cette dépense de ${formatFCFA(exp.amount)} ?`)) return;
+      STATE.expenses = STATE.expenses.filter(x => x.id !== id);
+      enregistrerLog(`Annulation dépense : ${exp.motif} (${formatFCFA(exp.amount)})`);
+      saveState();
+      afficherTout();
+    }
+
+    function ajouterPret() {
+      const memberName = document.getElementById('loan-member').value;
+      const principal = parseFloat(document.getElementById('loan-amount').value);
+      const rate = parseFloat(document.getElementById('loan-rate').value) || 0;
+
+      if (!memberName) return alert('Ajoutez d’abord des membres au groupe.');
+      if (isNaN(principal) || principal <= 0) return alert('Saisissez un montant de prêt valide.');
+
+      const totalDue = Math.round(principal * (1 + rate / 100));
+      const dateStr = new Date().toLocaleDateString('fr-FR');
+
+      STATE.loans.unshift({
+        id: Date.now(),
+        memberName,
+        principal,
+        rate,
+        totalDue,
+        paid: 0,
+        date: dateStr
+      });
+
+      enregistrerLog(`🏦 Prêt AVEC accordé à ${memberName} : ${formatFCFA(principal)} (Taux ${rate}%, dû : ${formatFCFA(totalDue)})`);
+      document.getElementById('loan-amount').value = '';
+
+      saveState();
+      afficherTout();
+    }
+
+    function rembourserPret(id) {
+      const loan = STATE.loans.find(x => x.id === id);
+      if (!loan) return;
+      const reste = Math.max(0, loan.totalDue - loan.paid);
+      const val = parseFloat(prompt(`Montant remboursé par ${loan.memberName} (Reste dû : ${formatFCFA(reste)}) :`, String(reste)));
+      if (isNaN(val) || val <= 0) return;
+
+      loan.paid = Math.min(loan.totalDue, loan.paid + val);
+      enregistrerLog(`✅ Remboursement prêt ${loan.memberName} : +${formatFCFA(val)} (Payé : ${formatFCFA(loan.paid)} / ${formatFCFA(loan.totalDue)})`);
+      saveState();
+      afficherTout();
+    }
+
+    // =========================================================================
+    // 7. WHATSAPP, AUDIT IA & RENDU INTERFACE
+    // =========================================================================
+    function formatFCFA(n) {
+      return Math.round(n || 0).toLocaleString('fr-FR') + ' FCFA';
+    }
+
+    function formatPhoneWA(raw) {
+      const digits = (raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      return digits.length === 10 ? '225' + digits : digits;
+    }
+
+    function envoyerRecuWhatsApp(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
+      const reste = Math.max(0, STATE.cotisation - m.amountPaid);
+      const statut = reste === 0 && STATE.cotisation > 0 ? '✅ SOLDÉ' : `⏳ Reste : ${formatFCFA(reste)}`;
+      const msg = `📋 *REÇU ${STATE.groupName.toUpperCase()}*\n` +
+                  `• Tour : #${STATE.currentTour}\n` +
+                  `• Membre : *${m.name}* (Ordre #${m.order})\n` +
+                  `• Versé ce tour : *${formatFCFA(m.amountPaid)}* / ${formatFCFA(STATE.cotisation)}\n` +
+                  `• Statut : ${statut}\n` +
+                  `• Sceau caisse : ${document.getElementById('caisse-seal').textContent}`;
+      const tel = formatPhoneWA(m.phone);
+      const url = tel ? `https://wa.me/${tel}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function partagerBilanGroupeWhatsApp() {
+      const collecteTour = STATE.members.reduce((s, m) => s + (m.amountPaid || 0), 0);
+      const cumulTotal = (STATE.pastToursCollected || 0) + collecteTour;
+      const totalDep = STATE.expenses.reduce((s, e) => s + (e.amount || 0), 0);
+      const caisse = document.getElementById('kpi-caisse').textContent;
+      const benef = document.getElementById('banner-beneficiary').textContent;
+
+      const msg = `📊 *BILAN RÉUNION — ${STATE.groupName.toUpperCase()}*\n` +
+                  `• Tour en cours : *#${STATE.currentTour}* (${STATE.freq})\n` +
+                  `• Bénéficiaire du tour : *${benef}*\n` +
+                  `• Encaissé ce tour : *${formatFCFA(collecteTour)}*\n` +
+                  `• Cumul cotisations : *${formatFCFA(cumulTotal)}*\n` +
+                  `• Dépenses groupe : *${formatFCFA(totalDep)}*\n` +
+                  `• 💰 Solde réel en caisse : *${caisse}*\n` +
+                  `• 🛡️ Sceau IA : ${document.getElementById('caisse-seal').textContent}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function executerAuditIA(caisseReelle, cumulCotisations, totalDistribue, totalDepenses) {
+      const alertes = [];
+      if (caisseReelle < 0) alertes.push('Solde de caisse négatif détecté');
+      if (totalDistribue > cumulCotisations) alertes.push('Cagnottes distribuées supérieures aux cotisations encaissées');
+
+      const ordres = STATE.members.map(m => m.order);
+      if (new Set(ordres).size !== ordres.length) alertes.push('Numéros de tour en doublon');
+
+      const bar = document.getElementById('ia-shield-bar');
+      const msgEl = document.getElementById('ia-audit-msg');
+      if (alertes.length > 0) {
+        bar.classList.add('warn');
+        msgEl.textContent = '⚠️ Alerte cohérence : ' + alertes.join(' • ');
+      } else {
+        bar.classList.remove('warn');
+        msgEl.textContent = 'Registre authentique et cohérent (0 anomalie comptable).';
+      }
+
+      const rawSignature = `${STATE.groupName}|${STATE.currentTour}|${STATE.members.length}|${Math.round(caisseReelle)}|${STATE.logs.length}`;
+      let hash = 0;
+      for (let i = 0; i < rawSignature.length; i++) {
+        hash = ((hash << 5) - hash) + rawSignature.charCodeAt(i);
+        hash |= 0;
+      }
+      document.getElementById('caisse-seal').textContent = 'AUTH-' + Math.abs(hash).toString(16).toUpperCase().padStart(6, '0').slice(0, 6);
+    }
+
+    function afficherTout() {
+      // 1. Synchronisation des champs de configuration
+      document.getElementById('group-name').value = STATE.groupName;
+      document.getElementById('group-cotisation').value = STATE.cotisation || '';
+      document.getElementById('group-freq').value = STATE.freq;
+
+      // Badge Plan
+      const badge = document.getElementById('plan-badge');
+      badge.textContent = STATE.isPro ? 'PRO ILLIMITÉ ✓' : 'FREE (10 MAX)';
+      badge.className = 'badge-plan ' + (STATE.isPro ? 'badge-pro' : 'badge-free');
+
+      // 2. Calculs financiers exacts
+      const nbMembres = STATE.members.length;
+      const collecteTour = STATE.members.reduce((s, m) => s + (m.amountPaid || 0), 0);
+      const cumulCotisations = (STATE.pastToursCollected || 0) + collecteTour;
+      const totalDistribue = STATE.totalDistributed || 0;
+      const totalDepenses = STATE.expenses.reduce((s, e) => s + (e.amount || 0), 0);
+
+      let totalPretSorti = 0;
+      let totalPretRembourse = 0;
+      let interetsEncaisses = 0;
+
+      STATE.loans.forEach(l => {
+        totalPretSorti += l.principal || 0;
+        totalPretRembourse += l.paid || 0;
+        if (l.paid > l.principal) {
+          interetsEncaisses += (l.paid - l.principal);
+        }
+      });
+
+      const gainTotalNet = interetsEncaisses - totalDepenses;
+      const soldeCaisse = cumulCotisations - totalDistribue - totalDepenses - totalPretSorti + totalPretRembourse;
+      const resteARecouvrer = STATE.members.reduce((s, m) => s + Math.max(0, (STATE.cotisation || 0) - (m.amountPaid || 0)), 0);
+
+      // 3. Mise à jour des 6 KPI
+      document.getElementById('kpi-members').textContent = `${nbMembres} Membre${nbMembres > 1 ? 's' : ''}`;
+      document.getElementById('kpi-tour').textContent = `Tour #${STATE.currentTour} • ${formatFCFA(STATE.cotisation)}`;
+      document.getElementById('kpi-collecte').textContent = formatFCFA(cumulCotisations);
+      document.getElementById('kpi-payes').textContent = `Tour : ${formatFCFA(collecteTour)} · Cumul : ${formatFCFA(cumulCotisations)}`;
+      document.getElementById('kpi-distribue').textContent = formatFCFA(totalDistribue);
+      document.getElementById('kpi-retards').textContent = `Reste à recouvrer : ${formatFCFA(resteARecouvrer)}`;
+      document.getElementById('kpi-depenses').textContent = formatFCFA(totalDepenses);
+      document.getElementById('kpi-nb-depenses').textContent = `${STATE.expenses.length} sortie(s) enregistrée(s)`;
+      document.getElementById('kpi-gain').textContent = formatFCFA(gainTotalNet);
+      document.getElementById('kpi-caisse').textContent = formatFCFA(soldeCaisse);
+
+      // 4. Bénéficiaire du tour en cours
+      document.getElementById('banner-tour-num').textContent = STATE.currentTour;
+      const sortedMembers = [...STATE.members].sort((a, b) => a.order - b.order);
+      const benef = sortedMembers.find(m => m.order === STATE.currentTour) || sortedMembers.find(m => !m.hasEaten);
+      document.getElementById('banner-beneficiary').textContent = benef
+        ? `${benef.name} (Ordre #${benef.order}${benef.hasEaten ? ' — Déjà servi' : ''})`
+        : 'Aucun membre enregistré';
+
+      // 5. Audit IA
+      executerAuditIA(soldeCaisse, cumulCotisations, totalDistribue, totalDepenses);
+
+      // 6. Liste des membres filtrée
+      const query = (document.getElementById('search-member').value || '').toLowerCase().trim();
+      const filtered = sortedMembers.filter(m => m.name.toLowerCase().includes(query));
+      document.getElementById('count-members').textContent = filtered.length;
+
+      const membersContainer = document.getElementById('members-list');
+      if (filtered.length === 0) {
+        membersContainer.innerHTML = `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre affiché. Ajoutez vos membres ci-dessus ou cliquez sur « ⚡ Exemple réel ».</p>`;
+      } else {
+        membersContainer.innerHTML = filtered.map(m => {
+          const cotis = STATE.cotisation || 0;
+          const reste = Math.max(0, cotis - m.amountPaid);
+          let pillClass = 'pill-wait', pillText = 'En attente';
+          if (cotis > 0 && m.amountPaid >= cotis) { pillClass = 'pill-ok'; pillText = 'Soldé ✓'; }
+          else if (m.amountPaid > 0) { pillClass = 'pill-part'; pillText = 'Partiel'; }
+
+          return `
+            <div class="member-card">
+              <div class="member-header">
+                <div>
+                  <strong>#${m.order} • ${m.name}</strong>
+                  ${m.phone ? `<span style="color:var(--muted);font-size:0.75rem;margin-left:6px;">📱 ${m.phone}</span>` : ''}
+                  <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">
+                    <span class="pill ${pillClass}">${pillText}</span>
+                    ${m.hasEaten ? `<span class="pill pill-paid">🎁 Cagnotte reçue (${formatFCFA(m.amountReceived)})</span>` : ''}
+                  </div>
+                </div>
+                <button class="danger no-print" onclick="supprimerMembre(${m.id})" style="padding:4px 8px;font-size:0.72rem;" title="Supprimer">✕</button>
+              </div>
+              <div class="member-finance-grid">
+                <div>
+                  <div class="mf-label">Attendu (Tour)</div>
+                  <div class="mf-val">${formatFCFA(cotis)}</div>
+                </div>
+                <div>
+                  <div class="mf-label">Payé ce tour</div>
+                  <div class="mf-val" style="color:#34d399;">${formatFCFA(m.amountPaid)}</div>
+                </div>
+                <div>
+                  <div class="mf-label">Reste à payer</div>
+                  <div class="mf-val" style="color:${reste > 0 ? '#f87171' : '#a8a29e'};">${formatFCFA(reste)}</div>
+                </div>
+              </div>
+              <div class="row no-print">
+                <button class="accent" onclick="enregistrerPaiementMembre(${m.id}, 'complet')" style="font-size:0.74rem;padding:6px 10px;">✅ Solder</button>
+                <button class="secondary" onclick="enregistrerPaiementMembre(${m.id}, 'partiel')" style="font-size:0.74rem;padding:6px 10px;">➕ Avance</button>
+                <button onclick="attribuerCagnotte(${m.id})" style="font-size:0.74rem;padding:6px 10px;">🎁 Remettre Cagnotte</button>
+                <button class="btn-wa" onclick="envoyerRecuWhatsApp(${m.id})" style="font-size:0.74rem;padding:6px 10px;">💬 Reçu WA</button>
+                ${m.amountPaid > 0 ? `<button class="secondary" onclick="enregistrerPaiementMembre(${m.id}, 'reset')" style="font-size:0.72rem;padding:6px 8px;">↺ 0 F</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 7. Liste des dépenses
+      const expContainer = document.getElementById('expenses-list');
+      expContainer.innerHTML = STATE.expenses.length === 0
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucune dépense enregistrée pour ce cycle.</p>`
+        : STATE.expenses.map(e => `
+            <div class="log-item">
+              <div>
+                <strong>${e.motif}</strong>
+                <div style="color:var(--muted);font-size:0.73rem;">Validé par : ${e.by} • ${e.date}</div>
+              </div>
+              <div class="row">
+                <strong style="color:#fb7185;">-${formatFCFA(e.amount)}</strong>
+                <button class="danger no-print" onclick="supprimerDepense(${e.id})" style="padding:3px 7px;font-size:0.7rem;">✕</button>
+              </div>
+            </div>
+          `).join('');
+
+      // 8. Liste des prêts AVEC & sélecteur de membres
+      const loanSelect = document.getElementById('loan-member');
+      loanSelect.innerHTML = sortedMembers.length === 0
+        ? `<option value="">-- Aucun membre --</option>`
+        : sortedMembers.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+
+      const loansContainer = document.getElementById('loans-list');
+      loansContainer.innerHTML = STATE.loans.length === 0
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun prêt AVEC en cours.</p>`
+        : STATE.loans.map(l => {
+            const restePret = Math.max(0, l.totalDue - l.paid);
+            const solde = restePret === 0;
+            return `
+              <div class="member-card">
+                <div class="member-header">
+                  <div>
+                    <strong>${l.memberName}</strong> • <span style="color:var(--muted);font-size:0.75rem;">Accordé le ${l.date} (Taux ${l.rate}%)</span>
+                    <div style="margin-top:4px;">
+                      <span class="pill ${solde ? 'pill-ok' : 'pill-part'}">${solde ? 'Remboursé ✓' : `Reste dû : ${formatFCFA(restePret)}`}</span>
+                    </div>
+                  </div>
+                  ${!solde ? `<button class="accent no-print" onclick="rembourserPret(${l.id})" style="font-size:0.75rem;padding:6px 10px;">💵 Encaisser remboursement</button>` : ''}
+                </div>
+                <div class="member-finance-grid">
+                  <div><div class="mf-label">Capital prêté</div><div class="mf-val">${formatFCFA(l.principal)}</div></div>
+                  <div><div class="mf-label">Total à rendre</div><div class="mf-val" style="color:var(--primary);">${formatFCFA(l.totalDue)}</div></div>
+                  <div><div class="mf-label">Déjà remboursé</div><div class="mf-val" style="color:#34d399;">${formatFCFA(l.paid)}</div></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      // 9. Journal d'audit
+      const logsContainer = document.getElementById('audit-logs-list');
+      logsContainer.innerHTML = STATE.logs.length === 0
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucune opération enregistrée pour le moment.</p>`
+        : STATE.logs.map(log => `
+            <div class="log-item">
+              <span>${log.text}</span>
+              <span class="log-time">${log.time}</span>
+            </div>
+          `).join('');
+    }
+
+    // Initialisation au chargement de la page
+    afficherTout();
+  </script>
+</body>
+</html>
