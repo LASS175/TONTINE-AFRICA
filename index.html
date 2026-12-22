@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#78350f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TONTINE & AVEC PRO" />
+  <title>TONTINE & AVEC PRO — Fini le cahier papier</title>
+
+  <!-- NOUVEAU LOGO EXCLUSIF (CERCLE DE SOLIDARITÉ & CAGNOTTE DORÉE) -->
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
+  <link id="pwa-manifest" rel="manifest" />
+  <script>
+    (function initPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="warmBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#92400e"/>
+            <stop offset="55%" stop-color="#451a03"/>
+            <stop offset="100%" stop-color="#1c1917"/>
+          </linearGradient>
+          <linearGradient id="goldCoin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="50%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="115" fill="url(#warmBg)"/>
+        <!-- Anneau de solidarité -->
+        <circle cx="256" cy="256" r="168" fill="none" stroke="#fbbf24" stroke-width="14" stroke-dasharray="68 38" stroke-linecap="round" opacity="0.85"/>
+        <!-- 5 membres autour du cercle -->
+        <circle cx="256" cy="88" r="24" fill="#fde68a"/>
+        <circle cx="416" cy="204" r="24" fill="#fbbf24"/>
+        <circle cx="355" cy="392" r="24" fill="#f59e0b"/>
+        <circle cx="157" cy="392" r="24" fill="#f59e0b"/>
+        <circle cx="96" cy="204" r="24" fill="#fbbf24"/>
+        <!-- Cagnotte centrale -->
+        <circle cx="256" cy="256" r="96" fill="url(#goldCoin)"/>
+        <circle cx="256" cy="256" r="78" fill="none" stroke="#78350f" stroke-width="4" stroke-dasharray="8 6"/>
+        <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+      document.getElementById('apple-touch-icon').href = iconUrl;
+
+      const manifest = {
+        name: 'TONTINE & AVEC PRO — Gestion Tontine & Épargne',
+        short_name: 'TONTINE PRO',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#14110f',
+        theme_color: '#78350f',
+        icons: [
+          { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      document.getElementById('pwa-manifest').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg: #12100e;
+      --surface: #1c1917;
+      --surface-2: #292524;
+      --border: #44403c;
+      --text: #fafaf9;
+      --muted: #a8a29e;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --wave: #1dc8f3;
+      --whatsapp: #25d366;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 60px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 12px; }
+
+    header {
+      background: linear-gradient(135deg, #78350f 0%, #451a03 55%, #1c1917 100%);
+      border-bottom: 1px solid #92400e;
+      padding: 16px 0;
+      margin-bottom: 16px;
+    }
+    .header-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-logo {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .brand h1 { font-size: 1.25rem; letter-spacing: 0.3px; }
+    .brand p { color: #fde68a; font-size: 0.78rem; margin-top: 2px; }
+
+    .badge-plan {
+      padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .badge-free { background: rgba(251, 191, 36, 0.14); color: #fde68a; border: 1px solid #b45309; }
+    .badge-pro { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 0.98rem; font-weight: 700; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 11px; border-radius: 8px; font-size: 0.86rem; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    button, .btn-wave, .btn-wa {
+      background: var(--primary); color: #291502; font-weight: 800; border: none;
+      padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 0.83rem;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:active { transform: scale(0.98); }
+    button.secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-weight: 600; }
+    button.accent { background: var(--emerald); color: #052e16; }
+    button.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid #ef4444; }
+    .btn-wave { background: var(--wave); color: #082f49; }
+    .btn-wa { background: var(--whatsapp); color: #052e16; }
+
+    /* ONGLETS */
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+    }
+    .tab-btn {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 11px 8px; border-radius: 10px; font-weight: 700; font-size: 0.82rem;
+    }
+    .tab-btn.active {
+      background: rgba(245, 158, 11, 0.18); color: #fbbf24; border-color: #f59e0b;
+    }
+
+    /* KPI GRID */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px;
+    }
+    .kpi .label { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; }
+    .kpi .value { font-size: 1.2rem; font-weight: 800; margin-top: 3px; }
+    .kpi .sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    /* LISTE MEMBRES & PRÊTS */
+    .member-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .member-top {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .pill {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; white-space: nowrap;
+    }
+    .pill-ok { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid #10b981; }
+    .pill-wait { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid #f59e0b; }
+    .pill-paid { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid #38bdf8; }
+
+    .wave-box {
+      padding: 12px; border-radius: 10px;
+      background: rgba(29, 200, 243, 0.08); border: 1px solid rgba(29, 200, 243, 0.35);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .form-mobile > input, .form-mobile > select, .form-mobile > button { width: 100%; }
+    }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 24px;
+      padding-top: 14px; border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      header { background: #fff; color: #000; border-bottom: 2px solid #000; }
+      .no-print, .tabs, .wave-box { display: none !important; }
+      .card, .kpi, .member-card { background: #fff; border: 1px solid #ccc; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- LOGO SVG EXCLUSIF CERCLE DE SOLIDARITÉ & CAGNOTTE -->
+        <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+          <defs>
+            <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#b45309"/>
+              <stop offset="100%" stop-color="#291502"/>
+            </linearGradient>
+            <linearGradient id="hdrGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <rect width="512" height="512" rx="115" fill="url(#hdrBg)"/>
+          <circle cx="256" cy="256" r="168" fill="none" stroke="#fbbf24" stroke-width="16" stroke-dasharray="68 38" stroke-linecap="round"/>
+          <circle cx="256" cy="88" r="25" fill="#fde68a"/>
+          <circle cx="416" cy="204" r="25" fill="#fbbf24"/>
+          <circle cx="355" cy="392" r="25" fill="#f59e0b"/>
+          <circle cx="157" cy="392" r="25" fill="#f59e0b"/>
+          <circle cx="96" cy="204" r="25" fill="#fbbf24"/>
+          <circle cx="256" cy="256" r="96" fill="url(#hdrGold)"/>
+          <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
+        </svg>
+        <div>
+          <h1>TONTINE & AVEC PRO</h1>
+          <p>Fini le cahier papier • Transparence & Reçus WhatsApp en 1 clic</p>
+        </div>
+      </div>
+      <div class="row">
+        <button class="no-print" onclick="installerApp()" style="padding:7px 10px;font-size:0.75rem;">📲 Installer</button>
+        <button class="secondary no-print" onclick="genererCodeAdmin()" style="padding:7px 10px;font-size:0.75rem;">🔑 Admin</button>
+        <span id="plan-badge" class="badge-plan badge-free">FREE (10 MEMBRES MAX)</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- CONFIGURATION DU GROUPE -->
+    <section class="card">
+      <div class="card-title">
+        <span>⚙️ Paramètres du Groupe (Tontine / AVEC)</span>
+        <div class="row no-print">
+          <button class="secondary" onclick="chargerDemo()" style="font-size:0.75rem;padding:6px 9px;">⚡ Charger un exemple</button>
+          <button class="accent" onclick="window.print()" style="font-size:0.75rem;padding:6px 9px;">🖨️ Bilan PDF</button>
+        </div>
+      </div>
+      <div class="row form-mobile">
+        <input type="text" id="group-name" placeholder="Nom du groupe (ex: AVEC Femmes Solidaires)" oninput="sauvegarderConfig()" style="flex:2;" />
+        <input type="number" id="group-cotisation" placeholder="Cotisation (FCFA)" oninput="sauvegarderConfig()" style="flex:1;" />
+        <select id="group-freq" onchange="sauvegarderConfig()" style="flex:1;">
+          <option value="Hebdomadaire">Chaque Semaine</option>
+          <option value="Mensuelle">Chaque Mois</option>
+          <option value="Quinzaine">Chaque 15 jours</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- INDICATEURS EN DIRECT -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Solde en Caisse</div>
+        <div class="value" id="kpi-caisse" style="color: #34d399;">0 FCFA</div>
+        <div class="sub" id="kpi-tour">Tour actuel : #1</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Cotisations du Tour</div>
+        <div class="value" id="kpi-payes">0 / 0</div>
+        <div class="sub" id="kpi-collecte">0 FCFA collectés</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Impayés / Retards</div>
+        <div class="value" id="kpi-retards" style="color: var(--danger);">0 FCFA</div>
+        <div class="sub" id="kpi-nb-retards">0 membre(s) en attente</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Prêts AVEC en cours</div>
+        <div class="value" id="kpi-prets" style="color: var(--primary);">0 FCFA</div>
+        <div class="sub" id="kpi-nb-prets">0 crédit(s) actif(s)</div>
+      </div>
+    </div>
+
+    <!-- NAVIGATION PAR ONGLETS -->
+    <div class="tabs no-print">
+      <button id="tab-btn-cotis" class="tab-btn active" onclick="changerOnglet('cotis')">💰 Cotisations & Tours</button>
+      <button id="tab-btn-avec" class="tab-btn" onclick="changerOnglet('avec')">🏦 Prêts AVEC</button>
+      <button id="tab-btn-pro" class="tab-btn" onclick="changerOnglet('pro')">💎 Licence PRO</button>
+    </div>
+
+    <!-- ONGLET 1 : MEMBRES, COTISATIONS & TOURS -->
+    <section id="tab-cotis">
+      <div class="card no-print">
+        <div class="card-title">
+          <span>➕ Ajouter un membre au groupe</span>
+          <button class="secondary" onclick="nouveauTour()" style="font-size:0.75rem;padding:6px 10px;">🔄 Démarrer le Tour suivant</button>
+        </div>
+        <div class="row form-mobile">
+          <input type="text" id="m-name" placeholder="Nom & Prénom du membre" style="flex:2;" />
+          <input type="tel" id="m-phone" placeholder="WhatsApp (ex: 0708091011)" style="flex:1.2;" />
+          <input type="number" id="m-order" placeholder="N° Tour" style="width:95px;" />
+          <button onclick="ajouterMembre()">Ajouter</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>📋 Registre des Membres (<span id="count-members">0</span>)</span>
+          <input type="text" id="search-member" placeholder="Rechercher un membre..." oninput="afficherTout()" style="padding:6px 10px;font-size:0.8rem;" />
+        </div>
+        <div id="members-list"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : PRÊTS INTERNES AVEC -->
+    <section id="tab-avec" style="display: none;">
+      <div class="card no-print">
+        <div class="card-title"><span>🏦 Accorder un prêt de la caisse AVEC</span></div>
+        <div class="row form-mobile">
+          <select id="loan-member" style="flex:1.5;"></select>
+          <input type="number" id="loan-amount" placeholder="Montant prêté (FCFA)" style="flex:1;" />
+          <select id="loan-rate" style="flex:1;">
+            <option value="0">Intérêt 0 % (Secours)</option>
+            <option value="5">Intérêt 5 %</option>
+            <option value="10" selected>Intérêt 10 %</option>
+          </select>
+          <button class="accent" onclick="ajouterPret()">Enregistrer le prêt</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📑 Suivi des Crédits AVEC</span></div>
+        <div id="loans-list"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : LICENCE PRO ILLIMITÉE -->
+    <section id="tab-pro" style="display: none;">
+      <div class="card">
+        <div class="card-title"><span>💎 Passer au Plan PRO Illimité (Membres & Groupes illimités)</span></div>
+        <div class="wave-box" style="margin-bottom:12px;">
+          <div>
+            <p><strong>Tarif Groupe PRO : 2 000 FCFA / mois • 10 000 FCFA / an</strong></p>
+            <small>Soit moins de 200 FCFA par membre pour éliminer définitivement les erreurs de cahier !</small>
+            <div style="margin-top:6px;font-size:0.78rem;color:#fde68a;">
+              💬 WhatsApp (Moov) : <strong>+225 01 52 83 01 83</strong> • 🐧 Wave : <strong>+225 05 06 18 59 96</strong> / <strong>+225 01 52 83 01 83</strong>
+            </div>
+          </div>
+          <div class="row form-mobile" style="width:100%;">
+            <a href="https://pay.wave.com/m/M_ci_Y7jFRzw9IYHv/c/ci/" target="_blank" rel="noopener noreferrer" class="btn-wave" style="flex:1;">
+              🐧 Payer via Wave (2 000 / 10 000)
+            </a>
+            <a href="https://wa.me/2250152830183?text=Bonjour%20TONTINE%20%26%20AVEC%20PRO%2C%20voici%20mon%20re%C3%A7u%20Wave%20pour%20activer%20mon%20groupe%20PRO%20%3A" target="_blank" rel="noopener noreferrer" class="btn-wa" style="flex:1;">
+              💬 Envoyer reçu WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="row form-mobile">
+          <input type="text" id="pro-code-input" placeholder="Entrer le code d'activation PRO (ex: TV-PRO-4821)" style="flex:1;" />
+          <button class="accent" onclick="activerLicencePro()">Activer la Licence PRO</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      TONTINE & AVEC PRO — Conçu par <strong>Lanciné Doumbia</strong> • Côte d'Ivoire • WhatsApp (Moov) : +225 01 52 83 01 83 • Wave : +225 05 06 18 59 96 / +225 01 52 83 01 83
+    </footer>
+
+  </main>
+
+  <script>
+    let STATE = JSON.parse(localStorage.getItem('tontine_avec_state') || 'null') || {
+      groupName: 'AVEC Solidarité Abidjan',
+      cotisation: 10000,
+      freq: 'Hebdomadaire',
+      currentTour: 1,
+      isPro: false,
+      members: [],
+      loans: []
+    };
+
+    function saveState() {
+      localStorage.setItem('tontine_avec_state', JSON.stringify(STATE));
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
+
+    async function installerApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("📲 Dans Chrome, appuyez sur les 3 points (⋮) en haut à droite → « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
+      }
+    }
+
+    function genererCodeAdmin() {
+      const pin = prompt('Code secret Admin :');
+      if (pin !== '0183') return alert('Accès refusé.');
+      const code = 'TV-PRO-' + Math.floor(1000 + Math.random() * 9000);
+      navigator.clipboard.writeText(code).catch(() => {});
+      alert(`Code PRO Tontine/AVEC généré et copié :\n\n${code}\n\nEnvoie ce code au client sur WhatsApp !`);
+    }
+
+    function activerLicencePro() {
+      const code = document.getElementById('pro-code-input').value.trim().toUpperCase();
+      if (/^TV-PRO-\d{4}$/.test(code)) {
+        STATE.isPro = true;
+        saveState();
+        afficherTout();
+        alert('🎉 Félicitations ! Votre groupe est passé en version PRO illimitée.');
+      } else {
+        alert('Code invalide. Réglez via Wave et demandez votre code sur WhatsApp (+225 01 52 83 01 83).');
+      }
+    }
+
+    function changerOnglet(tab) {
+      ['cotis', 'avec', 'pro'].forEach(t => {
+        document.getElementById('tab-' + t).style.display = t === tab ? 'block' : 'none';
+        document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function sauvegarderConfig() {
+      STATE.groupName = document.getElementById('group-name').value.trim() || 'Ma Tontine';
+      STATE.cotisation = parseFloat(document.getElementById('group-cotisation').value) || 0;
+      STATE.freq = document.getElementById('group-freq').value;
+      saveState();
+      afficherTout();
+    }
+
+    function chargerDemo() {
+      STATE = {
+        groupName: 'AVEC Union & Progrès (Marché)',
+        cotisation: 10000,
+        freq: 'Hebdomadaire',
+        currentTour: 3,
+        isPro: STATE.isPro,
+        members: [
+          { id: 1, name: 'Awa Traoré', phone: '2250708112233', order: 1, paidCurrent: true, hasEaten: true },
+          { id: 2, name: 'Kouadio Koffi', phone: '2250504223344', order: 2, paidCurrent: true, hasEaten: true },
+          { id: 3, name: 'Mariam Koné', phone: '2250152830183', order: 3, paidCurrent: true, hasEaten: false },
+          { id: 4, name: 'Sékou Touré', phone: '2250709445566', order: 4, paidCurrent: false, hasEaten: false },
+          { id: 5, name: 'Fatou Bamba', phone: '2250506778899', order: 5, paidCurrent: false, hasEaten: false }
+        ],
+        loans: [
+          { id: 101, memberName: 'Awa Traoré', principal: 50000, rate: 10, totalDue: 55000, paid: 25000, date: '15/12/2026' }
+        ]
+      };
+      saveState();
+      afficherTout();
+    }
+
+    function ajouterMembre() {
+      if (!STATE.isPro && STATE.members.length >= 10) {
+        changerOnglet('pro');
+        return alert('Limite gratuite atteinte (10 membres max). Passez en PRO illimité (2 000 FCFA/mois) pour ajouter tout votre groupe !');
+      }
+      const name = document.getElementById('m-name').value.trim();
+      const phone = document.getElementById('m-phone').value.replace(/\s+/g, '');
+      const order = parseInt(document.getElementById('m-order').value, 10) || (STATE.members.length + 1);
+      if (!name) return alert('Entrez le nom du membre.');
+
+      STATE.members.push({ id: Date.now(), name, phone, order, paidCurrent: false, hasEaten: false });
+      document.getElementById('m-name').value = '';
+      document.getElementById('m-phone').value = '';
+      document.getElementById('m-order').value = '';
+      saveState();
+      afficherTout();
+    }
+
+    function basculerCotisation(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
+      m.paidCurrent = !m.paidCurrent;
+      saveState();
+      afficherTout();
+    }
+
+    function basculerBouffe(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
+      m.hasEaten = !m.hasEaten;
+      saveState();
+      afficherTout();
+    }
+
+    function supprimerMembre(id) {
+      if (!confirm('Retirer ce membre du cahier ?')) return;
+      STATE.members = STATE.members.filter(x => x.id !== id);
+      saveState();
+      afficherTout();
+    }
+
+    function nouveauTour() {
+      if (!confirm(`Clôturer le Tour #${STATE.currentTour} et démarrer le Tour #${STATE.currentTour + 1} ?`)) return;
+      STATE.currentTour += 1;
+      STATE.members.forEach(m => { m.paidCurrent = false; });
+      saveState();
+      afficherTout();
+    }
+
+    function envoyerWhatsApp(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
+      const cleanPhone = m.phone.startsWith('225') ? m.phone : ('225' + m.phone.replace(/^0+/, ''));
+      const montant = STATE.cotisation.toLocaleString('fr-FR');
+      const msg = m.paidCurrent
+        ? `✅ *REÇU OFFICIEL — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nVotre cotisation du *Tour #${STATE.currentTour}* d'un montant de *${montant} FCFA* a bien été enregistrée.\n\nMerci pour votre régularité ! 🤝`
+        : `🔔 *RAPPEL COTISATION — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nSauf erreur de notre part, votre cotisation du *Tour #${STATE.currentTour}* (*${montant} FCFA*) est toujours en attente.\n\nMerci de régulariser rapidement pour le bon déroulement du groupe ! 🙏`;
+
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function ajouterPret() {
+      const memberName = document.getElementById('loan-member').value;
+      const principal = parseFloat(document.getElementById('loan-amount').value);
+      const rate = parseFloat(document.getElementById('loan-rate').value) || 0;
+      if (!memberName || isNaN(principal) || principal <= 0) return alert('Choisissez un membre et un montant valide.');
+
+      const totalDue = Math.round(principal * (1 + rate / 100));
+      STATE.loans.unshift({
+        id: Date.now(),
+        memberName,
+        principal,
+        rate,
+        totalDue,
+        paid: 0,
+        date: new Date().toLocaleDateString('fr-FR')
+      });
+      document.getElementById('loan-amount').value = '';
+      saveState();
+      afficherTout();
+    }
+
+    function rembourserPret(id) {
+      const loan = STATE.loans.find(l => l.id === id);
+      if (!loan) return;
+      const reste = loan.totalDue - loan.paid;
+      const val = parseFloat(prompt(`Reste à payer : ${reste.toLocaleString('fr-FR')} FCFA.\nMontant remboursé aujourd'hui (FCFA) :`, reste));
+      if (isNaN(val) || val <= 0) return;
+      loan.paid = Math.min(loan.totalDue, loan.paid + val);
+      saveState();
+      afficherTout();
+    }
+
+    function afficherTout() {
+      document.getElementById('group-name').value = STATE.groupName;
+      document.getElementById('group-cotisation').value = STATE.cotisation || '';
+      document.getElementById('group-freq').value = STATE.freq;
+
+      const badge = document.getElementById('plan-badge');
+      if (STATE.isPro) {
+        badge.className = 'badge-plan badge-pro';
+        badge.textContent = 'PRO ILLIMITÉ';
+      } else {
+        badge.className = 'badge-plan badge-free';
+        badge.textContent = 'FREE (10 MEMBRES MAX)';
+      }
+
+      const totalMembers = STATE.members.length;
+      const paidMembers = STATE.members.filter(m => m.paidCurrent);
+      const unpaidMembers = STATE.members.filter(m => !m.paidCurrent);
+
+      const collecteTour = paidMembers.length * STATE.cotisation;
+      const retardsTour = unpaidMembers.length * STATE.cotisation;
+
+      const totalLoansDue = STATE.loans.reduce((acc, l) => acc + (l.totalDue - l.paid), 0);
+      const totalLoansOut = STATE.loans.reduce((acc, l) => acc + (l.principal - Math.min(l.principal, l.paid)), 0);
+      const soldeCaisse = Math.max(0, collecteTour - totalLoansOut);
+
+      document.getElementById('kpi-caisse').textContent = `${soldeCaisse.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('kpi-tour').textContent = `Tour actuel : #${STATE.currentTour} (${STATE.freq})`;
+      document.getElementById('kpi-payes').textContent = `${paidMembers.length} / ${totalMembers}`;
+      document.getElementById('kpi-collecte').textContent = `${collecteTour.toLocaleString('fr-FR')} FCFA collectés`;
+      document.getElementById('kpi-retards').textContent = `${retardsTour.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('kpi-nb-retards').textContent = `${unpaidMembers.length} membre(s) en attente`;
+      document.getElementById('kpi-prets').textContent = `${totalLoansDue.toLocaleString('fr-FR')} FCFA`;
+      document.getElementById('kpi-nb-prets').textContent = `${STATE.loans.filter(l => l.totalDue > l.paid).length} crédit(s) actif(s)`;
+
+      const search = (document.getElementById('search-member').value || '').toLowerCase();
+      const sorted = [...STATE.members]
+        .sort((a, b) => a.order - b.order)
+        .filter(m => m.name.toLowerCase().includes(search));
+
+      document.getElementById('count-members').textContent = totalMembers;
+      document.getElementById('members-list').innerHTML = sorted.length === 0
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre enregistré. Ajoutez vos membres ci-dessus ou cliquez sur « ⚡ Charger un exemple ».</p>`
+        : sorted.map(m => `
+          <div class="member-card">
+            <div class="member-top">
+              <div>
+                <strong>#${m.order} — ${m.name}</strong>
+                <div style="font-size:0.75rem;color:var(--muted);">📱 ${m.phone || 'Sans numéro'}</div>
+              </div>
+              <div class="row">
+                ${m.hasEaten ? '<span class="pill pill-paid">🏆 A BOUFFÉ</span>' : ''}
+                ${m.paidCurrent
+                  ? '<span class="pill pill-ok">✅ COTISÉ</span>'
+                  : '<span class="pill pill-wait">⏳ EN ATTENTE</span>'}
+              </div>
+            </div>
+            <div class="row no-print">
+              <button onclick="basculerCotisation(${m.id})" class="${m.paidCurrent ? 'secondary' : ''}" style="flex:1;">
+                ${m.paidCurrent ? '↩️ Annuler cotisation' : '✅ Valider ' + STATE.cotisation.toLocaleString('fr-FR') + ' F'}
+              </button>
+              <button onclick="envoyerWhatsApp(${m.id})" class="btn-wa" style="flex:1;">
+                ${m.paidCurrent ? '📲 Reçu WhatsApp' : '🔔 Relancer WhatsApp'}
+              </button>
+              <button onclick="basculerBouffe(${m.id})" class="secondary" title="Marquer tour encaissé">🏆</button>
+              <button onclick="supprimerMembre(${m.id})" class="danger" title="Supprimer">🗑️</button>
+            </div>
+          </div>
+        `).join('');
+
+      document.getElementById('loan-member').innerHTML = STATE.members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+
+      document.getElementById('loans-list').innerHTML = STATE.loans.length === 0
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun prêt AVEC enregistré pour le moment.</p>`
+        : STATE.loans.map(l => {
+          const reste = l.totalDue - l.paid;
+          const solde = reste <= 0;
+          return `
+            <div class="member-card">
+              <div class="member-top">
+                <div>
+                  <strong>${l.memberName}</strong>
+                  <div style="font-size:0.75rem;color:var(--muted);">Prêt du ${l.date} • Capital : ${l.principal.toLocaleString('fr-FR')} F (+${l.rate} %)</div>
+                </div>
+                <span class="pill ${solde ? 'pill-ok' : 'pill-wait'}">${solde ? '✅ SOLDÉ' : 'Reste : ' + reste.toLocaleString('fr-FR') + ' F'}</span>
+              </div>
+              ${!solde ? `<button class="accent no-print" onclick="rembourserPret(${l.id})">💵 Enregistrer un remboursement</button>` : ''}
+            </div>
+          `;
+        }).join('');
+    }
+
+    window.addEventListener('DOMContentLoaded', afficherTout);
+  </script>
+</body>
+</html>
