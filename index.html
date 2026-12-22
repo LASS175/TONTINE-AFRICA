@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="TONTINE & AVEC PRO" />
-  <title>TONTINE & AVEC PRO v2.5 — Transparence & Audit IA</title>
+  <title>TONTINE & AVEC PRO v2.6 — Transparence & Audit IA</title>
 
   <link id="apple-touch-icon" rel="apple-touch-icon" />
   <link id="pwa-manifest" rel="manifest" />
@@ -43,7 +43,7 @@
       const manifest = {
         name: 'TONTINE & AVEC PRO — Gestion & Audit IA',
         short_name: 'TONTINE PRO',
-        start_url: '.',
+        start_url: location.href.split('#')[0],
         display: 'standalone',
         background_color: '#12100e',
         theme_color: '#78350f',
@@ -52,7 +52,8 @@
           { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
         ]
       };
-      document.getElementById('pwa-manifest').href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('pwa-manifest').href = URL.createObjectURL(manifestBlob);
     })();
   </script>
 
@@ -75,6 +76,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
@@ -93,7 +95,7 @@
     .header-inner {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
     .brand-logo { width: 42px; height: 42px; flex-shrink: 0; border-radius: 11px; }
     .brand h1 { font-size: 1.18rem; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .brand p { color: #fde68a; font-size: 0.76rem; margin-top: 2px; }
@@ -154,8 +156,8 @@
 
     button, .btn-wave, .btn-wa {
       background: var(--primary); color: #291502; font-weight: 800; border: none;
-      padding: 9px 13px; border-radius: 8px; cursor: pointer; font-size: 0.82rem;
-      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     button:hover { background: var(--primary-hover); }
     button:active { transform: scale(0.98); }
@@ -223,6 +225,16 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
 
+    /* Fenêtre Admin tactile */
+    .admin-modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82);
+      z-index: 9999; align-items: center; justify-content: center; padding: 14px;
+    }
+    .admin-modal {
+      background: var(--surface); border: 1px solid var(--primary); border-radius: 14px;
+      max-width: 420px; width: 100%; padding: 18px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+    }
+
     @media (max-width: 600px) {
       .form-mobile > input, .form-mobile > select, .form-mobile > button { width: 100%; }
       .tab-btn { font-size: 0.71rem; padding: 9px 4px; }
@@ -236,7 +248,7 @@
     @media print {
       body { background: #fff; color: #000; }
       header { background: #fff; color: #000; border-bottom: 2px solid #000; }
-      .no-print, .tabs, .wave-box { display: none !important; }
+      .no-print, .tabs, .wave-box, .admin-modal-overlay { display: none !important; }
       .card, .kpi, .member-card, .ia-shield-bar, .beneficiary-banner { background: #fff; border: 1px solid #ccc; color: #000; }
       .member-finance-grid { background: #f8fafc; border-color: #999; }
     }
@@ -246,7 +258,7 @@
 
   <header>
     <div class="container header-inner">
-      <div class="brand">
+      <div class="brand" id="brand-logo-trigger" title="TONTINE & AVEC PRO">
         <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
           <defs>
             <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="1">
@@ -269,13 +281,13 @@
           <text x="256" y="274" font-size="56" font-family="sans-serif" font-weight="900" fill="#451a03" text-anchor="middle">FCFA</text>
         </svg>
         <div>
-          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v2.5 CERTIFIÉE</span></h1>
+          <h1>TONTINE & AVEC PRO <span style="font-size:0.65rem;background:rgba(251,191,36,0.2);color:#fde68a;padding:2px 7px;border-radius:999px;border:1px solid #f59e0b;">v2.6 CERTIFIÉE</span></h1>
           <p>Dispositif clair • Authenticité certifiée • Calcul cumulé exact</p>
         </div>
       </div>
       <div class="row">
         <button class="no-print" onclick="installerApp()" style="padding:7px 10px;font-size:0.74rem;">📲 Installer</button>
-        <button class="secondary no-print" onclick="genererCodeAdmin()" style="padding:7px 10px;font-size:0.74rem;">🔑 Admin</button>
+        <button class="secondary no-print" onclick="ouvrirAdminModal()" style="padding:7px 10px;font-size:0.74rem;">🔑 Admin</button>
         <span id="plan-badge" class="badge-plan badge-free">FREE (10 MAX)</span>
       </div>
     </div>
@@ -381,7 +393,14 @@
       <div class="card">
         <div class="card-title">
           <span>📋 Tableau Nominal des Membres (<span id="count-members">0</span>)</span>
-          <input type="text" id="search-member" placeholder="Filtrer par nom..." oninput="afficherTout()" style="padding:6px 10px;font-size:0.8rem;" />
+          <div class="row no-print">
+            <select id="filter-member-status" onchange="afficherTout()" style="padding:6px 9px;font-size:0.78rem;">
+              <option value="ALL">Tous les membres</option>
+              <option value="UNPAID">⏳ Impayés & Partiels</option>
+              <option value="PAID">✅ Soldés uniquement</option>
+            </select>
+            <input type="text" id="search-member" placeholder="Filtrer par nom..." oninput="afficherTout()" style="padding:6px 10px;font-size:0.8rem;" />
+          </div>
         </div>
         <div id="members-list"></div>
       </div>
@@ -448,6 +467,7 @@
         <div class="row form-mobile">
           <input type="text" id="pro-code-input" placeholder="Code d'activation PRO (ex: TV-PRO-4821-73)" style="flex:1;" />
           <button class="accent" onclick="activerLicencePro()">Activer la Licence PRO</button>
+          <button id="btn-copy-lic" class="secondary" onclick="copierMaLicence()" style="display:none;">📋 Sauvegarder mon code</button>
         </div>
       </div>
 
@@ -479,7 +499,50 @@
 
   </main>
 
+  <!-- Fenêtre Admin simple et tactile -->
+  <div id="admin-modal-overlay" class="admin-modal-overlay no-print">
+    <div class="admin-modal">
+      <div class="card-title" style="color:var(--primary);margin-bottom:8px;">
+        <span>🔐 Générateur Licence PRO (Admin)</span>
+        <button class="secondary" onclick="fermerAdminModal()" style="padding:4px 9px;font-size:0.75rem;">✕</button>
+      </div>
+      <p id="admin-modal-desc" style="font-size:0.8rem;color:var(--muted);margin-bottom:12px;"></p>
+      <input type="password" id="admin-pin-field" placeholder="Entrez votre code PIN..." style="width:100%;margin-bottom:10px;" />
+      <div class="row" style="justify-content:space-between;">
+        <button onclick="validerAdminModal()" style="flex:1;">⚡ Générer & Copier Code</button>
+        <button class="secondary" onclick="reinitialiserPinAdmin()" style="font-size:0.72rem;">Oublié ?</button>
+      </div>
+      <div id="admin-generated-box" style="display:none;margin-top:12px;padding:10px;background:#0c0a09;border:1px solid var(--emerald);border-radius:8px;text-align:center;">
+        <div style="font-size:0.72rem;color:var(--muted);">Code PRO copié automatiquement :</div>
+        <div id="admin-generated-code" style="font-size:1.1rem;font-weight:900;color:#34d399;letter-spacing:1px;margin:4px 0;"></div>
+        <a id="admin-wa-send" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa" style="width:100%;margin-top:6px;font-size:0.78rem;">💬 Envoyer directement sur WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
   <script>
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    const DEVICE_SALT = (navigator.userAgent || 'TV') + '|' + (screen.width || 360) + 'x' + (screen.height || 800);
+    const MASTER_RECOVERY_KEY = 'TONTINE2026';
+
+    function signerEtatLocal(val) {
+      let h = 2166136261;
+      const payload = `${val}::${DEVICE_SALT}::TV_CI_2026`;
+      for (let i = 0; i < payload.length; i++) {
+        h ^= payload.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).toUpperCase();
+    }
+
     let STATE = JSON.parse(localStorage.getItem('tontine_avec_v25') || 'null') || {
       groupName: 'AVEC Solidarité Côte d’Ivoire',
       cotisation: 10000,
@@ -488,11 +551,25 @@
       pastToursCollected: 0,
       totalDistributed: 0,
       isPro: false,
+      licCode: '',
       members: [],
       expenses: [],
       loans: [],
       logs: []
     };
+
+    function verifierLicenceValide() {
+      if (!STATE.isPro) return false;
+      if (!STATE.licCode) return true; // Compatibilité ascendante avec les anciens états activés
+      const m = /^TV-PRO-(\d{4})-(\d{2})$/.exec(STATE.licCode);
+      if (!m || calculerSignatureCode(m[1]) !== m[2]) return false;
+      const savedSig = localStorage.getItem('tv_lic_sig');
+      if (!savedSig) {
+        localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${STATE.licCode}`));
+        return true;
+      }
+      return savedSig === signerEtatLocal(`PRO:${STATE.licCode}`);
+    }
 
     function saveState() {
       localStorage.setItem('tontine_avec_v25', JSON.stringify(STATE));
@@ -513,7 +590,7 @@
         await deferredPrompt.userChoice;
         deferredPrompt = null;
       } else {
-        alert("📲 Dans Chrome, appuyez sur les 3 points (⋮) en haut à droite → « Installer l'application ».");
+        alert("📲 Dans Chrome ou Edge, ouvrez le menu (⋮) → « Ajouter à l'écran d'accueil » ou « Installer l'application » pour installer TONTINE & AVEC PRO.");
       }
     }
 
@@ -523,14 +600,65 @@
       return String(check);
     }
 
-    function genererCodeAdmin() {
-      const pin = prompt('Code secret Admin :');
-      if (pin !== '0183') return alert('Accès refusé.');
+    /* --- GESTION ADMIN SIMPLE & TACTILE --- */
+    function ouvrirAdminModal() {
+      const overlay = document.getElementById('admin-modal-overlay');
+      const desc = document.getElementById('admin-modal-desc');
+      const field = document.getElementById('admin-pin-field');
+      const savedPinSig = localStorage.getItem('tv_admin_pin_sig');
+
+      document.getElementById('admin-generated-box').style.display = 'none';
+      field.value = '';
+
+      if (!savedPinSig) {
+        desc.innerHTML = '🆕 <strong>Première configuration :</strong> Choisissez votre code PIN secret (4 à 6 chiffres) pour protéger votre générateur de licences.';
+        field.placeholder = 'Choisissez votre nouveau PIN...';
+      } else {
+        desc.textContent = 'Entrez votre code PIN Admin pour générer un nouveau code PRO.';
+        field.placeholder = 'Entrez votre code PIN...';
+      }
+      overlay.style.display = 'flex';
+      setTimeout(() => field.focus(), 100);
+    }
+
+    function fermerAdminModal() {
+      document.getElementById('admin-modal-overlay').style.display = 'none';
+    }
+
+    function reinitialiserPinAdmin() {
+      const master = prompt('Entrez la clé de secours maître pour réinitialiser votre PIN :');
+      if (master && master.trim().toUpperCase() === MASTER_RECOVERY_KEY) {
+        localStorage.removeItem('tv_admin_pin_sig');
+        alert('✅ PIN réinitialisé ! Vous pouvez maintenant définir un nouveau PIN.');
+        ouvrirAdminModal();
+      } else if (master !== null) {
+        alert('❌ Clé de secours incorrecte.');
+      }
+    }
+
+    function validerAdminModal() {
+      const pin = document.getElementById('admin-pin-field').value.trim();
+      if (pin.length < 4) return alert('Le PIN doit contenir au moins 4 caractères.');
+
+      const savedPinSig = localStorage.getItem('tv_admin_pin_sig');
+      const inputSig = signerEtatLocal('ADMIN_PIN:' + pin);
+
+      if (!savedPinSig) {
+        localStorage.setItem('tv_admin_pin_sig', inputSig);
+      } else if (savedPinSig !== inputSig) {
+        return alert('❌ Code PIN incorrect.');
+      }
+
       const num4 = Math.floor(1000 + Math.random() * 9000);
       const sig = calculerSignatureCode(num4);
       const code = `TV-PRO-${num4}-${sig}`;
-      navigator.clipboard.writeText(code).catch(() => {});
-      alert(`Code PRO infalsifiable généré et copié :\n\n${code}\n\nColle-le directement sur WhatsApp au client !`);
+
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+
+      document.getElementById('admin-generated-code').textContent = code;
+      const waMsg = encodeURIComponent(`Bonjour ! Voici votre code d'activation PRO TONTINE & AVEC : *${code}*\n\nOuvrez l'onglet « 🛡️ Audit & PRO » dans l'application, collez ce code et cliquez sur « Activer la Licence PRO ». Merci !`);
+      document.getElementById('admin-wa-send').href = `https://wa.me/?text=${waMsg}`;
+      document.getElementById('admin-generated-box').style.display = 'block';
     }
 
     function activerLicencePro() {
@@ -538,23 +666,41 @@
       const match = /^TV-PRO-(\d{4})-(\d{2})$/.exec(raw);
       if (match && calculerSignatureCode(match[1]) === match[2]) {
         STATE.isPro = true;
+        STATE.licCode = raw;
+        localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${raw}`));
         enregistrerLog('Activation certifiée de la Licence PRO Illimitée');
         saveState();
         afficherTout();
-        alert('🎉 Félicitations ! Votre groupe est passé en version PRO illimitée.');
+        alert('🎉 Félicitations ! Votre groupe est passé en version PRO illimitée.\n\nConservez bien votre code : ' + raw);
       } else {
         alert('Code invalide ou non certifié. Réglez via Wave et demandez votre code officiel sur WhatsApp (+225 01 52 83 01 83).');
       }
     }
 
-    function exporterSauvegarde() {
-      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+    function copierMaLicence() {
+      const code = STATE.licCode || '';
+      if (!code) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(code).catch(() => {});
+      alert(`Votre code de licence PRO est : ${code}\n\nIl a été copié. Conservez-le précieusement.`);
+    }
+
+    function declencherTelechargement(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Cahier_${STATE.groupName.replace(/\s+/g, '_')}_Tour${STATE.currentTour}.json`;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }, 250);
+    }
+
+    function exporterSauvegarde() {
+      const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+      declencherTelechargement(blob, `Cahier_${STATE.groupName.replace(/\s+/g, '_')}_Tour${STATE.currentTour}.json`);
     }
 
     function importerSauvegarde(event) {
@@ -566,6 +712,9 @@
           const imported = JSON.parse(e.target.result);
           if (!imported.members || typeof imported.currentTour !== 'number') throw new Error('Format invalide');
           STATE = imported;
+          if (STATE.isPro && STATE.licCode) {
+            localStorage.setItem('tv_lic_sig', signerEtatLocal(`PRO:${STATE.licCode}`));
+          }
           enregistrerLog('Restauration du cahier depuis fichier de sauvegarde');
           saveState();
           afficherTout();
@@ -573,6 +722,7 @@
         } catch (err) {
           alert('❌ Fichier de sauvegarde non reconnu.');
         }
+        event.target.value = '';
       };
       reader.readAsText(file);
     }
@@ -601,6 +751,7 @@
         pastToursCollected: 100000,
         totalDistributed: 100000,
         isPro: STATE.isPro,
+        licCode: STATE.licCode || '',
         members: [
           { id: 1, name: 'Awa Traoré', phone: '2250708112233', order: 1, amountPaid: 10000, hasEaten: true, amountReceived: 50000 },
           { id: 2, name: 'Kouadio Koffi', phone: '2250504223344', order: 2, amountPaid: 10000, hasEaten: true, amountReceived: 50000 },
@@ -612,7 +763,7 @@
           { id: 201, motif: 'Achat boissons & eau réunion', amount: 2500, by: 'Mariam Koné (Trésorière)', date: '20/12/2026' }
         ],
         loans: [
-          { id: 101, memberName: 'Awa Traoré', principal: 30000, rate: 10, totalDue: 33000, paid: 33000, date: '10/12/2026' }
+          { id: 101, memberId: 1, memberName: 'Awa Traoré', principal: 30000, rate: 10, totalDue: 33000, paid: 33000, date: '10/12/2026' }
         ],
         logs: [
           { time: '22/12 09:30', text: 'Remboursement intégral prêt Awa Traoré (+3 000 F d’intérêt généré)' },
@@ -625,7 +776,8 @@
     }
 
     function ajouterMembre() {
-      if (!STATE.isPro && STATE.members.length >= 10) {
+      const isProActive = verifierLicenceValide();
+      if (!isProActive && STATE.members.length >= 10) {
         changerOnglet('audit');
         return alert('Limite gratuite atteinte (10 membres max). Passez en PRO illimité (2 000 FCFA/mois) pour ajouter tout votre groupe !');
       }
@@ -659,13 +811,38 @@
       afficherTout();
     }
 
+    function ajouterVersementPartiel(id) {
+      const m = STATE.members.find(x => x.id === id);
+      if (!m) return;
+      const reste = Math.max(0, STATE.cotisation - (m.amountPaid || 0));
+      const ajoutStr = prompt(`💵 Nouveau versement pour ${m.name}\n(Déjà payé : ${(m.amountPaid || 0).toLocaleString('fr-FR')} F • Reste : ${reste.toLocaleString('fr-FR')} F)\n\nSomme versée aujourd'hui (FCFA) :`, reste > 0 ? reste : '');
+      if (ajoutStr === null) return;
+      const ajout = parseFloat(ajoutStr);
+      if (isNaN(ajout) || ajout <= 0) return alert('Veuillez saisir un montant valide.');
+
+      m.amountPaid = (m.amountPaid || 0) + ajout;
+      enregistrerLog(`Versement +${ajout.toLocaleString('fr-FR')} FCFA pour ${m.name} (Total payé : ${m.amountPaid.toLocaleString('fr-FR')} F)`);
+      saveState();
+      afficherTout();
+    }
+
     function actualiserMembre(id) {
       const m = STATE.members.find(x => x.id === id);
       if (!m) return;
+      const oldName = m.name;
 
       const newName = prompt('✏️ Actualiser le Nom & Prénom du membre :', m.name);
       if (newName === null) return;
-      if (newName.trim()) m.name = newName.trim();
+      if (newName.trim()) {
+        m.name = newName.trim();
+        // Met à jour le nom sur ses éventuels prêts AVEC en cours
+        STATE.loans.forEach(l => {
+          if (l.memberId === m.id || l.memberName === oldName) {
+            l.memberId = m.id;
+            l.memberName = m.name;
+          }
+        });
+      }
 
       const newPaidStr = prompt(`💰 Actualiser la SOMME PAYÉE par ${m.name} (Cotisation prévue : ${STATE.cotisation.toLocaleString('fr-FR')} FCFA) :`, m.amountPaid);
       if (newPaidStr !== null && !isNaN(parseFloat(newPaidStr))) {
@@ -697,7 +874,7 @@
         enregistrerLog(`Annulation remise cagnotte pour ${m.name}`);
       } else {
         const totaux = calculerTotaux();
-        const suggestion = Math.min(totaux.soldeCaisse, totaux.collecteTourActuel || totaux.soldeCaisse);
+        const suggestion = Math.max(0, Math.min(totaux.soldeCaisse, totaux.collecteTourActuel || totaux.soldeCaisse));
         const val = parseFloat(prompt(`🏆 Montant de la cagnotte remise à ${m.name} (Disponible en caisse : ${totaux.soldeCaisse.toLocaleString('fr-FR')} FCFA) :`, suggestion));
         if (isNaN(val) || val <= 0) return;
         if (val > totaux.soldeCaisse && !confirm(`⚠️ Ce montant (${val.toLocaleString('fr-FR')} F) dépasse le solde en caisse (${totaux.soldeCaisse.toLocaleString('fr-FR')} F). Confirmer ?`)) return;
@@ -743,6 +920,19 @@
       const msg = m.amountPaid >= STATE.cotisation && STATE.cotisation > 0
         ? `✅ *REÇU OFFICIEL — ${STATE.groupName}*\n\nBonjour *${m.name}*,\nVotre cotisation du *Tour #${STATE.currentTour}* d'un montant de *${paye} FCFA* est soldée.\n\nMerci pour votre régularité ! 🤝`
         : `🔔 *SITUATION COTISATION — ${STATE.groupName}*\n\nBonjour *${m.name}* (Tour #${STATE.currentTour}) :\n• Déjà payé : *${paye} FCFA*\n• Reste à payer : *${reste} FCFA*\n\nMerci de régulariser rapidement pour le bon déroulement du groupe ! 🙏`;
+
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function envoyerRappelPretWhatsApp(loanId) {
+      const loan = STATE.loans.find(l => l.id === loanId);
+      if (!loan) return;
+      const member = STATE.members.find(m => m.id === loan.memberId || m.name === loan.memberName);
+      if (!member || !member.phone) return alert('Aucun numéro WhatsApp renseigné pour ce membre.');
+
+      const cleanPhone = member.phone.startsWith('225') ? member.phone : ('225' + member.phone.replace(/^0+/, ''));
+      const reste = Math.max(0, loan.totalDue - loan.paid).toLocaleString('fr-FR');
+      const msg = `🏦 *SUIVI PRÊT AVEC — ${STATE.groupName}*\n\nBonjour *${loan.memberName}*,\nRappel concernant votre prêt du ${loan.date} :\n• Montant total dû : *${loan.totalDue.toLocaleString('fr-FR')} FCFA*\n• Déjà remboursé : *${loan.paid.toLocaleString('fr-FR')} FCFA*\n• Reste à solder : *${reste} FCFA*\n\nMerci pour votre bonne collaboration ! 🤝`;
 
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank');
     }
@@ -797,14 +987,27 @@
     }
 
     function ajouterPret() {
-      const memberName = document.getElementById('loan-member').value;
+      const memberId = parseInt(document.getElementById('loan-member').value, 10);
+      const member = STATE.members.find(m => m.id === memberId);
       const principal = parseFloat(document.getElementById('loan-amount').value);
       const rate = parseFloat(document.getElementById('loan-rate').value) || 0;
-      if (!memberName || isNaN(principal) || principal <= 0) return alert('Choisissez un membre et un montant valide.');
+      if (!member || isNaN(principal) || principal <= 0) return alert('Choisissez un membre et un montant valide.');
+
+      const soldeActuel = calculerTotaux().soldeCaisse;
+      if (principal > soldeActuel && !confirm(`⚠️ Attention : ce prêt (${principal.toLocaleString('fr-FR')} F) dépasse le solde en caisse (${soldeActuel.toLocaleString('fr-FR')} F). Confirmer ?`)) return;
 
       const totalDue = Math.round(principal * (1 + rate / 100));
-      STATE.loans.unshift({ id: Date.now(), memberName, principal, rate, totalDue, paid: 0, date: new Date().toLocaleDateString('fr-FR') });
-      enregistrerLog(`Prêt AVEC accordé à ${memberName} : ${principal.toLocaleString('fr-FR')} F (+${rate} %)`);
+      STATE.loans.unshift({
+        id: Date.now(),
+        memberId: member.id,
+        memberName: member.name,
+        principal,
+        rate,
+        totalDue,
+        paid: 0,
+        date: new Date().toLocaleDateString('fr-FR')
+      });
+      enregistrerLog(`Prêt AVEC accordé à ${member.name} : ${principal.toLocaleString('fr-FR')} F (+${rate} %)`);
       document.getElementById('loan-amount').value = '';
       saveState();
       afficherTout();
@@ -864,12 +1067,12 @@
 
       STATE.members.forEach(m => {
         const n = m.name.toLowerCase();
-        if (names.has(n)) alertes.push(`Doublon détecté : « ${m.name} »`);
+        if (names.has(n)) alertes.push(`Doublon détecté : « ${escapeHTML(m.name)} »`);
         names.add(n);
-        if (m.phone && phones.has(m.phone)) alertes.push(`Numéro partagé (${m.phone})`);
+        if (m.phone && phones.has(m.phone)) alertes.push(`Numéro partagé (${escapeHTML(m.phone)})`);
         if (m.phone) phones.add(m.phone);
         if (STATE.cotisation > 0 && m.amountPaid > STATE.cotisation) {
-          alertes.push(`${m.name} dépasse la cotisation (${m.amountPaid.toLocaleString('fr-FR')} F)`);
+          alertes.push(`${escapeHTML(m.name)} dépasse la cotisation (${m.amountPaid.toLocaleString('fr-FR')} F)`);
         }
       });
 
@@ -903,9 +1106,12 @@
       document.getElementById('group-cotisation').value = STATE.cotisation || '';
       document.getElementById('group-freq').value = STATE.freq;
 
+      const isProActive = verifierLicenceValide();
       const badge = document.getElementById('plan-badge');
-      badge.className = STATE.isPro ? 'badge-plan badge-pro' : 'badge-plan badge-free';
-      badge.textContent = STATE.isPro ? 'PRO ILLIMITÉ' : 'FREE (10 MAX)';
+      const copyBtn = document.getElementById('btn-copy-lic');
+      badge.className = isProActive ? 'badge-plan badge-pro' : 'badge-plan badge-free';
+      badge.textContent = isProActive ? 'PRO ILLIMITÉ ✓' : 'FREE (10 MAX)';
+      if (copyBtn) copyBtn.style.display = (isProActive && STATE.licCode) ? 'inline-flex' : 'none';
 
       const totaux = calculerTotaux();
       verifierAuthenticite(totaux);
@@ -934,13 +1140,21 @@
       caisseEl.style.color = totaux.soldeCaisse >= 0 ? '#10b981' : '#ef4444';
 
       const search = (document.getElementById('search-member').value || '').toLowerCase();
+      const statusFilter = document.getElementById('filter-member-status').value;
+
       const sorted = [...STATE.members]
         .sort((a, b) => a.order - b.order)
-        .filter(m => m.name.toLowerCase().includes(search));
+        .filter(m => {
+          const matchName = m.name.toLowerCase().includes(search);
+          const isSolded = STATE.cotisation > 0 && (m.amountPaid || 0) >= STATE.cotisation;
+          if (statusFilter === 'PAID') return matchName && isSolded;
+          if (statusFilter === 'UNPAID') return matchName && !isSolded;
+          return matchName;
+        });
 
       document.getElementById('count-members').textContent = totaux.totalMembers;
       document.getElementById('members-list').innerHTML = sorted.length === 0
-        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre inscrit. Ajoutez un membre ci-dessus ou cliquez sur « ⚡ Exemple réel ».</p>`
+        ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun membre ne correspond à ce filtre.</p>`
         : sorted.map(m => {
           const paye = m.amountPaid || 0;
           const reste = Math.max(0, STATE.cotisation - paye);
@@ -957,8 +1171,8 @@
             <div class="member-card">
               <div class="member-header">
                 <div>
-                  <strong style="font-size:0.95rem;">#${m.order} — ${m.name}</strong>
-                  <div style="font-size:0.74rem;color:var(--muted);">📱 ${m.phone || 'Numéro non renseigné'}</div>
+                  <strong style="font-size:0.95rem;">#${m.order} — ${escapeHTML(m.name)}</strong>
+                  <div style="font-size:0.74rem;color:var(--muted);">📱 ${escapeHTML(m.phone || 'Numéro non renseigné')}</div>
                 </div>
                 <div class="row">
                   ${m.hasEaten ? `<span class="pill pill-paid">🏆 A BOUFFÉ (${(m.amountReceived || 0).toLocaleString('fr-FR')} F)</span>` : ''}
@@ -983,8 +1197,9 @@
 
               <div class="row no-print">
                 ${!isSolded ? `<button onclick="validerCotisationComplete(${m.id})" style="flex:1;">✅ Solder (${reste.toLocaleString('fr-FR')} F)</button>` : ''}
-                <button onclick="actualiserMembre(${m.id})" class="secondary" style="flex:1;">✏️ Actualiser</button>
-                <button onclick="remettreCagnotte(${m.id})" class="secondary" style="flex:1;">${m.hasEaten ? '↩️ Annuler cagnotte' : '🏆 Remettre cagnotte'}</button>
+                ${!isSolded ? `<button onclick="ajouterVersementPartiel(${m.id})" class="accent">+ Verser</button>` : ''}
+                <button onclick="actualiserMembre(${m.id})" class="secondary">✏️ Actualiser</button>
+                <button onclick="remettreCagnotte(${m.id})" class="secondary">${m.hasEaten ? '↩️ Annuler' : '🏆 Cagnotte'}</button>
                 <button onclick="envoyerWhatsApp(${m.id})" class="btn-wa">📲</button>
                 <button onclick="supprimerMembre(${m.id})" class="danger">🗑️</button>
               </div>
@@ -998,8 +1213,8 @@
           <div class="member-card">
             <div class="member-header">
               <div>
-                <strong>${e.motif}</strong>
-                <div style="font-size:0.74rem;color:var(--muted);">Le ${e.date} • Validé par : ${e.by}</div>
+                <strong>${escapeHTML(e.motif)}</strong>
+                <div style="font-size:0.74rem;color:var(--muted);">Le ${escapeHTML(e.date)} • Validé par : ${escapeHTML(e.by)}</div>
               </div>
               <div class="row">
                 <span class="pill pill-wait">-${e.amount.toLocaleString('fr-FR')} FCFA</span>
@@ -1009,7 +1224,7 @@
           </div>
         `).join('');
 
-      document.getElementById('loan-member').innerHTML = STATE.members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+      document.getElementById('loan-member').innerHTML = STATE.members.map(m => `<option value="${m.id}">${escapeHTML(m.name)}</option>`).join('');
       document.getElementById('loans-list').innerHTML = STATE.loans.length === 0
         ? `<p style="color:var(--muted);font-size:0.84rem;">Aucun prêt AVEC en cours.</p>`
         : STATE.loans.map(l => {
@@ -1020,12 +1235,12 @@
             <div class="member-card">
               <div class="member-header">
                 <div>
-                  <strong>${l.memberName}</strong>
-                  <div style="font-size:0.74rem;color:var(--muted);">Prêt du ${l.date} • Capital : ${l.principal.toLocaleString('fr-FR')} F • Gain intérêt : +${gainPret.toLocaleString('fr-FR')} F</div>
+                  <strong>${escapeHTML(l.memberName)}</strong>
+                  <div style="font-size:0.74rem;color:var(--muted);">Prêt du ${escapeHTML(l.date)} • Capital : ${l.principal.toLocaleString('fr-FR')} F • Gain intérêt : +${gainPret.toLocaleString('fr-FR')} F</div>
                 </div>
                 <span class="pill ${solde ? 'pill-ok' : 'pill-part'}">${solde ? '✅ SOLDÉ' : 'Reste : ' + reste.toLocaleString('fr-FR') + ' F'}</span>
               </div>
-              ${!solde ? `<button class="accent no-print" onclick="rembourserPret(${l.id})">💵 Encaisser remboursement</button>` : ''}
+              ${!solde ? `<div class="row no-print"><button class="accent" onclick="rembourserPret(${l.id})" style="flex:1;">💵 Encaisser remboursement</button><button class="btn-wa" onclick="envoyerRappelPretWhatsApp(${l.id})">📲 Rappel</button></div>` : ''}
             </div>
           `;
         }).join('');
@@ -1034,13 +1249,28 @@
         ? `<p style="color:var(--muted);font-size:0.82rem;">Aucune opération enregistrée pour le moment.</p>`
         : STATE.logs.map(log => `
           <div class="log-item">
-            <span>• ${log.text}</span>
-            <span class="log-time">${log.time}</span>
+            <span>• ${escapeHTML(log.text)}</span>
+            <span class="log-time">${escapeHTML(log.time)}</span>
           </div>
         `).join('');
     }
 
-    window.addEventListener('DOMContentLoaded', afficherTout);
+    let logoClickCount = 0;
+    let logoClickTimer = null;
+    document.getElementById('brand-logo-trigger').addEventListener('click', () => {
+      logoClickCount++;
+      clearTimeout(logoClickTimer);
+      logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 700);
+      if (logoClickCount >= 3) {
+        logoClickCount = 0;
+        ouvrirAdminModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      afficherTout();
+      if (location.hash === '#admin') ouvrirAdminModal();
+    });
   </script>
 </body>
 </html>
